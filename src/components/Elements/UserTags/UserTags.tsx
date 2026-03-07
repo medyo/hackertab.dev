@@ -55,15 +55,18 @@ export const UserTags = () => {
     ]
   }, [userSelectedTags])
 
+  const tagClasses =
+    'inline-flex items-center justify-center cursor-pointer rounded-full border border-tag-border bg-tag-bg px-2 py-0.5 font-medium leading-none text-tag-fg hover:bg-primary-hover'
+
   return (
-    <div className="tags">
+    <div className="tags flex w-full flex-wrap gap-2 order-4 transition-[opacity,transform,visibility] duration-300 ease-out">
       {tagsList.map((tag, index) => (
-        <button key={index} className="tag tagHoverable" onClick={() => onTagClicked(tag.value)}>
+        <button key={index} className={tagClasses} onClick={() => onTagClicked(tag.value)}>
           {tag.icon} {tag.label}
         </button>
       ))}
-      <Link to="/settings/topics" className="tag tagHoverable" aria-label="Open settings">
-        <TiPlus className="tagIcon" />
+      <Link to="/settings/topics" className={tagClasses} aria-label="Open settings">
+        <TiPlus />
       </Link>
     </div>
   )

@@ -31,14 +31,20 @@ export const SearchBar = ({
   }, [])
 
   return (
-    <form className="searchBar" onSubmit={handleSubmit}>
+    <form
+      className="searchBar relative order-3 flex w-full items-center transition-all duration-300 md:mx-auto md:w-auto md:flex-1"
+      onSubmit={handleSubmit}>
       {iconStart}
       <input
         ref={keywordsInputRef}
         type="text"
         name="keyword"
         onChange={(e) => onChange?.(e.target.value)}
-        className={clsx('searchBarInput shadow', inputClassName)}
+        className={clsx(
+          'h-10 w-full rounded-full border border-card-border bg-card-header-bg pl-12 pr-8 text-text-primary outline-none placeholder:text-sm placeholder:text-text-primary/50',
+          'search-input-shadow',
+          inputClassName
+        )}
         placeholder={placeholder}
       />
     </form>

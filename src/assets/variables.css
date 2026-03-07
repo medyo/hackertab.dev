@@ -15,6 +15,22 @@ html {
   --max-layout-cards-count: 1;
   --visible-cards: min(var(--max-layout-cards-count), var(--user-cards-count, 1));
   --cards-gap: 12px;
+  --max-visible-cards: 4;
+
+  /* Tailwind compatibility tokens (defaults prevent unset vars before theme class mounts). */
+  --ht-color-primary: #0366d6;
+  --ht-color-secondary: #253b53;
+  --ht-color-accent: #00aaff;
+  --ht-color-success: #18bc2d;
+  --ht-color-warning: #ee802f;
+  --ht-color-danger: #ff4d4f;
+  --ht-color-info: #798595;
+  --ht-color-background: #0d1116;
+  --ht-color-surface: #1c2026;
+  --ht-color-border: #1f2429;
+  --ht-color-overlay: #0000005c;
+  --ht-color-text-primary: #fff;
+  --ht-color-text-secondary: #a2a7ad;
 }
 
 html.dark {
@@ -104,6 +120,21 @@ html.dark {
 
   --horizontal-tabs-layout-active-color: white;
   --horizontal-tabs-layout-text-color: #798595;
+
+  /* Tailwind compatibility tokens for dark mode. */
+  --ht-color-primary: var(--tooltip-accent-color);
+  --ht-color-secondary: var(--dark-mode-background-color);
+  --ht-color-accent: var(--dark-mode-text-color);
+  --ht-color-success: #18bc2d;
+  --ht-color-warning: #ee802f;
+  --ht-color-danger: #ff4d4f;
+  --ht-color-info: var(--card-header-text-color);
+  --ht-color-background: var(--background-color);
+  --ht-color-surface: var(--card-header-background-color);
+  --ht-color-border: var(--card-border-color);
+  --ht-color-overlay: var(--overlay-background-color);
+  --ht-color-text-primary: var(--primary-text-color);
+  --ht-color-text-secondary: var(--secondary-text-color);
 }
 
 html.light {
@@ -192,4 +223,19 @@ html.light {
 
   --horizontal-tabs-layout-active-color: #0366d6;
   --horizontal-tabs-layout-text-color: #3c5065;
+
+  /* Tailwind compatibility tokens for light mode. */
+  --ht-color-primary: var(--tooltip-accent-color);
+  --ht-color-secondary: var(--dark-mode-background-color);
+  --ht-color-accent: var(--dark-mode-text-color);
+  --ht-color-success: #18bc2d;
+  --ht-color-warning: #ee802f;
+  --ht-color-danger: #ff4d4f;
+  --ht-color-info: var(--card-header-text-color);
+  --ht-color-background: var(--background-color);
+  --ht-color-surface: var(--card-background-color);
+  --ht-color-border: var(--card-content-divider);
+  --ht-color-overlay: var(--overlay-background-color);
+  --ht-color-text-primary: var(--primary-text-color);
+  --ht-color-text-secondary: var(--secondary-text-color);
 }

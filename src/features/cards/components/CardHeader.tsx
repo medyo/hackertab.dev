@@ -27,7 +27,7 @@ const CardHeader = ({ label, fallbackTag, selectedTag, children }: HeaderTitlePr
   return (
     <>
       {label}
-      {highlightLabel && <span className="blockHeaderHighlight">{highlightLabel}</span>}
+      {highlightLabel && <span className="card-header-highlight">{highlightLabel}</span>}
     </>
   )
 }

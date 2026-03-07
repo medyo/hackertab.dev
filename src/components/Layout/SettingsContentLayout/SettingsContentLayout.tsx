@@ -1,5 +1,4 @@
 import clsx from 'clsx'
-import './settingsContentLayout.css'
 
 type SettingsContentLayoutProps = {
   title: string
@@ -17,16 +16,22 @@ export const SettingsContentLayout = ({
   bodyClassName,
 }: SettingsContentLayoutProps) => {
   return (
-    <div className="settingsContent">
-      <header>
-        <div className="settingsHeader">
-          <h1 className="title">{title}</h1>
-          <p className="description">{description}</p>
+    <div className="flex h-full flex-col gap-8 p-4 md:p-8">
+      <header className="flex items-center justify-between">
+        <div className="flex flex-col gap-2">
+          <h1 className="m-0 p-0 text-2xl text-text-primary">{title}</h1>
+          <p className="m-0 p-0 text-sm text-text-secondary">{description}</p>
         </div>
 
-        {actions && <div className="actions">{actions}</div>}
+        {actions && <div className="flex items-center justify-between">{actions}</div>}
       </header>
-      <main className={clsx('settingsBody scrollable', bodyClassName)}>{children}</main>
+      <main
+        className={clsx(
+          'settings-body scrollable flex flex-1 max-w-full flex-col gap-4 overflow-y-auto pr-0 md:max-w-4xl md:pr-6',
+          bodyClassName
+        )}>
+        {children}
+      </main>
     </div>
   )
 }

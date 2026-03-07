@@ -64,9 +64,13 @@
     "not op_mini all"
   ],
   "resolutions": {
-    "react-error-overlay": "6.0.9"
+    "react-error-overlay": "6.0.9",
+    "tailwindcss": "4.1.12",
+    "@tailwindcss/vite": "4.1.12",
+    "@tailwindcss/oxide": "4.1.12"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "4.1.12",
     "@sentry/vite-plugin": "^3.5.0",
     "@types/chrome": "^0.0.241",
     "@types/dompurify": "^2.3.4",
@@ -93,6 +97,7 @@
     "eslint-plugin-react-hooks": "^4.3.0",
     "prettier": "^2.7.1",
     "terser": "^5.19.2",
+    "tailwindcss": "4.1.12",
     "typescript": "^5.1.6",
     "vite": "^6.2.7",
     "vite-plugin-svgr": "^4.3.0",

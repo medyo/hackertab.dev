@@ -50,7 +50,7 @@ const SortableItem = ({ id, card, withAds }: SortableItemProps) => {
         withAds={withAds}
         knob={
           <DesktopBreakpoint>
-            <button className="blockHeaderDragButton" {...attributes} {...listeners}>
+            <button className="card-header-drag" {...attributes} {...listeners}>
               <MdOutlineDragIndicator />
             </button>
           </DesktopBreakpoint>

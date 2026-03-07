@@ -54,8 +54,8 @@ export function GithubCard(props: CardPropsType) {
   const headerTitle = useMemo(() => {
     return (
       <>
-        Github <span className="blockHeaderHighlight">{selectedTag.label}</span>{' '}
-        <span className="blockHeaderHighlight">{selectedDateRange.label.toLowerCase()}</span>
+        Github <span className="card-header-highlight">{selectedTag.label}</span>{' '}
+        <span className="card-header-highlight">{selectedDateRange.label.toLowerCase()}</span>
       </>
     )
   }, [selectedTag, selectedDateRange])

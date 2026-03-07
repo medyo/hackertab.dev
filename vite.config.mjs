@@ -1,4 +1,5 @@
 import { sentryVitePlugin } from '@sentry/vite-plugin'
+import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import fs from 'fs'
 import path from 'path'
@@ -32,6 +33,7 @@ export default defineConfig(({ mode }) => {
           isWebBuild: viteConfig.env.VITE_BUILD_TARGET === 'web',
         }
       }),
+      tailwindcss(),
       react(),
       viteTsconfigPaths(),
       svgrPlugin(),

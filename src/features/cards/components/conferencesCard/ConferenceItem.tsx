@@ -138,7 +138,7 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
               [Attributes.SOURCE]: analyticsTag,
             }}>
             <div className="subTitle">
-              {differenceInDays < 0 && <span className="blockHeaderBadge past">Ended</span>}{' '}
+              {differenceInDays < 0 && <span className="card-header-badge past">Ended</span>}{' '}
               <span className="rowTitleIcon">{conferenceLocation?.icon}</span>
               {item.title}
             </div>

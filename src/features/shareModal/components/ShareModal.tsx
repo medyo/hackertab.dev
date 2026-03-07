@@ -21,7 +21,6 @@ import { Button } from 'src/components/Elements'
 import { twitterHandle } from 'src/config'
 import { trackLinkCopy, trackLinkShare } from 'src/lib/analytics'
 import { ShareModalData } from '../types'
-import './share.css'
 
 type ShareModalProps = {
   showModal: boolean
@@ -73,7 +72,7 @@ export const ShareModal = ({ showModal, closeModal, shareData }: ShareModalProps
       shouldCloseOnOverlayClick={true}
       shouldFocusAfterRender={false}
       onRequestClose={() => closeModal()}
-      className="Modal scrollable shareModal"
+      className="Modal scrollable"
       style={{
         overlay: {
           zIndex: 3,
@@ -90,17 +89,17 @@ export const ShareModal = ({ showModal, closeModal, shareData }: ShareModalProps
         </button>
       </div>
 
-      <div className="shareBody">
-        <p className="source">{source}</p>
-        <h3 className="title">{title}</h3>
-        <a className="link" href={link} target="_blank">
+      <div className="mt-6 flex flex-col gap-3 rounded-md border border-border bg-card-header-bg p-4">
+        <p className="m-0 p-0 text-sm capitalize text-text-secondary">{source}</p>
+        <h3 className="m-0 p-0 text-xl capitalize text-text-primary">{title}</h3>
+        <a className="m-0 break-all p-0 text-sm" href={link} target="_blank" rel="noreferrer">
           {link}
         </a>
       </div>
 
-      <div className="shareOptions">
-        <h3>Share via</h3>
-        <div className="shareButtons">
+      <div className="my-6 flex flex-col">
+        <h3 className="mb-4 m-0 p-0 text-base text-text-primary">Share via</h3>
+        <div className="flex flex-row gap-3">
           {sharingButtons.map(({ component: ShareButton, body, icon: Icon, name }, index) => (
             <ShareButton
               key={index}
@@ -113,12 +112,17 @@ export const ShareModal = ({ showModal, closeModal, shareData }: ShareModalProps
         </div>
       </div>
 
-      <div className="shareOptions">
-        <h3>Or copy link</h3>
-        <div className="settingRow">
-          <div className="settingContent">
-            <div className="form">
-              <input type="text" value={link} disabled />
+      <div className="my-6 flex flex-col">
+        <h3 className="mb-4 m-0 p-0 text-base text-text-primary">Or copy link</h3>
+        <div className="flex flex-row items-center justify-between border-b border-card-divider py-2.5">
+          <div className="w-full flex-1">
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                value={link}
+                disabled
+                className="w-full flex-1 rounded-full border border-border bg-card-header-bg px-4 py-1.5 text-sm text-text-primary outline-none"
+              />
 
               <Button
                 aria-label="Copy url to clipboard"

@@ -1,8 +1,8 @@
-import './panel.css'
+import { clsx } from 'clsx'
 
 const variants = {
-  information: 'information',
-  warning: 'bg-yellow-100 border-yellow-500 text-yellow-700',
+  information: 'panel-information',
+  warning: 'bg-warning/15 text-warning',
 }
 type PanelProps = {
   title: string | React.ReactNode
@@ -12,9 +12,14 @@ type PanelProps = {
 
 export const Panel = ({ title, body, variant = 'information' }: PanelProps) => {
   return (
-    <div className={`panel ${variants[variant]}`}>
-      <h3 className="title">{title}</h3>
-      <p className="body">{body}</p>
+    <div
+      className={clsx(
+        'snap-start',
+        'flex h-52 flex-col gap-3 px-4 py-4',
+        variants[variant]
+      )}>
+      <h3 className="m-0 inline-flex gap-1.5 p-0 text-base font-semibold">{title}</h3>
+      <p className="m-0 p-0 text-sm leading-5">{body}</p>
     </div>
   )
 }

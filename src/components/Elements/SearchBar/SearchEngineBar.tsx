@@ -16,10 +16,10 @@ export const SearchEngineBar = () => {
     <SearchBar
       iconStart={
         usedSearchEngine.default === false ? (
-          <HiSparkles className="searchBarIcon" />
+          <HiSparkles className="absolute left-4 inline-flex h-5 w-5 items-center justify-center rounded-full bg-white p-0.5 text-tag-background" />
         ) : (
           <img
-            className={'searchBarIcon'}
+            className="absolute left-4 inline-flex h-5 w-5 items-center justify-center rounded-full bg-white p-0.5"
             src={`/searchengine_logos/${usedSearchEngine.label.toLowerCase()}_logo.svg`}
           />
         )

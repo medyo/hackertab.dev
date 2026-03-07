@@ -1,4 +1,4 @@
-@import 'variables.css';
+@import './variables.css';
 
 html {
   background: var(--background-color);
@@ -673,29 +673,6 @@ a {
   transition: opacity 0.3s ease-out 0.1s, transform 0.3s ease-out 0.1s,
     visibility 0.3s ease-out 0.1s;
   width: 100%;
-
-  button.tag {
-    cursor: pointer;
-  }
-}
-
-.tag {
-  color: var(--tag-text-color);
-  font-weight: 500;
-  background-color: var(--tag-background-color);
-  border: 1px solid var(--tag-border-color);
-  border-radius: 20px;
-  padding: 2px 8px;
-}
-
-.tagHoverable:hover {
-  cursor: pointer;
-  background-color: var(--primary-hover-text-color);
-}
-
-.tagIcon {
-  position: relative;
-  top: 2px;
 }
 
 .slogan {
@@ -704,114 +681,6 @@ a {
   margin-left: 16px;
   color: #788494;
   margin-top: 8px;
-}
-
-.rowLanguage {
-  font-size: 12px;
-  color: #616970;
-  text-transform: capitalize;
-}
-
-.rowLanguage::before {
-  content: '';
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 8px;
-  margin-right: 4px;
-  background-color: var(--language-dot-background-color);
-  display: relative;
-}
-
-/**
-Github languages colors
-**/
-.gh-language-python::before {
-  background-color: #3572a5;
-}
-
-.gh-language-javascript::before {
-  background-color: #f1e05a;
-}
-
-.gh-language-cplusplus::before {
-  background-color: #f34b7d;
-}
-
-.gh-language-java::before {
-  background-color: #b07219;
-}
-
-.gh-language-swift::before {
-  background-color: #ffac45;
-}
-
-.gh-language-go::before {
-  background-color: #00add8;
-}
-
-.gh-language-kotlin::before {
-  background-color: #f18e33;
-}
-
-.gh-language-ruby::before {
-  background-color: #701516;
-}
-
-.gh-language-php::before {
-  background-color: #4f5e95;
-}
-
-.gh-language-typescript::before {
-  background-color: #2b7489;
-}
-
-.gh-language-objective-c::before {
-  background-color: #438eff;
-}
-
-.gh-language-django::before {
-  background-color: #0c4b33;
-}
-
-*[class*='gh-language-node']::before {
-  background-color: #5b9853;
-}
-
-*[class*='gh-language-angular']::before {
-  background-color: #de0032;
-}
-
-*[class*='gh-language-react']::before {
-  background-color: #61dbfb;
-}
-
-*[class*='gh-language-postgres']::before {
-  background-color: #346792;
-}
-
-*[class*='gh-language-mongodb']::before {
-  background-color: #14aa52;
-}
-
-*[class*='gh-language-vue']::before {
-  background-color: #41b884;
-}
-
-.gh-language-ruby-on-rails::before {
-  background-color: #cc0000;
-}
-
-.gh-language-android::before {
-  background-color: #30d880;
-}
-
-.gh-language-flutter::before {
-  background-color: #67b1f1;
-}
-
-.gh-language-dart::before {
-  background-color: #045797;
 }
 
 .headerSelect {
@@ -1000,51 +869,6 @@ Producthunt item
   filter: invert(1);
 }
 
-.searchBarIcon {
-  position: absolute;
-  height: 40px;
-  margin: 0 16px;
-  width: 24px;
-  text-align: center;
-  background: white;
-  border-radius: 50%;
-  width: 22px;
-  height: 22px;
-  padding: 2px;
-  color: var(--tag-background-color);
-}
-/*.searchBarIcon > svg {
-  background-color: white;
-  color: black;
-  padding: 2px;
-  border-radius: 50%;
-  width: 20px;
-  height: 20px;
-}*/
-.searchBarInput {
-  border-radius: 50px;
-  color: var(--primary-text-color);
-  border: 1px solid var(--card-border-color);
-  box-shadow: 0 0 20px var(--card-border-color);
-  box-sizing: border-box;
-  height: 40px;
-  padding: 0 32px 0 48px;
-  width: 100%;
-  background-color: var(--card-header-background-color);
-
-  &.noShadow {
-    box-shadow: none;
-  }
-  &::placeholder {
-    color: var(--primary-text-color);
-    font-size: 0.9em;
-    opacity: 0.5;
-  }
-}
-
-.searchBarInput:focus {
-  outline: none;
-}
 .tooltipLoading {
   display: flex;
   justify-content: center;

@@ -103,9 +103,9 @@ export const TopicSettings = () => {
       </header>
       <div>
         <SearchBar
-          iconStart={<IoMdSearch className="searchBarIcon" />}
+          iconStart={<IoMdSearch className="absolute left-4 inline-flex h-5 w-5 items-center justify-center rounded-full bg-white p-0.5 text-tag-background" />}
           placeholder="Search by programming language, framework, or topic"
-          inputClassName="noShadow"
+          inputClassName="shadow-none"
           onChange={(keyword) => {
             setSearchKeyword(keyword)
           }}

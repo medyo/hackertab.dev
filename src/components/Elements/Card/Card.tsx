@@ -52,19 +52,25 @@ export const Card = React.forwardRef<HTMLDivElement, RootCardProps>(
     }, [withAds])
 
     return (
-      <div ref={ref} className={clsx('block', fullBlock && 'fullBlock', className)}>
+      <div
+        ref={ref}
+        className={clsx(
+          'card-shell flex grow-0 shrink-0 basis-auto snap-start flex-col overflow-hidden border rounded-lg border-card-border bg-card-bg ',
+          fullBlock && 'fullBlock',
+          className
+        )}>
         <MobileBreakpoint>
           {settingsComponent && <button className="floatingFilter">{settingsComponent}</button>}
         </MobileBreakpoint>
-        <div className="blockHeader">
+        <div className="card-header relative flex items-center justify-center gap-1.5 text-base font-normal text-card-header-fg">
           {knob}
-          <span className="blockHeaderIcon">{icon}</span> {titleComponent || label}{' '}
+          <span className="card-header-icon">{icon}</span> {titleComponent || label}{' '}
           <DesktopBreakpoint>
             {settingsComponent && (
-              <span className="blockHeaderSettingsButton">{settingsComponent}</span>
+              <span className="card-header-settings">{settingsComponent}</span>
             )}
           </DesktopBreakpoint>
-          {badge && <span className="blockHeaderBadge">{badge}</span>}
+          {badge && <span className="card-header-badge">{badge}</span>}
         </div>
 
         {canAdsLoad && withAds && !user?.isSupporter && (
@@ -73,7 +79,7 @@ export const Card = React.forwardRef<HTMLDivElement, RootCardProps>(
           </div>
         )}
 
-        <div className="blockContent scrollable">{children}</div>
+        <div className="flex grow flex-col overflow-x-hidden overflow-y-auto">{children}</div>
       </div>
     )
   }

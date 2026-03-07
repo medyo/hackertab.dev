@@ -1,11 +1,10 @@
 import clsx from 'clsx'
 import React from 'react'
 import { Spinner } from '../Spinner'
-import './Button.css'
 const sizes = {
-  small: 'small',
-  medium: 'medium',
-  large: 'large',
+  small: 'px-3 py-1 text-sm',
+  medium: 'h-10 px-4 text-lg',
+  large: 'px-8 py-4 text-xl',
 }
 type ButtonProps = {
   children: React.ReactNode
@@ -28,12 +27,15 @@ export const Button = ({
   return (
     <button
       className={clsx(
-        'button',
-        isLoading && 'loading',
+        'relative inline-flex items-center justify-center gap-2 rounded-full border-0 text-center',
+        'cursor-pointer bg-button-bg text-button-fg',
+        'hover:bg-button-bg-hover hover:text-button-fg-hover',
+        'disabled:cursor-not-allowed disabled:opacity-80',
         sizes[size],
         className,
-        isLoading && 'disabled'
+        isLoading && 'pointer-events-none'
       )}
+      type="button"
       onClick={onClick}
       disabled={isLoading}>
       {isLoading ? <Spinner size="small" /> : startIcon}

@@ -1,5 +1,4 @@
 import { Button, Modal } from 'src/components/Elements'
-import './confirmModal.css'
 
 interface LogoutModalProps {
   showModal: boolean
@@ -25,10 +24,10 @@ export const ConfirmModal = ({
         className: undefined,
         icon: undefined,
       }}
-      className="confirmModal">
-      <div className="content">
-        <p className="description">{description}</p>
-        <div className="buttons">
+      className="md:max-w-sm md:overflow-y-hidden">
+      <div className="flex flex-col">
+        <p className="text-base">{description}</p>
+        <div className="ml-auto flex flex-row gap-2.5">
           <Button onClick={onClose} size="medium">
             Cancel
           </Button>
