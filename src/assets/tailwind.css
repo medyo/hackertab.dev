@@ -1,0 +1,304 @@
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme inline {
+  --color-primary: var(--ht-color-primary);
+  --color-secondary: var(--ht-color-secondary);
+  --color-accent: var(--ht-color-accent);
+  --color-success: var(--ht-color-success);
+  --color-warning: var(--ht-color-warning);
+  --color-danger: var(--ht-color-danger);
+  --color-info: var(--ht-color-info);
+  --color-background: var(--ht-color-background);
+  --color-surface: var(--ht-color-surface);
+  --color-border: var(--ht-color-border);
+  --color-overlay: var(--ht-color-overlay);
+  --color-text-primary: var(--ht-color-text-primary);
+  --color-text-secondary: var(--ht-color-text-secondary);
+  --color-button-bg: var(--button-background-color);
+  --color-button-bg-hover: var(--button-hover-background-color);
+  --color-button-fg: var(--button-text-color);
+  --color-button-fg-hover: var(--button-hover-text-color);
+  --color-button-focus-bg: var(--dark-mode-background-color);
+  --color-button-focus-fg: var(--dark-mode-text-color);
+  --color-chip-bg: var(--chip-background);
+  --color-chip-fg: var(--chip-text);
+  --color-chip-active-bg: var(--chip-active-background);
+  --color-chip-active-fg: var(--chip-active-text);
+  --color-chip-delete-fg: var(--chip-delete-button-color);
+  --color-chip-alt-bg: var(--card-action-button-background);
+  --color-chip-alt-active-bg: var(--card-active-action-button-background);
+  --color-chip-alt-active-fg: var(--card-active-action-button-color);
+  --color-card-bg: var(--card-background-color);
+  --color-card-header-bg: var(--card-header-background-color);
+  --color-card-border: var(--card-border-color);
+  --color-card-header-fg: var(--card-header-text-color);
+  --color-card-divider: var(--card-content-divider);
+  --color-card-focus: var(--card-background-focus-color);
+  --color-card-actions-shadow: var(--card-actions-background-shadow);
+  --color-card-action-bg: var(--card-action-button-background);
+  --color-card-action-fg: var(--card-action-button-color);
+  --color-card-action-active-bg: var(--card-active-action-button-background);
+  --color-card-action-active-fg: var(--card-active-action-button-color);
+  --color-tag-bg: var(--tag-background-color);
+  --color-tag-border: var(--tag-border-color);
+  --color-tag-fg: var(--tag-text-color);
+  --color-primary-hover: var(--primary-hover-text-color);
+  --color-step-normal-border: var(--step-normal-border-color);
+  --color-step-normal-text: var(--step-normal-text-color);
+  --color-step-active-bg: var(--step-active-background-color);
+  --color-step-active-text: var(--step-active-text-color);
+  --color-step-line: var(--step-normal-border-color);
+  --color-step-line-active: var(--step-active-background-color);
+  --color-tabs-text: var(--horizontal-tabs-layout-text-color);
+  --color-tabs-active: var(--horizontal-tabs-layout-active-color);
+}
+
+@layer base {
+  html {
+    --ht-card-width: 100vw;
+    --ht-card-shadow: none;
+  }
+
+  @media only screen and (min-width: 768px) {
+    html {
+      --ht-card-width: calc(96vw / min(3, var(--max-visible-cards)));
+    }
+  }
+
+  @media only screen and (min-width: 1200px) {
+    html {
+      --ht-card-width: calc(96vw / min(4, var(--max-visible-cards)));
+    }
+  }
+
+  @media only screen and (min-width: 1400px) {
+    html {
+      --ht-card-width: calc(95vw / min(4, var(--max-visible-cards)));
+    }
+  }
+
+  @media (min-width: 1800px) {
+    html {
+      --ht-card-width: calc(
+        (1800px - 20px * min(5, var(--max-visible-cards))) / min(5, var(--max-visible-cards))
+      );
+    }
+  }
+
+  html.light {
+    --ht-card-shadow: 0 0 20px var(--card-border-color);
+  }
+}
+
+@utility card-shell {
+  width: var(--ht-card-width);
+  height: calc(100%);
+  box-shadow: var(--ht-card-shadow);
+}
+
+@utility search-input-shadow {
+  box-shadow: 0 0 20px var(--card-border-color);
+}
+
+@utility animate-spin-slow {
+  animation: spin 1.5s linear infinite;
+}
+
+@layer components {
+  .panel-information {
+    background-color: #1f242a;
+    color: white;
+  }
+
+  html.light .panel-information {
+    background-color: #cce6ff;
+    color: black;
+  }
+
+  .dndState .AppHeader .searchBar,
+  .dndState .tags {
+    opacity: 0;
+    transform: translate(0, 5px);
+    visibility: hidden;
+  }
+
+  .dndState .blockContent {
+    scroll-snap-type: none;
+  }
+
+  .dndState .scroll-to-cards {
+    visibility: visible;
+  }
+
+  .dnd-search-widget form {
+    max-width: 480px;
+    width: 100%;
+  }
+
+  .settings-panel {
+    box-shadow: 0 0 12px var(--card-border-color);
+  }
+
+  .settings-body .categoryTitle {
+    color: var(--primary-text-color);
+    font-size: 16px;
+    margin-bottom: 16px;
+    text-transform: capitalize;
+  }
+
+  .settings-body .categoryTitle .icon {
+    vertical-align: top;
+  }
+
+  .settings-body .subTitleButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+  }
+
+  .settings-body .subTitleIcon {
+    font-size: 12px;
+  }
+
+  .settings-body .topicsFlex {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 12px;
+  }
+
+  .settings-body .categoryContent {
+    margin-top: 12px;
+  }
+
+  .settings-body .expandButton {
+    align-items: center;
+    background-color: var(--button-background-color);
+    border: none;
+    border-radius: 20px;
+    column-gap: 4px;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 12px;
+    height: 20px;
+    justify-content: center;
+    padding: 0 6px;
+    text-align: center;
+    text-transform: lowercase;
+    width: auto;
+  }
+
+  .topicsBottomSpacer {
+    margin-bottom: 80px;
+    padding-bottom: 24px;
+  }
+
+  .card-header {
+    height: 54px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .card-header:hover {
+    background: linear-gradient(90deg, var(--card-actions-background-shadow) 0%, transparent 34%);
+  }
+
+  .card-header .maxTitle {
+    margin: 0;
+    padding: 0;
+    line-height: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px;
+  }
+
+  .card-header-highlight {
+    border-radius: 15px;
+    padding: 1px 6px;
+    border: 1px solid var(--chip-border-color);
+    background-color: var(--chip-background);
+    font-size: 0.9em;
+    max-width: 80px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-header-icon {
+    display: flex;
+    width: 16px;
+    height: 16px;
+  }
+
+  .card-header-icon img {
+    display: block;
+  }
+
+  .card-header-icon .rss {
+    color: #ee802f;
+  }
+
+  .card-header-badge {
+    width: auto;
+    font-size: 12px;
+    height: 20px;
+    background-color: var(--tooltip-accent-color);
+    border-radius: 20px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    display: inline-flex;
+    padding: 0 6px;
+    text-transform: lowercase;
+    color: white;
+  }
+
+  .card-header-badge.past {
+    background-color: #dd5353;
+    margin-right: 4px;
+  }
+
+  .card-header-settings {
+    color: #96a2ae;
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+    font-size: 1.2em;
+    transition: opacity 0.2s linear;
+    cursor: pointer;
+  }
+
+  .card-header-settings:focus {
+    opacity: 1;
+  }
+
+  .card-header-drag {
+    align-items: center;
+    background: transparent;
+    border: none;
+    color: #96a2ae;
+    cursor: grab;
+    display: none;
+    font-size: 24px;
+    height: 100%;
+    justify-content: center;
+    left: 0;
+    padding: 0;
+    position: absolute;
+    top: 0;
+    width: 50px;
+  }
+
+  .card-header:hover .card-header-settings,
+  .card-header:hover .card-header-drag {
+    opacity: 1;
+    display: flex;
+  }
+
+}
