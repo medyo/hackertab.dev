@@ -5,6 +5,7 @@
 @import 'tailwindcss/utilities.css' layer(utilities);
 
 @theme inline {
+  --font-sans: 'Nunito', sans-serif;
   --color-primary: var(--ht-color-primary);
   --color-secondary: var(--ht-color-secondary);
   --color-accent: var(--ht-color-accent);
@@ -60,6 +61,7 @@
 @layer base {
   body {
     margin: 0;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -1069,7 +1071,6 @@ html {
 
 body {
   color: var(--primary-text-color);
-  font-family: 'nunito';
   font-size: 100%;
 }
 .appError {
