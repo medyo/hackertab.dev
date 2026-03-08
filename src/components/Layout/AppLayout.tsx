@@ -25,7 +25,7 @@ export const AppLayout = () => {
     <AuthProvider>
       <MarketingBanner />
 
-      <div className="App">
+      <div className="flex h-screen max-w-[3000px] flex-col text-text-primary xl:mx-auto [@media(min-width:1800px)]:max-w-[1800px] [@media(min-width:2048px)]:max-w-[3000px]">
         <Header />
         <AuthModal showAuth={isAuthModalOpen} />
         <React.Suspense

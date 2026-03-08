@@ -112,7 +112,7 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
           Component: (
             <Menu
               menuButton={
-                <div className={`blockActionButton`}>
+                <div className="pointer-events-auto mb-1.5 mr-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full border-0 bg-card-action-bg p-0 text-lg leading-3 text-card-action-fg shadow-md transition-opacity duration-300">
                   <LiaCalendarPlus />
                 </div>
               }
@@ -138,7 +138,11 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
               [Attributes.SOURCE]: analyticsTag,
             }}>
             <div className="subTitle">
-              {differenceInDays < 0 && <span className="card-header-badge past">Ended</span>}{' '}
+              {differenceInDays < 0 && (
+                <span className="mr-1 inline-flex h-5 items-center justify-center rounded-full bg-[#dd5353] px-1.5 text-xs lowercase text-white">
+                  Ended
+                </span>
+              )}{' '}
               <span className="rowTitleIcon">{conferenceLocation?.icon}</span>
               {item.title}
             </div>

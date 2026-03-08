@@ -20,7 +20,7 @@ export const DropDownMenu = ({
 }: DropDownMenuProps) => {
   const { show: showMenu } = useContextMenu()
 
-  const displayMenu = (e: React.MouseEvent<HTMLSpanElement>) => {
+  const displayMenu = (e: React.MouseEvent<HTMLButtonElement>) => {
     const targetId = e.currentTarget.getAttribute('data-target-id')
     if (targetId) {
       showMenu(e, { id: targetId as unknown as MenuId })
@@ -29,9 +29,12 @@ export const DropDownMenu = ({
 
   return (
     <>
-      <button onClick={displayMenu} className="headerSelect" data-target-id={tagId}>
+      <button
+        onClick={displayMenu}
+        className="cursor-pointer border-0 border-b-2 border-b-[var(--app-name-text-color)] bg-transparent p-0 font-bold text-inherit"
+        data-target-id={tagId}>
         {label}
-        <RiArrowDownSFill className="headerSelectIcon" />
+        <RiArrowDownSFill className="relative ml-1 top-0.5" />
       </button>
       <Menu id={tagId} animation={animation.fade}>
         {data &&

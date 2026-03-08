@@ -8,7 +8,7 @@ export const AdvFeedItem = ({ className }: BaseItemPropsType<AdFeedItemData>) =>
   const [adMeta, setAdMeta] = useState<Ad | null>()
 
   return (
-    <div className={clsx('blockRow advFeed', className)}>
+    <div className={clsx('advFeed relative w-full box-border snap-start p-4', className)}>
       <AdvBanner
         feedDisplay={true}
         onAdLoaded={setAdMeta}

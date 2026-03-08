@@ -172,10 +172,6 @@
     visibility: hidden;
   }
 
-  .dndState .blockContent {
-    scroll-snap-type: none;
-  }
-
   .dndState .scroll-to-cards {
     visibility: visible;
   }
@@ -274,10 +270,6 @@
     transform: scale(1.01);
   }
 
-  .feed .blockRow:not(.advFeed):hover {
-    background-color: transparent;
-  }
-
   .feedLoading {
     align-items: center;
     display: flex;
@@ -286,12 +278,6 @@
     justify-content: center;
     margin-bottom: 20px;
     padding: 16px 0;
-  }
-
-  .feed .blockRow {
-    box-sizing: border-box;
-    padding: 16px;
-    width: 100%;
   }
 
   .feed > * {
@@ -465,12 +451,6 @@
     right: 0;
     text-align: center;
     text-transform: uppercase;
-  }
-
-  .blockRow .hidden {
-    display: none;
-    height: 0;
-    width: 0;
   }
 
   .carbonCoverTarget {
@@ -956,109 +936,6 @@
     transform-origin: right top;
   }
 
-  .card-header {
-    height: 54px;
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
-
-  .card-header:hover {
-    background: linear-gradient(90deg, var(--card-actions-background-shadow) 0%, transparent 34%);
-  }
-
-  .card-header .maxTitle {
-    margin: 0;
-    padding: 0;
-    line-height: 13px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 180px;
-  }
-
-  .card-header-highlight {
-    border-radius: 15px;
-    padding: 1px 6px;
-    border: 1px solid var(--chip-border-color);
-    background-color: var(--chip-background);
-    font-size: 0.9em;
-    max-width: 80px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .card-header-icon {
-    display: flex;
-    width: 16px;
-    height: 16px;
-  }
-
-  .card-header-icon img {
-    display: block;
-  }
-
-  .card-header-icon .rss {
-    color: #ee802f;
-  }
-
-  .card-header-badge {
-    width: auto;
-    font-size: 12px;
-    height: 20px;
-    background-color: var(--tooltip-accent-color);
-    border-radius: 20px;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    display: inline-flex;
-    padding: 0 6px;
-    text-transform: lowercase;
-    color: white;
-  }
-
-  .card-header-badge.past {
-    background-color: #dd5353;
-    margin-right: 4px;
-  }
-
-  .card-header-settings {
-    color: #96a2ae;
-    display: flex;
-    justify-content: center;
-    opacity: 0;
-    font-size: 1.2em;
-    transition: opacity 0.2s linear;
-    cursor: pointer;
-  }
-
-  .card-header-settings:focus {
-    opacity: 1;
-  }
-
-  .card-header-drag {
-    align-items: center;
-    background: transparent;
-    border: none;
-    color: #96a2ae;
-    cursor: grab;
-    display: none;
-    font-size: 24px;
-    height: 100%;
-    justify-content: center;
-    left: 0;
-    padding: 0;
-    position: absolute;
-    top: 0;
-    width: 50px;
-  }
-
-  .card-header:hover .card-header-settings,
-  .card-header:hover .card-header-drag {
-    opacity: 1;
-    display: flex;
-  }
-
 }
 
 /* Migrated from App.css */
@@ -1073,95 +950,11 @@ body {
   color: var(--primary-text-color);
   font-size: 100%;
 }
-.appError {
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
 
 a {
   color: var(--primary-text-color);
 }
 
-.App {
-  flex-direction: row;
-  color: var(--primary-text-color);
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  max-width: 3000px;
-}
-
-.errorMsg {
-  text-align: center;
-  margin: auto;
-  font-size: 16px;
-  line-height: 24px;
-  padding: 16px;
-}
-
-.ghostCard {
-  opacity: 0.3;
-}
-
-.cardLoading {
-  display: flex;
-  justify-content: center;
-  min-height: 240px;
-  align-items: center;
-}
-
-.loadingIcon {
-  color: var(--app-name-text-color);
-}
-
-.AppHeader {
-  align-content: center;
-  align-items: center;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 10px 1% 0;
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
-
-.AppFooter {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  margin-top: 24px;
-}
-
-.AppFooter .linkItem {
-  font-size: 12px;
-  color: var(--primary-text-color);
-  text-decoration: none;
-  margin-right: 12px;
-  cursor: pointer;
-  display: inline-flex;
-  vertical-align: middle;
-}
-
-.linkItemIcon {
-  margin-right: 4px;
-}
-
-.linkItem :hover {
-  color: var(--primary-hover-text-color);
-}
-
-.AppContent {
-  margin: 0;
-  min-height: 100%;
-  /* Same as DNDContent */
-  position: relative;
-}
 
 .Cards {
   box-sizing: border-box;
@@ -1190,93 +983,6 @@ a {
   display: none;
 }
 
-.extras {
-  order: 2;
-}
-
-.buttonsFlex {
-  display: inline-flex;
-  flex-direction: row;
-  align-content: center;
-  column-gap: 8px;
-  row-gap: 8px;
-}
-
-.dndButton {
-  font-weight: bold;
-}
-
-.profileImage {
-  height: 40px;
-  width: 40px;
-  border-radius: 20px;
-}
-
-.avatarPlaceholder {
-  height: 34px;
-  width: 34px;
-  margin-top: 10px;
-  border-radius: 20px;
-}
-
-.badgeCount {
-  width: 20px;
-  height: 20px;
-  background: #ef0808;
-  border-radius: 100px;
-  font-size: 13px;
-  font-weight: 500;
-  display: block;
-  line-height: 20px;
-  color: white;
-  position: absolute;
-  right: -4px;
-  bottom: -6px;
-}
-
-.AppName {
-  color: var(--app-name-text-color);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex-grow: 1;
-  order: 1;
-}
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  font-size: 24px;
-}
-
-.logoText {
-  display: block;
-  height: 16px;
-  width: auto;
-  fill: var(--app-name-text-color);
-}
-
-.block {
-  background-color: var(--card-background-color);
-  border: 1px solid var(--card-border-color);
-  flex-direction: column;
-  height: calc(100% - 54px);
-  overflow: hidden;
-  padding-bottom: 56px;
-  box-sizing: border-box;
-  scroll-snap-align: start;
-  width: 100%;
-}
-
-.blockContent {
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  scroll-snap-type: y mandatory;
-}
 
 .scrollable {
   scrollbar-color: var(--scrollbar-accent-color) var(--scrollbar-background-color);
@@ -1300,43 +1006,6 @@ a {
 .scrollable::-webkit-scrollbar-thumb:horizontal {
   border-radius: 6px;
   background-color: var(--scrollbar-accent-color);
-}
-
-.light .block {
-  box-shadow: 0 0 20px var(--card-border-color);
-}
-
-.blockHeader {
-  align-items: center;
-  color: var(--card-header-text-color);
-  display: flex;
-  font-size: 16px;
-  font-weight: 400;
-  gap: 6px;
-  height: 30px;
-  justify-content: center;
-  padding-bottom: 12px;
-  padding-top: 12px;
-  position: relative;
-}
-
-.blockHeader:hover {
-  background: linear-gradient(90deg, var(--card-actions-background-shadow) 0%, transparent 34%);
-}
-
-.blockHeader .maxTitle {
-  margin: 0;
-  padding: 0;
-  line-height: 13px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 180px;
-}
-
-.blockHeader:hover .blockHeaderLink,
-.blockHeader:hover .blockHeaderSettingsButton {
-  opacity: 1;
 }
 
 .menuItem {
@@ -1401,175 +1070,6 @@ a {
   }
 }
 
-.blockHeaderSettingsButton {
-  color: #96a2ae;
-  display: flex;
-  justify-content: center;
-  opacity: 0;
-  font-size: 1.2em;
-  transition: opacity 0.2s linear;
-  cursor: pointer;
-  &:focus {
-    cursor: pointer;
-    opacity: 1;
-  }
-}
-
-.blockHeaderLink {
-  align-items: center;
-  color: #96a2ae;
-  display: flex;
-  justify-content: center;
-  opacity: 0;
-  font-size: 1.2em;
-  transition: opacity 0.2s linear;
-}
-
-.blockHeaderLink:focus {
-  opacity: 1;
-}
-
-.blockHeaderDragButton {
-  align-items: center;
-  background: transparent;
-  border: none;
-  color: #96a2ae;
-  cursor: grab;
-  display: none;
-  font-size: 24px;
-  height: 100%;
-  justify-content: center;
-  left: 0;
-  padding: 0;
-  position: absolute;
-  top: 0;
-  width: 50px;
-}
-
-.blockHeader:hover .blockHeaderDragButton {
-  display: flex;
-}
-
-.draggedBlock {
-  transform: rotate(3deg);
-  opacity: 0.5;
-}
-.blockHeaderHighlight {
-  border-radius: 15px;
-  padding: 1px 6px;
-  border: 1px solid var(--chip-border-color);
-  background-color: var(--chip-background);
-  font-size: 0.9em;
-
-  max-width: 80px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.blockHeaderIcon {
-  display: flex;
-  height: 16px;
-  width: 16px;
-}
-.blockHeaderBadge {
-  width: auto;
-  font-size: 12px;
-  height: 20px;
-  background-color: var(--tooltip-accent-color);
-  border-radius: 20px;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  display: inline-flex;
-  padding: 0 6px;
-  text-transform: lowercase;
-  color: white;
-
-  &.past {
-    background-color: #dd5353;
-    margin-right: 4px;
-  }
-}
-.blockHeaderIcon img {
-  display: block;
-}
-
-.blockHeaderIcon .rss {
-  color: #ee802f;
-}
-
-/* Actions */
-.blockActions {
-  align-items: flex-end;
-  display: flex;
-  height: 100%;
-  justify-content: flex-end;
-  pointer-events: none;
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 30%;
-}
-
-.blockActions.active {
-  background: linear-gradient(to right, transparent, var(--card-actions-background-shadow));
-}
-
-.blockActionButton {
-  background-color: var(--card-action-button-background);
-  border-radius: 40px;
-  border: none;
-  box-shadow: 0 0 15px 2px var(--card-actions-background-shadow);
-  color: var(--card-action-button-color);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  height: 28px;
-  line-height: 12px;
-  opacity: 1;
-  padding: 0;
-  pointer-events: all;
-  text-align: center;
-  transition: opacity 0.3s ease, right 0.3s ease;
-  width: 28px;
-  margin-bottom: 6px;
-  margin-right: 6px;
-}
-
-.blockActionButton.active {
-  background-color: var(--card-active-action-button-background);
-  color: var(--card-active-action-button-color);
-}
-
-@media (hover: hover) {
-  .blockActionButton {
-    opacity: 0;
-  }
-
-  .blockRow:hover .blockActionButton,
-  .blockActionButton:focus-visible,
-  .blockActionButton.active {
-    opacity: 1;
-  }
-}
-
-/* Card (element) */
-.blockRow {
-  padding: 8px 16px;
-  position: relative;
-  scroll-snap-align: start;
-}
-
-.blockRow:hover {
-  background-color: var(--card-background-focus-color);
-}
-
-/* .blockContent > div > div > div:not(:last-child), .blockRow:not(:last-child) */
-.blockRow:not(:last-child) {
-  border-bottom: 1px solid var(--card-content-divider);
-}
 .rowCover {
   border-radius: 4px;
   display: flex;
@@ -1612,14 +1112,6 @@ a {
   display: block;
   width: 100%;
 }
-.dark .blockHeaderWhite {
-  color: white;
-}
-
-.light .blockHeaderWhite {
-  color: black;
-}
-
 .githubTitle {
   color: #0366d6;
 }
@@ -1728,39 +1220,6 @@ a {
 
 .backToHome a:hover {
   opacity: 0.7;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  order: 4;
-  transition: opacity 0.3s ease-out 0.1s, transform 0.3s ease-out 0.1s,
-    visibility 0.3s ease-out 0.1s;
-  width: 100%;
-}
-
-.slogan {
-  font-size: 16px;
-  font-weight: normal;
-  margin-left: 16px;
-  color: #788494;
-  margin-top: 8px;
-}
-
-.headerSelect {
-  background-color: transparent;
-  border: 0;
-  border-bottom: 2px solid var(--app-name-text-color);
-  color: inherit;
-  cursor: pointer;
-  font-weight: bold;
-  padding: 0;
-}
-
-.headerSelectIcon {
-  position: relative;
-  top: 2px;
 }
 
 /**
@@ -2035,10 +1494,6 @@ Producthunt item
     display: flex;
   }
 
-  .AppContent .block:nth-child(n + 2) {
-    display: none;
-  }
-
   ::-webkit-scrollbar {
     width: 0px;
     background: transparent;
@@ -2057,10 +1512,6 @@ Producthunt item
   }
 
   .AppFooter {
-    display: none;
-  }
-
-  .blockHeader {
     display: none;
   }
 
@@ -2161,49 +1612,9 @@ Producthunt item
   height: 100px;
 }
 
-.floatingFilter {
-  align-items: center;
-  background-color: rgb(44, 128, 232);
-  border-radius: 48px;
-  border: transparent;
-  bottom: 68px;
-  box-shadow: 0 2px 8px var(--card-actions-background-shadow);
-  display: flex;
-  height: 48px;
-  justify-content: center;
-  position: fixed;
-  right: 16px;
-  width: 48px;
-  z-index: 2;
-
-  & svg {
-    color: white;
-    font-size: 24px;
-  }
-}
-
-.floatingFilterBottomSheet .title {
-  font-size: 22px;
-  margin: 0 0 8px 0;
-}
-
-.floatingFilterIcon {
-  color: white;
-  font-size: 24px;
-}
-.overflowHidden {
-  overflow: hidden;
-}
 /* User */
 .profileImageContainer {
   position: relative;
-
-  img {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 2px solid #ff8f1f;
-  }
 
   .streak {
     position: absolute;
@@ -2245,18 +1656,11 @@ Producthunt item
   html {
     --max-layout-cards-count: 4;
   }
-  .App {
-    margin: 0 auto;
-  }
 }
 
 @media (min-width: 1800px) {
   html {
     --max-layout-cards-count: 5;
-  }
-  .App {
-    margin: 0 auto;
-    max-width: 1800px;
   }
 }
 
@@ -2264,29 +1668,13 @@ Producthunt item
   html {
     --max-layout-cards-count: 6;
   }
-  .App {
-    margin: 0 auto;
-    max-width: 3000px;
-  }
 }
 
 /* Small devices (portrait tablets and large phones, 600px and up) */
 @media (min-width: 768px) {
-  .floatingFilter {
-    display: none;
-  }
-
-  .block {
-    border-radius: 10px;
-    height: 100%;
-    padding-bottom: 0;
-  }
-
-  .blockContent {
-    height: calc(100% - 54px);
-  }
-
   .searchBar {
+    order: unset;
+    width: auto;
     flex-grow: 1;
     margin: 0 auto;
     position: relative;
@@ -2313,55 +1701,7 @@ Producthunt item
   }
 }
 
-/* Medium devices (landscape tablets, 768px and up) */
-@media (min-width: 768px) {
-  .AppHeader {
-    height: auto;
-  }
-
-  .AppName {
-    flex-grow: unset;
-    width: auto;
-  }
-
-  .searchBar {
-    width: auto;
-  }
-
-  .AppName,
-  .searchBar,
-  .extras,
-  .tags {
-    order: unset;
-  }
-}
-
 /***** PAGE ****/
-.Page {
-  max-width: 1024px;
-  margin: 0 auto;
-  color: var(--primary-text-color);
-}
-
-.Page .title {
-  color: var(--primary-text-color);
-}
-
-.Page button {
-  background: var(--card-background-color);
-  border: none;
-  border-radius: 20px;
-  border: 1px solid var(--card-border-color);
-  padding: 8px 16px;
-  color: var(--primary-text-color);
-  cursor: pointer;
-}
-
-.Page .buttonIcon {
-  position: relative;
-  vertical-align: middle;
-}
-
 .layoutLayers {
   display: flex;
   flex-direction: column;
@@ -2375,14 +1715,6 @@ Producthunt item
 }
 
 /*Helpers */
-.noMargin {
-  margin: 0 !important;
-}
-
-.marginLeftAuto {
-  margin-left: auto;
-}
-
 .hideScrollBar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -2418,9 +1750,6 @@ Producthunt item
   padding: 10px 20px;
   border-radius: 10px;
 }
-.capitalize {
-  text-transform: capitalize;
-}
 .snapDisabled {
   scroll-snap-type: none;
 }
@@ -2453,44 +1782,6 @@ Modal
   backdrop-filter: blur(2px);
 }
 
-.modalHeader {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-  position: relative;
-}
-
-.modalTitle {
-  margin: 0;
-  padding: 0;
-  color: var(--primary-text-color);
-  font-size: 1.3em;
-  display: inline-flex;
-  width: 100%;
-  column-gap: 8px;
-  align-items: center;
-}
-.modalCloseBtn {
-  align-items: center;
-  position: absolute;
-  background-color: transparent;
-  border-radius: 50%;
-  top: 0;
-  right: 0;
-  border: none;
-  color: var(--primary-text-color);
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  margin: 0;
-  padding: 0;
-  text-align: center;
-}
-.modalCloseBtn:hover {
-  opacity: 0.7;
-}
 .settingContent .form {
   display: flex;
   flex-direction: row;
@@ -2499,9 +1790,6 @@ Modal
 }
 
 @media (max-width: 768px) {
-  .extras {
-    display: none;
-  }
   .Modal {
     left: 0;
     top: 0;
@@ -2513,14 +1801,5 @@ Modal
     position: relative;
     box-shadow: none;
     width: auto;
-  }
-}
-
-.mobileOnly {
-  display: none;
-}
-@media (max-width: 768px) {
-  .mobileOnly {
-    display: block;
   }
 }

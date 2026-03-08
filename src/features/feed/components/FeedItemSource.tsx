@@ -14,7 +14,7 @@ const SOURCE_MAP: Record<string, React.ReactNode> = {
   ),
   github: (
     <>
-      <SiGithub className="blockHeaderWhite" /> Github
+      <SiGithub className="text-black dark:text-white" /> Github
     </>
   ),
   reddit: (
@@ -24,12 +24,12 @@ const SOURCE_MAP: Record<string, React.ReactNode> = {
   ),
   medium: (
     <>
-      <FaMediumM className="blockHeaderWhite" /> Medium
+      <FaMediumM className="text-black dark:text-white" /> Medium
     </>
   ),
   devto: (
     <>
-      <FaDev className="blockHeaderWhite" /> Dev.to
+      <FaDev className="text-black dark:text-white" /> Dev.to
     </>
   ),
   hashnode: (
@@ -49,7 +49,7 @@ const SOURCE_MAP: Record<string, React.ReactNode> = {
   ),
   indiehackers: (
     <>
-      <CgIndieHackers className="blockHeaderWhite" /> Indiehackers
+      <CgIndieHackers className="text-black dark:text-white" /> Indiehackers
     </>
   ),
 }

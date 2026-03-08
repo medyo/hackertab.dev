@@ -27,7 +27,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
     analyticsTag: 'github',
     label: 'Github repositories',
     component: GithubCard,
-    icon: <SiGithub className="blockHeaderWhite" />,
+    icon: <SiGithub className="text-black dark:text-white" />,
     link: 'https://github.com/',
     type: 'supported',
   },
@@ -51,7 +51,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
   },
   {
     value: 'devto',
-    icon: <FaDev className="blockHeaderWhite" />,
+    icon: <FaDev className="text-black dark:text-white" />,
     analyticsTag: 'devto',
     label: 'DevTo',
     component: DevtoCard,
@@ -96,7 +96,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
   },
   {
     value: 'freecodecamp',
-    icon: <FaFreeCodeCamp className="blockHeaderWhite" />,
+    icon: <FaFreeCodeCamp className="text-black dark:text-white" />,
     analyticsTag: 'freecodecamp',
     label: 'FreeCodeCamp',
     component: FreecodecampCard,
@@ -105,7 +105,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
   },
   {
     value: 'indiehackers',
-    icon: <CgIndieHackers className="blockHeaderWhite" />,
+    icon: <CgIndieHackers className="text-black dark:text-white" />,
     analyticsTag: 'indiehackers',
     label: 'IndieHackers',
     component: IndiehackersCard,
@@ -114,7 +114,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
   },
   {
     value: 'medium',
-    icon: <FaMediumM className="blockHeaderWhite" />,
+    icon: <FaMediumM className="text-black dark:text-white" />,
     analyticsTag: 'medium',
     label: 'Medium',
     component: MediumCard,

@@ -92,7 +92,7 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
         </p>
         <div className="mb-5 inline-flex w-full flex-col items-center justify-items-center gap-4">
           <Button
-            startIcon={<FaGithub className="blockHeaderWhite text-2xl" />}
+            startIcon={<FaGithub className="text-2xl text-black dark:text-white" />}
             isLoading={getOauthLink.isLoading && getOauthLink.data?.['provider'] === 'github.com'}
             onClick={() => {
               signIn(githubAuthProvider)

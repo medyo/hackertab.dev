@@ -46,11 +46,14 @@ const SortableItem = ({ id, card, withAds }: SortableItemProps) => {
     <div ref={setNodeRef} style={style}>
       <Component
         meta={card}
-        className={clsx(isDragging && 'draggedBlock')}
+        className={clsx(isDragging && 'rotate-3 opacity-50')}
         withAds={withAds}
         knob={
           <DesktopBreakpoint>
-            <button className="card-header-drag" {...attributes} {...listeners}>
+            <button
+              className="absolute left-0 top-0 hidden h-full w-12 cursor-grab items-center justify-center border-0 bg-transparent p-0 text-2xl text-[#96a2ae] opacity-0 transition-opacity duration-200 group-hover/card-header:flex group-hover/card-header:opacity-100 focus-visible:flex focus-visible:opacity-100"
+              {...attributes}
+              {...listeners}>
               <MdOutlineDragIndicator />
             </button>
           </DesktopBreakpoint>

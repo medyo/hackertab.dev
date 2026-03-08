@@ -88,7 +88,9 @@ export const TopicSettings = () => {
         />
       ) : (
         <div>
-          <p className="errorMsg">You are not following any topics yet. Start exploring below!</p>
+          <p className="m-auto p-4 text-center text-base leading-6">
+            You are not following any topics yet. Start exploring below!
+          </p>
         </div>
       )}
 
@@ -111,7 +113,7 @@ export const TopicSettings = () => {
       <div className="mt-3 flex flex-col gap-6">
         {Object.keys(groupedTags).length == 0 ? (
           <div>
-            <p className="errorMsg">
+            <p className="m-auto p-4 text-center text-base leading-6">
               No results found, try adjusting your search keyword.
               <br />
               If you think this technology is missing, feel free to{' '}

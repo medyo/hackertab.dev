@@ -70,25 +70,28 @@ export const Header = () => {
 
   return (
     <>
-      <header className="AppHeader">
-        <span className="AppName">
-          <span className="logo">
+      <header className="sticky top-0 z-[1] mx-[1%] mt-2.5 flex flex-row flex-wrap items-center content-center gap-2.5">
+        <span className="order-1 mr-auto inline-flex items-center gap-1 !rounded-none !bg-transparent !p-0 text-[var(--app-name-text-color)] md:order-none md:mr-0">
+          <span className="inline-flex items-center text-2xl">
             <CgTab />
           </span>
           <Link to="/" className="inline-flex items-center">
-            <HackertabLogo aria-label="hackertab.dev" className="logoText" />
+            <HackertabLogo
+              aria-label="hackertab.dev"
+              className="inline-block h-4 w-auto fill-[var(--app-name-text-color)]"
+            />
           </Link>
           <Changelog />
         </span>
         <SearchEngineBar />
-        <div className="buttonsFlex extras mobileOnly">
+        <div className="order-2 inline-flex flex-row content-center gap-2 md:hidden">
           <CircleButton onClick={onSettingsClick}>
             <BsFillGearFill />
           </CircleButton>
         </div>
-        <div className="buttonsFlex extras">
+        <div className="order-2 hidden flex-row content-center gap-2 md:inline-flex md:order-none">
           {isDNDModeActive() && (
-            <Button onClick={onUnpauseClicked} className="dndButton">
+            <Button onClick={onUnpauseClicked} className="font-bold">
               <MdDoDisturbOff />
               Unpause
             </Button>
@@ -108,7 +111,7 @@ export const Header = () => {
           </CircleButton>
           <CircleButton
             isLoading={isConnecting}
-            className={clsx('profileImageContainer', !isConnected && 'overflowHidden')}
+            className={clsx('profileImageContainer', !isConnected && 'overflow-hidden')}
             onClick={() => {
               if (isConnected) {
                 navigate('/settings/general')
@@ -118,7 +121,10 @@ export const Header = () => {
             }}>
             {isConnected ? (
               <>
-                <img className="profileImage" src={user?.imageURL} />
+                <img
+                  className="h-10 w-10 rounded-full border-2 border-[#ff8f1f]"
+                  src={user?.imageURL}
+                />
                 <div className="streak">
                   <span className="content">
                     <StreakIcon className="icon" /> {user?.streak || 1}
@@ -126,7 +132,7 @@ export const Header = () => {
                 </div>
               </>
             ) : (
-              <AvatarPlaceholder className="avatarPlaceholder" />
+              <AvatarPlaceholder className="mt-2.5 h-9 w-9 rounded-full" />
             )}
           </CircleButton>
         </div>

@@ -23,7 +23,7 @@ export const CardsNumberSettings = () => {
   return (
     <SettingsField title="Max number of cards to display">
       <ChipsSet
-        className={'noMargin alternative-color'}
+        className={'m-0 alternative-color'}
         canSelectMultiple={false}
         options={[
           {

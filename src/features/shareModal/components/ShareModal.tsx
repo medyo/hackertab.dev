@@ -79,10 +79,10 @@ export const ShareModal = ({ showModal, closeModal, shareData }: ShareModalProps
         },
       }}
       overlayClassName="Overlay">
-      <div className="modalHeader">
-        <h1 className="modalTitle">Share</h1>
+      <div className="mb-4 flex items-center justify-between border-b border-card-divider pb-2">
+        <h1 className="m-0 p-0 text-xl text-text-primary">Share</h1>
         <button
-          className="modalCloseBtn"
+          className="m-0 cursor-pointer border-0 bg-transparent p-0 text-2xl text-text-primary transition-opacity duration-200 hover:opacity-70"
           onClick={() => closeModal()}
           aria-label="Close share modal">
           <VscClose size="24" />

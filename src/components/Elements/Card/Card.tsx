@@ -60,21 +60,32 @@ export const Card = React.forwardRef<HTMLDivElement, RootCardProps>(
           className
         )}>
         <MobileBreakpoint>
-          {settingsComponent && <button className="floatingFilter">{settingsComponent}</button>}
+          {settingsComponent && (
+            <button
+              className="fixed right-4 bottom-16 z-[2] flex size-12 items-center justify-center rounded-full border border-transparent bg-primary text-white shadow-[0_2px_8px_var(--card-actions-shadow)] md:hidden [&_svg]:text-2xl">
+              {settingsComponent}
+            </button>
+          )}
         </MobileBreakpoint>
-        <div className="card-header relative flex items-center justify-center gap-1.5 text-base font-normal text-card-header-fg">
+        <div className="group/card-header relative flex h-14 items-center justify-center gap-1.5 py-3 text-base font-normal text-card-header-fg hover:bg-[linear-gradient(90deg,var(--card-actions-shadow)_0%,transparent_34%)]">
           {knob}
-          <span className="card-header-icon">{icon}</span> {titleComponent || label}{' '}
+          <span className="flex size-4">{icon}</span> {titleComponent || label}{' '}
           <DesktopBreakpoint>
             {settingsComponent && (
-              <span className="card-header-settings">{settingsComponent}</span>
+              <span className="flex cursor-pointer justify-center text-[1.2em] text-[#96a2ae] opacity-0 transition-opacity duration-200 group-hover/card-header:opacity-100 focus-within:opacity-100">
+                {settingsComponent}
+              </span>
             )}
           </DesktopBreakpoint>
-          {badge && <span className="card-header-badge">{badge}</span>}
+          {badge && (
+            <span className="inline-flex h-5 w-auto items-center justify-center rounded-full bg-[var(--tooltip-accent-color)] px-1.5 text-center text-xs lowercase text-white">
+              {badge}
+            </span>
+          )}
         </div>
 
         {canAdsLoad && withAds && !user?.isSupporter && (
-          <div className="ad-wrapper blockRow">
+          <div className="relative snap-start border-b border-card-divider px-4 py-2 hover:bg-card-focus">
             <AdvBanner />
           </div>
         )}
