@@ -9,13 +9,12 @@ export const ScrollCardsNavigator = () => {
   const [leftButtonVisible, setLeftButtonVisible] = useState(false)
   const [rightButtonVisible, setRightButtonVisible] = useState(false)
   const scrollBarContainer = useRef<HTMLElement | null>(null)
-  const CARDS = 'Cards'
 
   const handleScroll = (e: Event) => {
     const target = e.target as HTMLElement
 
-    // Prevent scrolling conflicts between CARDS and children
-    if (!target.classList.contains(CARDS)) {
+    // Prevent scrolling conflicts between cards container and child elements
+    if (target.getAttribute('data-cards-container') !== 'true') {
       return
     }
 
@@ -39,7 +38,7 @@ export const ScrollCardsNavigator = () => {
   }, [])
 
   useLayoutEffect(() => {
-    scrollBarContainer.current = document.querySelector(`.${CARDS}`)
+    scrollBarContainer.current = document.querySelector('[data-cards-container="true"]')
   }, [])
 
   useEffect(() => {
@@ -76,18 +75,18 @@ export const ScrollCardsNavigator = () => {
       {leftButtonVisible && (
         <button
           aria-label="Previous cards"
-          className="scrollButton"
+          className="absolute left-0 top-[45%] z-[2] hidden size-12 cursor-pointer items-center justify-center rounded-full border-0 bg-card-action-bg text-card-action-fg opacity-80 shadow-[0_0_20px_var(--card-border-color)] hover:opacity-100 md:flex"
           onClick={() => scrollTo('left')}
-          style={{ left: 0 }}>
+          >
           <FiChevronLeft size={32} />
         </button>
       )}
       {rightButtonVisible && (
         <button
           aria-label="Next cards"
-          className="scrollButton"
+          className="absolute right-0 top-[45%] z-[2] hidden size-12 cursor-pointer items-center justify-center rounded-full border-0 bg-card-action-bg text-card-action-fg opacity-80 shadow-[0_0_20px_var(--card-border-color)] hover:opacity-100 md:flex"
           onClick={() => scrollTo('right')}
-          style={{ right: 0 }}>
+          >
           <FiChevronRight size={32} />
         </button>
       )}

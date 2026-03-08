@@ -34,7 +34,7 @@ export const SearchBar = ({
 
   return (
     <form
-      className="searchBar relative order-3 flex w-full items-center transition-all duration-300 md:order-none md:mx-auto md:w-auto md:flex-1"
+      className="relative order-3 flex w-full items-center transition-[opacity,transform,visibility] duration-300 md:order-none md:mx-auto md:w-auto md:flex-1"
       onSubmit={handleSubmit}>
       {iconStart}
       <input

@@ -1,5 +1,11 @@
 import { BiCommentDetail } from 'react-icons/bi'
-import { CardItemWithActions, CardLink, CardMetaContainer, CardMetaItem } from 'src/components/Elements'
+import {
+  CardCompactCounter,
+  CardItemWithActions,
+  CardLink,
+  CardMetaContainer,
+  CardMetaItem,
+} from 'src/components/Elements'
 
 import { MdAccessTime } from 'react-icons/md'
 import { ColoredLanguagesBadge } from 'src/components/Elements'
@@ -31,10 +37,7 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
               [Attributes.LANGUAGE]: selectedTag?.value,
             }}>
             {listingMode === 'compact' && (
-              <div className="counterWrapper">
-                <AiTwotoneHeart />
-                <span className="value">{item.points_count || 0}</span>
-              </div>
+              <CardCompactCounter icon={<AiTwotoneHeart />} value={item.points_count || 0} />
             )}
             <div>{item.title}</div>
           </CardLink>

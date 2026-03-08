@@ -64,3 +64,22 @@ export const CardMetaItem = ({
     </span>
   )
 }
+
+type CardCompactCounterProps = {
+  icon: React.ReactNode
+  value: React.ReactNode
+  className?: string
+}
+
+export const CardCompactCounter = ({ icon, value, className }: CardCompactCounterProps) => {
+  return (
+    <span
+      className={clsx(
+        'mr-1 flex w-8 min-w-8 flex-col items-center text-center text-text-secondary',
+        className
+      )}>
+      <span className="leading-none">{icon}</span>
+      <span className="mt-1 text-sm leading-none">{value}</span>
+    </span>
+  )
+}

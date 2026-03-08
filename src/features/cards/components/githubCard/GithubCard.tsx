@@ -10,7 +10,7 @@ import { useGetGithubRepos } from '../../api/getGithubRepos'
 import { useLazyListLoad } from '../../hooks/useLazyListLoad'
 import { useSelectedTags } from '../../hooks/useSelectedTags'
 import { CardHeaderPill } from '../CardHeaderPill'
-import { MemoizedCardSettings } from '../CardSettings'
+import { CARD_MENU_ITEM_CLASS, MemoizedCardSettings } from '../CardSettings'
 import RepoItem from './RepoItem'
 
 const GLOBAL_TAG = { label: 'Global', value: 'global' }
@@ -77,7 +77,7 @@ export function GithubCard(props: CardPropsType) {
             <>
               {dateRanges.map((date) => (
                 <MenuItem
-                  className={`menuItem`}
+                  className={CARD_MENU_ITEM_CLASS}
                   value={date.value}
                   disabled={selectedDateRange.value === date.value}
                   onClick={() => {

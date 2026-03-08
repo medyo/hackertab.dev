@@ -2,7 +2,13 @@ import { BiCommentDetail } from 'react-icons/bi'
 import { FaChevronUp } from 'react-icons/fa'
 import { MdAccessTime } from 'react-icons/md'
 import { VscTriangleUp } from 'react-icons/vsc'
-import { CardItemWithActions, CardLink, CardMetaContainer, CardMetaItem } from 'src/components/Elements'
+import {
+  CardCompactCounter,
+  CardItemWithActions,
+  CardLink,
+  CardMetaContainer,
+  CardMetaItem,
+} from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
@@ -30,10 +36,7 @@ export const ArticleItem = (props: BaseItemPropsType<Article>) => {
                 [Attributes.SOURCE]: analyticsTag,
               }}>
               {listingMode === 'compact' && (
-                <span className="counterWrapper">
-                  <VscTriangleUp />
-                  <span className="value">{item.points_count}</span>
-                </span>
+                <CardCompactCounter icon={<VscTriangleUp />} value={item.points_count} />
               )}
 
               <span>{item.title}</span>

@@ -47,7 +47,7 @@ export const SettingsLayout = () => {
           })}
         </nav>
 
-        <div className="settings-panel h-auto w-full rounded-xl bg-card-bg">
+        <div className="h-auto w-full rounded-xl bg-card-bg shadow-[0_0_12px_var(--card-border-color)]">
           <React.Suspense fallback={<></>}>
             <Outlet />
           </React.Suspense>

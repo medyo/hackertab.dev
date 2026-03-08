@@ -39,7 +39,6 @@ export const App = () => {
   }, [maxVisibleCards])
 
   useEffect(() => {
-    document.body.classList.remove('preload')
     setupAnalytics()
     setupIdentification()
     const adVerifier = async () => {
@@ -79,8 +78,10 @@ export const App = () => {
       {!onboardingCompleted && <OnboardingModal />}
       <div
         className={clsx(
-          'layoutLayers hideScrollBar',
-          layout === 'cards' ? 'cardsLayout' : 'gridLayout'
+          'flex h-screen flex-col overflow-y-scroll [scroll-snap-type:y_mandatory] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:snap-end',
+          layout === 'cards'
+            ? 'md:mx-[1%]'
+            : 'md:mt-[1%] md:shadow-[0_-10px_20px_-15px_var(--card-border-color)]'
         )}>
         {isDNDModeActive() && <DNDLayout />}
         <AppContentLayout />

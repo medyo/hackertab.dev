@@ -23,10 +23,14 @@ export const DeleteAccount = () => {
       .then(() => {
         logout()
         trackUserDelete()
-        toast('Account deleted successfully', { theme: 'successToast' })
+        toast('Account deleted successfully', {
+          className: 'rounded-[10px] bg-[#52c41a] px-5 py-2.5 text-white',
+        })
       })
       .catch(() => {
-        toast('Failed to delete account', { theme: 'defaultToast' })
+        toast('Failed to delete account', {
+          className: 'rounded-[10px] bg-card-bg px-5 py-2.5 text-text-primary',
+        })
       })
   }
 

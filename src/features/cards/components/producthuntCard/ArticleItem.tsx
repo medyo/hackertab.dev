@@ -13,9 +13,9 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Product>) => {
       source={analyticsTag}
       item={{ ...item, title: item.title }}
       cardItem={
-        <div className="phItem">
-          <img className="phImage" loading="lazy" src={item.image_url} alt={item.title} />
-          <div className="phContent">
+        <div className="flex flex-row">
+          <img className="mr-3 size-[52px]" loading="lazy" src={item.image_url} alt={item.title} />
+          <div className="flex basis-full flex-col">
             <CardLink
               link={item.url}
               appendRef={false}
@@ -45,9 +45,9 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Product>) => {
               </CardMetaContainer>
             )}
           </div>
-          <div className="phVote">
+          <div className="ml-1 block h-0 w-[45px] rounded-[2px] border border-card-border px-2 py-3 text-center">
             <VscTriangleUp className="inline-block align-[-0.125em]" />
-            <span className="phVotesCount">{item.votes_count}</span>
+            <span className="mt-1 block text-sm font-bold">{item.votes_count}</span>
           </div>
         </div>
       }

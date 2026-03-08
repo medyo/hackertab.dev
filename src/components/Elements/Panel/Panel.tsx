@@ -1,7 +1,7 @@
 import { clsx } from 'clsx'
 
 const variants = {
-  information: 'panel-information',
+  information: 'bg-[#cce6ff] text-black dark:bg-[#1f242a] dark:text-white',
   warning: 'bg-warning/15 text-warning',
 }
 type PanelProps = {

@@ -36,7 +36,10 @@ export const DropDownMenu = ({
         {label}
         <RiArrowDownSFill className="relative ml-1 top-0.5" />
       </button>
-      <Menu id={tagId} animation={animation.fade}>
+      <Menu
+        id={tagId}
+        animation={animation.fade}
+        className="!bg-card-bg [&_.react-contexify__item__content]:!text-text-primary [&_.react-contexify__item__content:hover]:!bg-[var(--app-name-text-color)] [&_.react-contexify__item__content:hover]:!text-bg [&_.react-contexify__item__content:active]:!bg-[var(--app-name-text-color)] [&_.react-contexify__item__content:active]:!text-bg">
         {data &&
           data.map((tag) => {
             return (

@@ -1,6 +1,12 @@
 import { BiCommentDetail } from 'react-icons/bi'
 import { MdAccessTime, MdWavingHand } from 'react-icons/md'
-import { CardItemWithActions, CardLink, CardMetaContainer, CardMetaItem } from 'src/components/Elements'
+import {
+  CardCompactCounter,
+  CardItemWithActions,
+  CardLink,
+  CardMetaContainer,
+  CardMetaItem,
+} from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
@@ -26,10 +32,7 @@ const ArticleItem = ({ item, selectedTag, analyticsTag }: BaseItemPropsType<Arti
               [Attributes.LANGUAGE]: selectedTag?.value,
             }}>
             {listingMode === 'compact' && (
-              <div className="counterWrapper">
-                <MdWavingHand />
-                <span className="value">{item.points_count || 0}</span>
-              </div>
+              <CardCompactCounter icon={<MdWavingHand />} value={item.points_count || 0} />
             )}
             <div>{item.title}</div>
           </CardLink>

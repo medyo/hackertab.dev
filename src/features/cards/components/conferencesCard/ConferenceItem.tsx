@@ -14,6 +14,7 @@ import {
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { BaseItemPropsType, Conference } from 'src/types'
+import { CARD_MENU_CLASS, CARD_MENU_ITEM_CLASS } from '../CardSettings'
 import { CALENDAR_PROVIDERS } from '../../config'
 
 const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) => {
@@ -91,7 +92,7 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
       return (
         <MenuItem
           key={key}
-          className={`menuItem`}
+          className={CARD_MENU_ITEM_CLASS}
           onClick={() => {
             addToCalendar({
               title: `${item.title}, ${conferenceLocation?.label || ''}`,
@@ -101,7 +102,7 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
               location: location,
             })
           }}>
-          <Logo className="calendarProviderIcon" /> Add to {name}
+          <Logo className="mr-1.5 inline-block size-4 rounded align-sub" /> Add to {name}
         </MenuItem>
       )
     })
@@ -125,7 +126,7 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
               theming="dark"
               portal={true}
               transition
-              className={`menuItem`}
+              menuClassName={CARD_MENU_CLASS}
               direction={'bottom'}
               align="start">
               {calendarProvidersMenu}

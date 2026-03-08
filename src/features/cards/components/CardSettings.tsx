@@ -29,6 +29,10 @@ type CardSettingsProps = {
 
 const DEFAULT_SORT_OPTIONS = [{ label: 'Newest', value: 'published_at', icon: <MdDateRange /> }]
 const SPECIAL_LABELS = ['global', MY_LANGUAGES_OPTION.label.toLowerCase()]
+export const CARD_MENU_ITEM_CLASS =
+  'flex flex-row gap-2 font-nunito text-base text-card-header-fg dark:text-text-primary [&.szh-menu__item--disabled]:cursor-not-allowed [&.szh-menu__item--disabled]:text-text-secondary [&.szh-menu__item--disabled]:opacity-60 [&_svg]:text-[1.1em]'
+export const CARD_MENU_CLASS =
+  'dark:rounded-xl dark:border dark:border-card-border dark:bg-card-bg dark:shadow-[0_0_20px_var(--card-border-color)] dark:[&_.szh-menu__divider]:bg-card-border dark:[&_.szh-menu__item--hover]:bg-[var(--app-name-text-color)] dark:[&_.szh-menu__item--hover]:text-bg dark:[&_.szh-menu__submenu]:bg-card-bg'
 
 const CardSettings = ({
   id,
@@ -85,15 +89,16 @@ const CardSettings = ({
       menuButton={menuIcon}
       theming="dark"
       portal={true}
-      className={`menuItem`}
+      menuClassName={CARD_MENU_CLASS}
       transition
       direction={'bottom'}
       align="start">
       {customStartMenuItems}
       {showLanguageFilter && userTagsMemo.length > 0 && (
         <SubMenu
+          menuClassName={CARD_MENU_CLASS}
           label={
-            <span className={`menuItem`}>
+            <span className={CARD_MENU_ITEM_CLASS}>
               <AiOutlineCode /> Language
             </span>
           }>
@@ -101,7 +106,7 @@ const CardSettings = ({
             <>
               {i === firstSpecialIndex && <MenuDivider />}
               <MenuItem
-                className={`menuItem`}
+                className={CARD_MENU_ITEM_CLASS}
                 type="radio"
                 value={tag.value}
                 key={tag.value}
@@ -118,16 +123,17 @@ const CardSettings = ({
 
       {showDateRangeFilter && (
         <SubMenu
+          menuClassName={CARD_MENU_CLASS}
           className="subMenuItem"
           label={
-            <span className={`menuItem`}>
+            <span className={CARD_MENU_ITEM_CLASS}>
               <LiaSortSolid />
               Sort by
             </span>
           }>
           {resolvedSortOptions.map((option) => (
             <MenuItem
-              className={`menuItem`}
+              className={CARD_MENU_ITEM_CLASS}
               key={option.value}
               disabled={sortBy === option.value}
               onClick={() => {
@@ -140,14 +146,14 @@ const CardSettings = ({
       )}
       {(showDateRangeFilter || showLanguageFilter) && <MenuDivider />}
       <MenuItem
-        className={`menuItem`}
+        className={CARD_MENU_ITEM_CLASS}
         onClick={() => {
           removeCard(id)
         }}>
         <IoTrashBinOutline />
         Remove card
       </MenuItem>
-      <MenuItem className={`menuItem`} onClick={onOpenSourceUrlClicked} disabled={!url}>
+      <MenuItem className={CARD_MENU_ITEM_CLASS} onClick={onOpenSourceUrlClicked} disabled={!url}>
         <BsBoxArrowInUpRight />
         Open in new tab
       </MenuItem>

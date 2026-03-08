@@ -32,7 +32,7 @@ export const ConfigurationWrapper = ({ children }: ConfigurationWrapperProps) =>
 
   if (isLoading) {
     return (
-      <div className="appLoading">
+      <div className="flex h-screen w-screen items-center justify-center">
         <BeatLoader color={'#A9B2BD'} loading={true} size={15} />
       </div>
     )

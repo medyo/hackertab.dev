@@ -3,6 +3,7 @@ import { BiCommentDetail } from 'react-icons/bi'
 import { MdAccessTime } from 'react-icons/md'
 import {
   CardItemWithActions,
+  CardCompactCounter,
   CardLink,
   CardMetaContainer,
   CardMetaItem,
@@ -33,10 +34,7 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
               [Attributes.SOURCE]: analyticsTag,
             }}>
             {listingMode === 'compact' && (
-              <div className="counterWrapper">
-                <AiOutlineLike />
-                <span className="value">{item.points_count}</span>
-              </div>
+              <CardCompactCounter icon={<AiOutlineLike />} value={item.points_count} />
             )}
             <div>{item.title}</div>
           </CardLink>

@@ -31,7 +31,9 @@ export const BookmarkItem = ({ item, appendRef = false }: BookmarkItemProps) => 
   const unBookmark = () => {
     unbookmarkPost(item)
     trackLinkUnBookmark(analyticsAttrs)
-    toast('Link removed from the bookmarks', { theme: 'defaultToast' })
+    toast('Link removed from the bookmarks', {
+      className: 'rounded-[10px] bg-card-bg px-5 py-2.5 text-text-primary',
+    })
   }
   return (
     <div className="flex flex-row border-b border-card-divider pb-3 pr-3">
@@ -105,7 +107,9 @@ export const BookmarkSettings = () => {
         initState({
           userBookmarks: [...userBookmarks, ...validatedData],
         })
-        toast('Your bookmarks have been successfully imported', { theme: 'defaultToast' })
+        toast('Your bookmarks have been successfully imported', {
+          className: 'rounded-[10px] bg-card-bg px-5 py-2.5 text-text-primary',
+        })
       }
       reader.readAsText(file)
     }
