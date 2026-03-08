@@ -34,7 +34,7 @@ const SOURCE_MAP: Record<string, React.ReactNode> = {
   ),
   hashnode: (
     <>
-      <img alt="hn" className="feedItemSource" src={HashNodeIcon} /> Hashnode
+      <img alt="hn" className="size-3" src={HashNodeIcon} /> Hashnode
     </>
   ),
   hackernews: (
@@ -44,7 +44,7 @@ const SOURCE_MAP: Record<string, React.ReactNode> = {
   ),
   lobsters: (
     <>
-      <img alt="lobsters" className="feedItemSource" src={LobstersIcon} /> Lobsters
+      <img alt="lobsters" className="size-3" src={LobstersIcon} /> Lobsters
     </>
   ),
   indiehackers: (
@@ -66,19 +66,20 @@ export const FeedItemSource = memo(({ source }: { source: string }) => {
         <img
           src={`https://icons.duckduckgo.com/ip3/${source}.ico`}
           alt={source}
-          className="feedItemSourceFallback"
+          className="size-3"
           onError={() => {
             setFallback(true)
           }}
-        />{' '}
-        <span className="sourceName">{source}</span>
+        />
+        <span className="normal-case first-letter:capitalize">{source}</span>
       </>
     )
   }
 
   return (
     <>
-      <GoDotFill className="rowItemIcon" /> <span className="sourceName">{source}</span>
+      <GoDotFill className="inline-block align-[-0.125em]" />{' '}
+      <span className="normal-case first-letter:capitalize">{source}</span>
     </>
   )
 })

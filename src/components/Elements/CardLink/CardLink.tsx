@@ -21,7 +21,7 @@ export const CardLink = ({
     <ClickableItem
       link={link}
       className={
-        'flex flex-row text-base text-text-primary no-underline' +
+        'flex text-base text-text-primary no-underline' +
         (className ? ` ${className}` : '')
       }
       analyticsAttributes={analyticsAttributes}

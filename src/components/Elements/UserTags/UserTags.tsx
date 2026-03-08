@@ -56,7 +56,7 @@ export const UserTags = () => {
   }, [userSelectedTags])
 
   const tagClasses =
-    'inline-flex items-center justify-center cursor-pointer rounded-full border border-tag-border bg-tag-bg px-2 py-0.5 font-medium leading-none text-tag-fg hover:bg-primary-hover'
+    'inline-flex items-center justify-center cursor-pointer rounded-full border border-transparent bg-tag-bg gap-2 px-2 py-0.5 font-medium leading-none text-tag-fg hover:bg-primary-hover dark:border-tag-border'
 
   return (
     <div className="order-4 flex w-full flex-wrap gap-2 transition-all duration-300 ease-out md:order-none">
@@ -66,7 +66,7 @@ export const UserTags = () => {
         </button>
       ))}
       <Link to="/settings/topics" className={tagClasses} aria-label="Open settings">
-        <TiPlus />
+        <TiPlus className="text-white" />
       </Link>
     </div>
   )

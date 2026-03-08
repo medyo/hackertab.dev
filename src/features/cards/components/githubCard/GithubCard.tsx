@@ -9,6 +9,7 @@ import { CardPropsType, Repository } from 'src/types'
 import { useGetGithubRepos } from '../../api/getGithubRepos'
 import { useLazyListLoad } from '../../hooks/useLazyListLoad'
 import { useSelectedTags } from '../../hooks/useSelectedTags'
+import { CardHeaderPill } from '../CardHeaderPill'
 import { MemoizedCardSettings } from '../CardSettings'
 import RepoItem from './RepoItem'
 
@@ -54,13 +55,8 @@ export function GithubCard(props: CardPropsType) {
   const headerTitle = useMemo(() => {
     return (
       <>
-        Github{' '}
-        <span className="max-w-20 overflow-hidden text-ellipsis whitespace-nowrap rounded-full border border-chip-border bg-chip-bg px-1.5 py-px text-sm">
-          {selectedTag.label}
-        </span>{' '}
-        <span className="max-w-20 overflow-hidden text-ellipsis whitespace-nowrap rounded-full border border-chip-border bg-chip-bg px-1.5 py-px text-sm">
-          {selectedDateRange.label.toLowerCase()}
-        </span>
+        Github <CardHeaderPill>{selectedTag.label}</CardHeaderPill>{' '}
+        <CardHeaderPill>{selectedDateRange.label.toLowerCase()}</CardHeaderPill>
       </>
     )
   }, [selectedTag, selectedDateRange])

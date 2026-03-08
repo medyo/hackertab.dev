@@ -16,13 +16,13 @@ export const OnboardingModal = () => {
       shouldCloseOnOverlayClick={false}
       shouldFocusAfterRender={false}
       contentLabel="Onboarding"
-      className="Modal scrollable"
+      className="relative h-screen w-full overflow-y-auto bg-card-bg p-6 scrollable md:absolute md:left-1/2 md:top-1/2 md:h-auto md:max-h-screen md:w-full md:max-w-2xl md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-lg md:shadow-2xl"
       style={{
         overlay: {
           zIndex: 3,
         },
       }}
-      overlayClassName="Overlay">
+      overlayClassName="fixed inset-0 bg-overlay backdrop-blur-sm">
       <div className="pt-6">
         <HelloTab />
       </div>

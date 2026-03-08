@@ -18,10 +18,10 @@ export const FeedItemHeader = ({
   fallbackImage,
 }: FeedItemHeaderProps) => {
   return (
-    <div className="rowTitle">
+    <div className="m-0 p-0 text-base text-text-primary no-underline">
       <CardLink
         link={url}
-        className="titleWithCover"
+        className="w-full flex-col break-words [overflow-wrap:anywhere]"
         analyticsAttributes={{
           [Attributes.TRIGERED_FROM]: 'card',
           [Attributes.TITLE]: title,
@@ -29,7 +29,7 @@ export const FeedItemHeader = ({
           [Attributes.SOURCE]: source,
         }}>
         <FeedItemImage imageUrl={image} fallbackImage={fallbackImage} />
-        <span className="subTitle">{title}</span>
+        <span className="text-base text-text-primary">{title}</span>
       </CardLink>
     </div>
   )

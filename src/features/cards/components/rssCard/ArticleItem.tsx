@@ -1,5 +1,5 @@
 import { MdAccessTime } from 'react-icons/md'
-import { CardItemWithActions, CardLink } from 'src/components/Elements'
+import { CardItemWithActions, CardLink, CardMetaContainer, CardMetaItem } from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
 import { Article, BaseItemPropsType } from 'src/types'
 import { format } from 'timeago.js'
@@ -25,16 +25,13 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
               [Attributes.SOURCE]: analyticsTag,
               [Attributes.LANGUAGE]: selectedTag?.value,
             }}>
-            <div className="subTitle">{item.title}</div>
+            <div>{item.title}</div>
           </CardLink>
           <>
-            <p className="rowDescription">
-              <span className="rowItem">
-                <MdAccessTime className={'rowTitleIcon'} />
-                {format(new Date(item.published_at))}
-              </span>
-            </p>
-            {/* <p className="rowDetails">
+            <CardMetaContainer as="p" layout="block">
+              <CardMetaItem icon={<MdAccessTime />}>{format(new Date(item.published_at))}</CardMetaItem>
+            </CardMetaContainer>
+            {/* <p className="mt-2 m-0 flex flex-row flex-wrap items-center">
               <ColoredLanguagesBadge languages={item.tags.slice(0, 4)} />
             </p> */}
           </>

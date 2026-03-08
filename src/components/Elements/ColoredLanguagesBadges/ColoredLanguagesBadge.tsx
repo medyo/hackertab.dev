@@ -45,7 +45,7 @@ const getLanguageDotColor = (language: string) => {
 
 export const ColoredLanguageItem = ({ language }: { language: string }) => {
   return (
-    <span className="rowItem inline-flex items-center text-xs capitalize">
+    <span className="mb-1 mr-4 inline-flex items-center whitespace-nowrap text-xs capitalize text-text-secondary">
       <span
         className="mr-1 inline-block size-2 rounded-full"
         style={{ backgroundColor: getLanguageDotColor(language) }}

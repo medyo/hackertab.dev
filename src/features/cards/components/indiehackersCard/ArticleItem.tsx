@@ -2,7 +2,7 @@ import { BiCommentDetail } from 'react-icons/bi'
 import { FaChevronUp } from 'react-icons/fa'
 import { MdAccessTime } from 'react-icons/md'
 import { VscTriangleUp } from 'react-icons/vsc'
-import { CardItemWithActions, CardLink } from 'src/components/Elements'
+import { CardItemWithActions, CardLink, CardMetaContainer, CardMetaItem } from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
@@ -19,7 +19,7 @@ export const ArticleItem = (props: BaseItemPropsType<Article>) => {
       key={item.id}
       cardItem={
         <>
-          <p className="rowTitle">
+          <p className="m-0 flex flex-row p-0 text-base text-text-primary no-underline">
             <CardLink
               link={item.url}
               analyticsAttributes={{
@@ -36,21 +36,21 @@ export const ArticleItem = (props: BaseItemPropsType<Article>) => {
                 </span>
               )}
 
-              <span className="subTitle">{item.title}</span>
+              <span>{item.title}</span>
             </CardLink>
           </p>
           {listingMode === 'normal' && (
-            <div className="rowDetails">
-              <span className="rowItem inRowItem">
-                <FaChevronUp className="rowItemIcon" /> {item.points_count} points
-              </span>
-              <span className="rowItem">
-                <MdAccessTime className="rowItemIcon" /> {format(new Date(item.published_at))}
-              </span>
-              <span className="rowItem">
-                <BiCommentDetail className="rowItemIcon" /> {item.comments_count} comments
-              </span>
-            </div>
+            <CardMetaContainer>
+              <CardMetaItem noWrap className="text-[#4799eb]" icon={<FaChevronUp />}>
+                {item.points_count} points
+              </CardMetaItem>
+              <CardMetaItem noWrap icon={<MdAccessTime />}>
+                {format(new Date(item.published_at))}
+              </CardMetaItem>
+              <CardMetaItem noWrap icon={<BiCommentDetail />}>
+                {item.comments_count} comments
+              </CardMetaItem>
+            </CardMetaContainer>
           )}
         </>
       }

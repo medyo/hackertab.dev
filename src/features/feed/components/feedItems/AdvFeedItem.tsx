@@ -1,6 +1,7 @@
 import clsx from 'clsx'
 import { useState } from 'react'
 import { RiAdvertisementFill } from 'react-icons/ri'
+import { CardMetaContainer, CardMetaItem } from 'src/components/Elements'
 import { Ad, AdvBanner } from 'src/features/adv'
 import { AdFeedItemData, BaseItemPropsType } from 'src/types'
 
@@ -23,15 +24,17 @@ export const AdvFeedItem = ({ className }: BaseItemPropsType<AdFeedItemData>) =>
       {adMeta && (
         <>
           {adMeta.company && adMeta.companyTagline && (
-            <a className="rowTitle" href={adMeta.callToAction}>
+            <a
+              className="m-0 flex flex-row p-0 text-base text-text-primary no-underline hover:text-primary-hover"
+              href={adMeta.callToAction}>
               {[adMeta.company, adMeta.companyTagline].filter(Boolean).join(' - ')}
             </a>
           )}
-          <div className="rowDetails">
-            <span className="rowItem verticalAligned">
-              <RiAdvertisementFill color="orange" size={16} /> {adMeta.provider.title}
-            </span>
-          </div>
+          <CardMetaContainer>
+            <CardMetaItem noWrap icon={<RiAdvertisementFill color="orange" size={16} />}>
+              {adMeta.provider.title}
+            </CardMetaItem>
+          </CardMetaContainer>
         </>
       )}
     </div>

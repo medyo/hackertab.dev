@@ -2,7 +2,13 @@ import { BiCommentDetail } from 'react-icons/bi'
 import { GoDotFill } from 'react-icons/go'
 import { MdAccessTime } from 'react-icons/md'
 import { VscTriangleUp } from 'react-icons/vsc'
-import { CardItemWithActions, CardLink, ClickableItem } from 'src/components/Elements'
+import {
+  CardItemWithActions,
+  CardLink,
+  CardMetaContainer,
+  CardMetaItem,
+  ClickableItem,
+} from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
@@ -17,7 +23,7 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
       item={item}
       cardItem={
         <>
-          <p className="rowTitle">
+          <p className="m-0 flex flex-row p-0 text-base text-text-primary no-underline">
             <CardLink
               link={item.url}
               analyticsAttributes={{
@@ -34,20 +40,23 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
                 </div>
               )}
 
-              <span className="subTitle">{item.title}</span>
+              <span>{item.title}</span>
             </CardLink>
           </p>
           {listingMode === 'normal' && (
-            <div className="rowDetails">
-              <span className="rowItem lobstersRowItem">
-                <GoDotFill className="rowItemIcon" /> {item.points_count} points
-              </span>
-              <span className="rowItem" title={new Date(item.published_at).toUTCString()}>
-                <MdAccessTime className="rowItemIcon" /> {format(new Date(item.published_at))}
-              </span>
+            <CardMetaContainer>
+              <CardMetaItem noWrap className="text-[#a91916]" icon={<GoDotFill />}>
+                {item.points_count} points
+              </CardMetaItem>
+              <CardMetaItem
+                noWrap
+                title={new Date(item.published_at).toUTCString()}
+                icon={<MdAccessTime />}>
+                {format(new Date(item.published_at))}
+              </CardMetaItem>
               <ClickableItem
                 link={item.canonical_url || item.url}
-                className="rowItem rowItemClickable"
+                className="mb-1 mr-4 whitespace-nowrap text-xs text-text-secondary no-underline"
                 analyticsAttributes={{
                   [Attributes.POINTS]: item.points_count,
                   [Attributes.TRIGERED_FROM]: 'card',
@@ -55,9 +64,10 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
                   [Attributes.LINK]: item.canonical_url,
                   [Attributes.SOURCE]: analyticsTag,
                 }}>
-                <BiCommentDetail className="rowItemIcon" /> {item.comments_count} comments
+                <BiCommentDetail className="mr-1.5 inline-block align-[-0.125em]" /> {item.comments_count}{' '}
+                comments
               </ClickableItem>
-            </div>
+            </CardMetaContainer>
           )}
         </>
       }

@@ -326,66 +326,6 @@
     width: 100%;
   }
 
-  .feedItemSource,
-  .feedItemSourceFallback {
-    height: 12px;
-    width: 12px;
-  }
-
-  .repo {
-    background: var(--card-background-color);
-    border-bottom: 12px solid green;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .repo .logo {
-    border-radius: 4px;
-    height: 64px;
-    margin: 0 auto;
-    width: 64px;
-  }
-
-  .repo .title {
-    color: var(--card-header-text-color);
-    font-size: 1.4rem;
-    margin: 0;
-    padding: 0;
-    text-align: center;
-  }
-
-  .repo .description {
-    color: var(--primary-text-color);
-    font-size: 0.9rem;
-    line-height: 1.5em;
-    margin: 0;
-    max-height: 3em;
-    overflow: hidden;
-    padding: 0 12px;
-    text-align: center;
-  }
-
-  .repo .details {
-    display: flex;
-    flex-direction: row;
-    font-size: 14px;
-    gap: 8px;
-  }
-
-  .repo .details p {
-    margin: 0;
-    padding: 0;
-  }
-
-  .sourceName {
-    text-transform: none;
-  }
-
-  .sourceName::first-letter {
-    text-transform: capitalize;
-  }
-
   .banneradv * {
     margin: initial;
     padding: initial;
@@ -663,10 +603,6 @@
     flex: 1;
     flex-direction: column;
     justify-content: center;
-  }
-
-  .advFeed:has(.banneradv) .rowDetails {
-    margin-left: auto;
   }
 
   #toast__container * {
@@ -987,25 +923,27 @@ a {
 .scrollable {
   scrollbar-color: var(--scrollbar-accent-color) var(--scrollbar-background-color);
   scrollbar-width: thin;
+  scrollbar-gutter: stable;
 }
 
 .scrollable::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
-.scrollable::-webkit-scrollbar-track-piece {
+.scrollable::-webkit-scrollbar-track {
   background-color: var(--scrollbar-background-color);
+  border-radius: 9999px;
 }
 
-.scrollable::-webkit-scrollbar-thumb:vertical {
-  border-radius: 6px;
+.scrollable::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
   background-color: var(--scrollbar-accent-color);
+  border: 2px solid var(--scrollbar-background-color);
 }
 
-.scrollable::-webkit-scrollbar-thumb:horizontal {
-  border-radius: 6px;
-  background-color: var(--scrollbar-accent-color);
+.scrollable::-webkit-scrollbar-thumb:hover {
+  background-color: var(--card-header-text-color);
 }
 
 .menuItem {
@@ -1068,139 +1006,6 @@ a {
     opacity: 0.6;
     cursor: not-allowed;
   }
-}
-
-.rowCover {
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: auto;
-  object-fit: cover;
-
-  aspect-ratio: 16/9;
-  background-color: var(--placeholder-background-color);
-  margin-bottom: 12px;
-}
-
-.rowTitle {
-  color: var(--primary-text-color);
-  margin: 0;
-  padding: 0;
-  font-size: 16px;
-  text-decoration: none;
-  display: flex;
-  flex-direction: row;
-}
-.rowLink {
-  color: var(--primary-text-color);
-  margin: 0;
-  padding: 0;
-  font-size: 16px;
-  text-decoration: none;
-  display: flex;
-  flex-direction: row;
-  word-break: break-word;
-  overflow-wrap: anywhere;
-}
-
-.rowTitle:hover {
-  color: var(--primary-hover-text-color);
-}
-.titleWithCover {
-  display: block;
-  width: 100%;
-}
-.githubTitle {
-  color: #0366d6;
-}
-
-.rowDescription {
-  padding: 0;
-  margin: 0;
-  color: var(--secondary-text-color);
-  margin-top: 8px;
-  display: block;
-  font-size: 14px;
-}
-
-.rowDetails {
-  display: block;
-  margin: 0;
-  margin-top: 8px;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.rowItemClickable {
-  text-decoration: none;
-}
-
-.rowItem {
-  color: #616970;
-  margin-right: 16px;
-  margin-bottom: 4px;
-}
-
-.rowDetails .rowItem {
-  white-space: nowrap;
-  font-size: 12px;
-}
-
-.rowDetails .rowItem.verticalAligned {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.rowDescription .rowItem {
-  font-size: 12px;
-}
-
-.rowDetails .hnRowItem {
-  color: #f6682f;
-}
-
-.rowDetails .inRowItem {
-  color: #4799eb;
-}
-
-.rowDetails .redditRowItem {
-  color: #fa481d;
-}
-
-.rowDetails .lobstersRowItem {
-  color: #a91916;
-}
-
-.rowDetails .mediumRowItem {
-  color: #000000;
-}
-
-.dark .rowDetails .mediumRowItem {
-  color: #ffffff;
-}
-
-.rowItemIcon {
-  display: inline-block;
-  vertical-align: -0.125em;
-}
-
-.rowTitleIcon {
-  display: inline-block;
-  vertical-align: -0.125em;
-  margin-right: 6px;
-  color: #99a2ac;
-}
-
-.rowTitleGithubIcon {
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
-  vertical-align: sub;
-  margin-right: 6px;
 }
 
 .backToHome {
@@ -1753,53 +1558,9 @@ Producthunt item
 .snapDisabled {
   scroll-snap-type: none;
 }
-/**
-Modal
-**/
-
-.Modal {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 650px;
-  background-color: var(--card-background-color);
-  padding: 24px;
-  border-radius: 10px;
-  box-shadow: 0 0 20px #00000052;
-  z-index: 3;
-  max-height: 80vh;
-  overflow-y: auto;
-}
-
-.Overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: var(--overlay-background-color);
-  backdrop-filter: blur(2px);
-}
-
 .settingContent .form {
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: 12px;
-}
-
-@media (max-width: 768px) {
-  .Modal {
-    left: 0;
-    top: 0;
-    margin: 0;
-    height: 100vh;
-    max-height: 100vh;
-    transform: translate(0, 0);
-    border-radius: 0;
-    position: relative;
-    box-shadow: none;
-    width: auto;
-  }
 }
