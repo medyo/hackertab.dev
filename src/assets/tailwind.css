@@ -64,6 +64,12 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  hr {
+    border: 0;
+    border-top: 1px solid var(--card-content-divider);
+    opacity: 0.9;
+  }
+
   code {
     font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
   }
