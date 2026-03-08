@@ -81,7 +81,6 @@ export default defineConfig(({ mode }) => {
               'react-share',
               'react-simple-toasts',
               'react-responsive',
-              'react-toggle',
               'react-tooltip',
               'react-icons',
               'react-markdown',

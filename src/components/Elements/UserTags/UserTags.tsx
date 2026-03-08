@@ -59,7 +59,7 @@ export const UserTags = () => {
     'inline-flex items-center justify-center cursor-pointer rounded-full border border-tag-border bg-tag-bg px-2 py-0.5 font-medium leading-none text-tag-fg hover:bg-primary-hover'
 
   return (
-    <div className="tags flex w-full flex-wrap gap-2 order-4 transition-[opacity,transform,visibility] duration-300 ease-out">
+    <div className="tags order-4 flex w-full flex-wrap gap-2 transition-all duration-300 ease-out">
       {tagsList.map((tag, index) => (
         <button key={index} className={tagClasses} onClick={() => onTagClicked(tag.value)}>
           {tag.icon} {tag.label}

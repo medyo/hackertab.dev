@@ -87,7 +87,7 @@ export const Steps = <T extends any>({
   return (
     <div>
       <nav className="my-8" aria-label="Progress">
-        <ol role="presentation" className="m-0 flex list-none flex-row items-center justify-center p-0">
+        <ol role="presentation" className="flex list-none flex-row items-center justify-center">
           {steps.map((_, index) => {
             return (
               <li key={index} className="relative">

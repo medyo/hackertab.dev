@@ -19,8 +19,8 @@ export const SettingsContentLayout = ({
     <div className="flex h-full flex-col gap-8 p-4 md:p-8">
       <header className="flex items-center justify-between">
         <div className="flex flex-col gap-2">
-          <h1 className="m-0 p-0 text-2xl text-text-primary">{title}</h1>
-          <p className="m-0 p-0 text-sm text-text-secondary">{description}</p>
+          <h1 className="text-2xl text-text-primary">{title}</h1>
+          <p className="text-sm text-text-secondary">{description}</p>
         </div>
 
         {actions && <div className="flex items-center justify-between">{actions}</div>}

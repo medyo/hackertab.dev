@@ -6,17 +6,24 @@ const sizes = {
   medium: 'h-10 px-4 text-lg',
   large: 'px-8 py-4 text-xl',
 }
+
+const variants = {
+  default: 'bg-button-bg text-button-fg hover:bg-button-bg-hover hover:text-button-fg-hover',
+}
+
 type ButtonProps = {
   children: React.ReactNode
   onClick: () => void
   className?: string
   size?: keyof typeof sizes
+  variant?: keyof typeof variants
   startIcon?: React.ReactNode
   endIcon?: React.ReactNode
   isLoading?: boolean
 }
 export const Button = ({
   size = 'medium',
+  variant = 'default',
   onClick,
   className,
   startIcon,
@@ -28,8 +35,8 @@ export const Button = ({
     <button
       className={clsx(
         'relative inline-flex items-center justify-center gap-2 rounded-full border-0 text-center',
-        'cursor-pointer bg-button-bg text-button-fg',
-        'hover:bg-button-bg-hover hover:text-button-fg-hover',
+        'cursor-pointer',
+        variants[variant],
         'disabled:cursor-not-allowed disabled:opacity-80',
         sizes[size],
         className,

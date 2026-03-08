@@ -1,6 +1,4 @@
 import React from 'react'
-import Toggle from 'react-toggle'
-import 'react-toggle/style.css'
 import { Footer } from 'src/components/Layout'
 import { SettingsContentLayout } from 'src/components/Layout/SettingsContentLayout'
 import {
@@ -12,11 +10,11 @@ import {
   trackThemeSelect,
 } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
+import { SettingsField, SettingsToggle } from '../ui'
 import { DeleteAccount } from '../UserSettings/DeleteAccount'
 import { UserInfo } from '../UserSettings/UserInfo'
 import { CardsNumberSettings } from './CardsNumberSettings'
 import { DNDSettings } from './DNDSettings'
-import './generalSettings.css'
 import { LayoutSettings } from './LayoutSettings'
 
 export const GeneralSettings = () => {
@@ -24,22 +22,19 @@ export const GeneralSettings = () => {
     openLinksNewTab,
     listingMode,
     theme,
-    maxVisibleCards,
     setTheme,
     setListingMode,
-    setMaxVisibleCards,
     setOpenLinksNewTab,
   } = useUserPreferences()
 
-  const onOpenLinksNewTabChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const checked = e.target.checked
+  const onOpenLinksNewTabChange = (checked: boolean) => {
     trackTabTarget(checked)
     identifyUserLinksInNewTab(checked)
     setOpenLinksNewTab(checked)
   }
 
-  const onlistingModeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.checked ? 'compact' : 'normal'
+  const onlistingModeChange = (checked: boolean) => {
+    const value = checked ? 'compact' : 'normal'
     trackListingModeSelect(value)
     identifyUserListingMode(value)
     setListingMode(value)
@@ -63,30 +58,29 @@ export const GeneralSettings = () => {
         <LayoutSettings />
         <CardsNumberSettings />
 
-        <div className="settingRow">
-          <p className="settingTitle">Dark Mode</p>
-          <div className="settingContent">
-            <Toggle checked={theme === 'dark'} icons={false} onChange={onDarkModeChange} />
-          </div>
-        </div>
+        <SettingsField title="Dark Mode">
+          <SettingsToggle
+            checked={theme === 'dark'}
+            onChange={onDarkModeChange}
+            ariaLabel="Toggle dark mode"
+          />
+        </SettingsField>
 
-        <div className="settingRow">
-          <p className="settingTitle">Open links in a new tab</p>
-          <div className="settingContent">
-            <Toggle checked={openLinksNewTab} icons={false} onChange={onOpenLinksNewTabChange} />
-          </div>
-        </div>
+        <SettingsField title="Open links in a new tab">
+          <SettingsToggle
+            checked={openLinksNewTab}
+            onChange={onOpenLinksNewTabChange}
+            ariaLabel="Toggle open links in new tab"
+          />
+        </SettingsField>
 
-        <div className="settingRow">
-          <p className="settingTitle">Compact mode</p>
-          <div className="settingContent">
-            <Toggle
-              checked={listingMode === 'compact'}
-              icons={false}
-              onChange={onlistingModeChange}
-            />
-          </div>
-        </div>
+        <SettingsField title="Compact mode">
+          <SettingsToggle
+            checked={listingMode === 'compact'}
+            onChange={onlistingModeChange}
+            ariaLabel="Toggle compact mode"
+          />
+        </SettingsField>
 
         <DNDSettings />
 

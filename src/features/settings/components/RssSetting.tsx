@@ -8,6 +8,7 @@ import { BsRssFill } from 'react-icons/bs'
 import { Button } from 'src/components/Elements'
 import { useUserPreferences } from 'src/stores/preferences'
 import { SupportedCardType } from 'src/types'
+import { SettingsField, SettingsFormRow, SettingsHint, SettingsTextInput } from './ui'
 
 export const RssSetting = () => {
   const { cards, setCards, userCustomCards, setUserCustomCards } = useUserPreferences()
@@ -65,36 +66,33 @@ export const RssSetting = () => {
   }
 
   return (
-    <div className="settingRow">
-      <p className="settingTitle">RSS Feed URL</p>
-      <div className="settingContent">
-        <div className="form">
-          <input
-            type="text"
-            value={rssUrl || ''}
-            onChange={(e) => setRssUrl(e.target.value)}
-            placeholder="https://url.com/rss/feed"
-          />
-          {isRssInputLoading ? (
-            <BeatLoader color={'#A9B2BD'} loading={isRssInputLoading} size={6} />
-          ) : (
-            <div>
-              <Button
-                startIcon={<BsRssFill />}
-                size="small"
-                className="rssButton"
-                onClick={onRssAddClick}>
-                Add
-              </Button>
-            </div>
-          )}
-        </div>
-        {RssInputFeedback && (
-          <div className="settingHint">
-            <p>{RssInputFeedback}</p>
+    <SettingsField title="RSS Feed URL">
+      <SettingsFormRow>
+        <SettingsTextInput
+          type="text"
+          value={rssUrl || ''}
+          onChange={(e) => setRssUrl(e.target.value)}
+          placeholder="https://url.com/rss/feed"
+        />
+        {isRssInputLoading ? (
+          <BeatLoader color={'#A9B2BD'} loading={isRssInputLoading} size={6} />
+        ) : (
+          <div>
+            <Button
+              startIcon={<BsRssFill />}
+              size="small"
+              className="!bg-[#ee802f] !text-white hover:!bg-[#f99147] hover:!text-white"
+              onClick={onRssAddClick}>
+              Add
+            </Button>
           </div>
         )}
-      </div>
-    </div>
+      </SettingsFormRow>
+      {RssInputFeedback && (
+        <SettingsHint>
+          <p>{RssInputFeedback}</p>
+        </SettingsHint>
+      )}
+    </SettingsField>
   )
 }

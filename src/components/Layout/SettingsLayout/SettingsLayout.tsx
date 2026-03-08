@@ -1,5 +1,4 @@
 import React from 'react'
-import 'react-contexify/dist/ReactContexify.css'
 import { NavLink, Outlet } from 'react-router-dom'
 
 export const SettingsLayout = () => {
@@ -27,8 +26,8 @@ export const SettingsLayout = () => {
   ]
   return (
     <div className="flex h-screen flex-col">
-      <div className="box-border flex min-h-full flex-col p-0 md:flex-row md:p-5">
-        <nav className="flex h-12 w-auto flex-row gap-2 overflow-x-auto p-0 pt-0 md:h-auto md:w-52 md:flex-col md:gap-2.5 md:pb-10 md:pl-6 md:pr-0 md:pt-6">
+      <div className="box-border flex min-h-full flex-col md:flex-row md:p-5">
+        <nav className="flex h-12 w-auto flex-row gap-2 overflow-x-auto md:h-auto md:w-52 md:flex-col md:gap-2.5 md:pb-10 md:pl-6 md:pr-0 md:pt-6">
           {navigation.map((item) => {
             return (
               <NavLink

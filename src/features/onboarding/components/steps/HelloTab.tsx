@@ -127,28 +127,44 @@ export const HelloTab = () => {
 
   return (
     <div>
-      <div className="tabHeader">
-        <h1 className="tabTitle">👋 Let’s set up your Hackertab</h1>
-        <p className="tabBody">Select your developer role 👨🏻‍💻 to personalize your Hackertab.</p>
+      <div className="flex flex-col justify-center gap-2.5 pb-11 pt-8">
+        <h1 className="text-center font-bold text-[var(--tab-title-color)]">
+          👋 Let’s set up your Hackertab
+        </h1>
+        <p className="text-center text-lg text-[var(--tab-description-color)]">
+          Select your developer role 👨🏻‍💻 to personalize your Hackertab.
+        </p>
       </div>
-      <div className="occupations">
+      <div className="mx-[72px] grid auto-rows-[minmax(110px,auto)] grid-cols-3 justify-center gap-[18px]">
         {OCCUPATIONS.map((occ) => {
           return (
             <button
               key={occ.title}
               onClick={() => setOccupation(occ.title)}
-              className={clsx('occupation', occupation === occ.title && 'active')}>
+              className={clsx(
+                'flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border border-card-border bg-transparent px-3 text-chip-fg hover:border-tabs-active hover:brightness-95',
+                occupation === occ.title &&
+                  '!border-chip-active-bg !bg-chip-active-bg !text-chip-active-fg'
+              )}>
               <span>
-                <occ.icon className="occupationIcon" />
+                <occ.icon
+                  className={clsx(
+                    'h-6 w-6 text-inherit'
+                  )}
+                />
               </span>
-              <h3 className="occupationTitle">{occ.title}</h3>
+              <h3 className={clsx('text-center text-sm text-inherit')}>
+                {occ.title}
+              </h3>
             </button>
           )
         })}
       </div>
-      <div className="tabFooter">
+      <div className="mt-8 flex flex-row items-center justify-center gap-3">
         {occupation && (
-          <button className="positiveButton" onClick={onStartClicked}>
+          <button
+            className="flex cursor-pointer items-center gap-2 rounded-full border-0 bg-[var(--tab-positive-button-background)] px-4 py-2 text-[var(--tab-positive-button-text)] hover:brightness-95"
+            onClick={onStartClicked}>
             <BsArrowRight /> Start now
           </button>
         )}

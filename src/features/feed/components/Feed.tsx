@@ -4,7 +4,6 @@ import { useGetFeed } from 'src/features/cards'
 import { trackFeedScroll } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { FeedItemData } from 'src/types'
-import './feed.css'
 import { FeedItem } from './feedItems/FeedItem'
 
 export const Feed = () => {

@@ -11,17 +11,18 @@ import { repository } from 'src/config'
 import { Tag, useRemoteConfigStore } from 'src/features/remoteConfig'
 import { trackLanguageAdd, trackLanguageRemove } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
+import { SettingsSectionHeader } from './ui'
 
 const CATEGORY_TO_ICON: Record<string, React.ReactNode> = {
-  frontend: <FaPaintBrush className="icon" />,
-  backend: <BsFillGearFill className="icon" />,
-  fullstack: <RiDeviceFill className="icon" />,
-  mobile: <AiFillMobile className="icon" />,
-  devops: <FaServer className="icon" />,
-  ai: <FaRobot className="icon" />,
-  data: <FaDatabase className="icon" />,
-  security: <BsFillShieldLockFill className="icon" />,
-  blockchain: <SiBnbchain className="icon" />,
+  frontend: <FaPaintBrush />,
+  backend: <BsFillGearFill />,
+  fullstack: <RiDeviceFill />,
+  mobile: <AiFillMobile />,
+  devops: <FaServer />,
+  ai: <FaRobot />,
+  data: <FaDatabase />,
+  security: <BsFillShieldLockFill />,
+  blockchain: <SiBnbchain />,
 }
 export const TopicSettings = () => {
   const { userSelectedTags, occupation, followTag, unfollowTag } = useUserPreferences()
@@ -67,7 +68,7 @@ export const TopicSettings = () => {
 
   return (
     <SettingsContentLayout
-      bodyClassName="topicsBottomSpacer"
+      bodyClassName="mb-20 pb-6"
       title="Followed Topics"
       description={`Your feed will be tailored by following the technologies you are interested in.`}>
       {userSelectedTags.length > 0 ? (
@@ -93,25 +94,21 @@ export const TopicSettings = () => {
 
       <hr />
 
-      <header>
-        <div className="settingsHeader">
-          <h3 className="title">Explore new topics</h3>
-          <p className="description">
-            Explore and follow new topics to customize your feed further.
-          </p>
-        </div>
-      </header>
+      <SettingsSectionHeader
+        title="Explore new topics"
+        description="Explore and follow new topics to customize your feed further."
+      />
       <div>
         <SearchBar
           iconStart={<IoMdSearch className="absolute left-4 inline-flex h-5 w-5 items-center justify-center rounded-full bg-white p-0.5 text-tag-background" />}
           placeholder="Search by programming language, framework, or topic"
-          inputClassName="shadow-none"
+          withShadow={false}
           onChange={(keyword) => {
             setSearchKeyword(keyword)
           }}
         />
       </div>
-      <div className="topicsFlex">
+      <div className="mt-3 flex flex-col gap-6">
         {Object.keys(groupedTags).length == 0 ? (
           <div>
             <p className="errorMsg">
@@ -130,7 +127,7 @@ export const TopicSettings = () => {
           Object.keys(groupedTags).map((category) => (
             <div key={category}>
               <button
-                className="categoryTitle subTitleButton"
+                className="mb-4 inline-flex cursor-pointer items-center gap-2 border-0 bg-transparent text-base capitalize text-text-primary outline-none"
                 onClick={() =>
                   setExpandedCategories(
                     expandedCategories.includes(category)
@@ -138,19 +135,20 @@ export const TopicSettings = () => {
                       : [...expandedCategories, category]
                   )
                 }>
-                {CATEGORY_TO_ICON[category.toLowerCase()]} {category}{' '}
-                <span className="">
+                <span className="inline-flex items-center text-base">{CATEGORY_TO_ICON[category.toLowerCase()]}</span>
+                <span>{category}</span>
+                <span className="inline-flex items-center">
                   {expandedCategories.includes(category) ? (
-                    <BsChevronUp className="subTitleIcon" />
+                    <BsChevronUp className="text-xs" />
                   ) : (
-                    <BsChevronDown className="subTitleIcon" />
+                    <BsChevronDown className="text-xs" />
                   )}
                 </span>
               </button>
 
               {expandedCategories.includes(category) && (
                 <ChipsSet
-                  className="categoryContent"
+                  className="mt-3"
                   canSelectMultiple={true}
                   options={groupedTags[category]
                     .sort((a, b) => (a.label > b.label ? 1 : -1))

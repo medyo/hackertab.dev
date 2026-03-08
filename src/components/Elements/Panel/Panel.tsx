@@ -18,8 +18,8 @@ export const Panel = ({ title, body, variant = 'information' }: PanelProps) => {
         'flex h-52 flex-col gap-3 px-4 py-4',
         variants[variant]
       )}>
-      <h3 className="m-0 inline-flex gap-1.5 p-0 text-base font-semibold">{title}</h3>
-      <p className="m-0 p-0 text-sm leading-5">{body}</p>
+      <h3 className="inline-flex gap-1.5 text-base font-semibold">{title}</h3>
+      <p className="text-sm leading-5">{body}</p>
     </div>
   )
 }

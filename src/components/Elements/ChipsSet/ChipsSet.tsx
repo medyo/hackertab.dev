@@ -23,8 +23,15 @@ const Chip = ({ option, onSelect, onRemove, active = false, isAlternativeColor }
 
   const icon = option.icon
     ? isValidElement(option.icon)
-      ? cloneElement(option.icon as ReactElement<{ className?: string }>, {
-          className: clsx((option.icon as ReactElement<{ className?: string }>).props.className, 'size-4'),
+      ? cloneElement(option.icon as ReactElement<any>, {
+          className: clsx(
+            (option.icon as ReactElement<{ className?: string }>).props.className,
+            'size-4'
+          ),
+          style: {
+            ...((option.icon as ReactElement<any>).props.style || {}),
+            color: 'var(--tag-background-color)',
+          },
         })
       : option.icon
     : null
@@ -38,13 +45,16 @@ const Chip = ({ option, onSelect, onRemove, active = false, isAlternativeColor }
       )}>
       <button
         type="button"
-        className={clsx('m-0 flex cursor-pointer items-center gap-2 border-0 bg-transparent p-0', {
-          [activeTextClass]: active,
-          [inactiveTextClass]: !active,
-        })}
+        className={clsx(
+          'flex cursor-pointer items-center gap-2 border-0 bg-transparent text-base font-medium leading-none [font-family:inherit]',
+          {
+            [activeTextClass]: active,
+            [inactiveTextClass]: !active,
+          }
+        )}
         onClick={() => onSelect(option)}>
         {icon && (
-          <span className="m-0 inline-flex size-5 items-center justify-center overflow-hidden rounded-full bg-white p-0.5 text-black">
+          <span className="inline-flex size-5 items-center justify-center overflow-hidden rounded-full bg-white p-0.5 text-black">
             {icon}
           </span>
         )}

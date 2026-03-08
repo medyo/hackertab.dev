@@ -72,10 +72,10 @@ export const Header = () => {
     <>
       <header className="AppHeader">
         <span className="AppName">
-          <i className="logo">
+          <span className="logo">
             <CgTab />
-          </i>{' '}
-          <Link to="/">
+          </span>
+          <Link to="/" className="inline-flex items-center">
             <HackertabLogo aria-label="hackertab.dev" className="logoText" />
           </Link>
           <Changelog />

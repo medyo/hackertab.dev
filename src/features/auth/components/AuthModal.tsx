@@ -122,7 +122,7 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
         </div>
         {authError && (
           <div className="flex flex-row justify-center rounded-md border border-red-300 bg-red-500/10 p-2">
-            <p className="m-0 p-0 text-center text-xs text-red-500">{authError.message}</p>
+            <p className="text-center text-xs text-red-500">{authError.message}</p>
             {authError.retry && (
               <Button onClick={() => requestMissingPermission()} size="small" className="flex-1">
                 {authError.retry.label}

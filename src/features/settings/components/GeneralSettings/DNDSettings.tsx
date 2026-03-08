@@ -5,6 +5,7 @@ import { Button } from 'src/components/Elements'
 import { trackDNDEnable } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { diffBetweenTwoDatesInMinutes } from 'src/utils/DateUtils'
+import { SettingsField, SettingsFormRow, SettingsHint } from '../ui'
 
 type DndOption = {
   value: number | 'always'
@@ -81,37 +82,31 @@ export const DNDSettings = () => {
     return undefined
   }
   return (
-    <div className="settingRow">
-      <p className="settingTitle">
-        Do not disturb
-        <br />
-        <span className="settingHint">Pause Hackertab for a period of time</span>
-      </p>
-      <div className="settingContent">
-        <div className="form">
-          <div style={{ flex: 1 }}>
-            <Select
-              options={DNDDurations}
-              placeholder="For x minutes"
-              isMulti={false}
-              isClearable={false}
-              isSearchable={false}
-              defaultValue={getDefaultValue()}
-              classNamePrefix={'hackertab'}
-              onChange={onPeriodSelect}
-            />
-          </div>
-
-          <Button size="small" onClick={onApplyClicked}>
-            Apply
-          </Button>
+    <SettingsField title="Do not disturb">
+      <SettingsHint className="mt-0 mb-3">Pause Hackertab for a period of time</SettingsHint>
+      <SettingsFormRow>
+        <div style={{ flex: 1 }}>
+          <Select
+            options={DNDDurations}
+            placeholder="For x minutes"
+            isMulti={false}
+            isClearable={false}
+            isSearchable={false}
+            defaultValue={getDefaultValue()}
+            classNamePrefix={'hackertab'}
+            onChange={onPeriodSelect}
+          />
         </div>
-        {timeoutLabel() && (
-          <div className="settingHint">
-            <p>{timeoutLabel()}</p>
-          </div>
-        )}
-      </div>
-    </div>
+
+        <Button size="small" onClick={onApplyClicked}>
+          Apply
+        </Button>
+      </SettingsFormRow>
+      {timeoutLabel() && (
+        <SettingsHint>
+          <p>{timeoutLabel()}</p>
+        </SettingsHint>
+      )}
+    </SettingsField>
   )
 }

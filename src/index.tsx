@@ -1,16 +1,11 @@
 import * as Sentry from '@sentry/react'
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
-import 'normalize.css'
-import 'react-simple-toasts/dist/style.css'
 import 'src/assets/tailwind.css'
-import 'src/assets/index.css'
 import { ConfigurationWrapper } from 'src/features/remoteConfig/'
 import { persister, queryClient } from 'src/lib/react-query'
 import { AppErrorBoundary } from 'src/providers/AppErrorBoundary'
 import { AppRoutes } from './routes/AppRoutes'
 
-import '@szhsin/react-menu/dist/index.css'
-import '@szhsin/react-menu/dist/transitions/zoom.css'
 import { createRoot } from 'react-dom/client'
 import { initSentry } from './lib/sentry'
 

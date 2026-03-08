@@ -6,7 +6,6 @@ import { isWebOrExtensionVersion } from 'src/utils/Environment'
 import { useGetAd } from '../api/getAd'
 import { useDelayedFlag } from '../hooks/useDelayedFlag'
 import { Ad } from '../types'
-import './AdvBanner.css'
 
 type AdvBannerProps = {
   feedDisplay?: boolean

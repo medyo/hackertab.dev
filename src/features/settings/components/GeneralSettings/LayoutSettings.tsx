@@ -10,6 +10,7 @@ import Select, {
 import { identifyDisplayLayout, trackDisplayTypeChange } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Layout } from 'src/types'
+import { SettingsField, SettingsFormRow, SettingsOptionLabel } from '../ui'
 
 type LayoutOption = {
   label: string
@@ -24,10 +25,7 @@ const Layouts: LayoutOption[] = [
 
 const IconOption = (props: OptionProps<LayoutOption, false, GroupBase<LayoutOption>>) => (
   <components.Option {...props}>
-    <div className="optionIcon">
-      {props.data.icon}
-      {props.data.label}
-    </div>
+    <SettingsOptionLabel icon={props.data.icon} label={props.data.label} />
   </components.Option>
 )
 
@@ -35,10 +33,7 @@ const SingleIconOption = (
   props: SingleValueProps<LayoutOption, false, GroupBase<LayoutOption>>
 ) => (
   <components.SingleValue {...props}>
-    <div className="optionIcon">
-      {props.data.icon}
-      {props.data.label}
-    </div>
+    <SettingsOptionLabel icon={props.data.icon} label={props.data.label} />
   </components.SingleValue>
 )
 
@@ -60,24 +55,21 @@ export const LayoutSettings = () => {
   }
 
   return (
-    <div className="settingRow">
-      <p className="settingTitle">Layout Style</p>
-      <div className="settingContent">
-        <div className="form">
-          <div style={{ flex: 1 }}>
-            <Select
-              options={Layouts}
-              components={{ Option: IconOption, SingleValue: SingleIconOption }}
-              isMulti={false}
-              isClearable={false}
-              isSearchable={false}
-              defaultValue={getDefaultValue()}
-              classNamePrefix={'hackertab'}
-              onChange={onPeriodSelect}
-            />
-          </div>
+    <SettingsField title="Layout Style">
+      <SettingsFormRow>
+        <div style={{ flex: 1 }}>
+          <Select
+            options={Layouts}
+            components={{ Option: IconOption, SingleValue: SingleIconOption }}
+            isMulti={false}
+            isClearable={false}
+            isSearchable={false}
+            defaultValue={getDefaultValue()}
+            classNamePrefix={'hackertab'}
+            onChange={onPeriodSelect}
+          />
         </div>
-      </div>
-    </div>
+      </SettingsFormRow>
+    </SettingsField>
   )
 }

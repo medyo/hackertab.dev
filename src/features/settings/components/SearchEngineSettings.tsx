@@ -5,6 +5,7 @@ import { AI_PROMPT_ENGINES } from 'src/config/SearchEngines'
 import { identifyUserSearchEngine, trackSearchEngineSelect } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { AddSearchEngine } from './AddSearchEngine'
+import { SettingsSectionHeader } from './ui'
 
 export const SearchEngineSettings = () => {
   const { promptEngines, promptEngine, removeSearchEngine, setPromptEngine } = useUserPreferences()
@@ -50,14 +51,10 @@ export const SearchEngineSettings = () => {
         />
         <hr />
         <>
-          <header>
-            <div className="settingsHeader">
-              <h3 className="title">Add new AI prompt Engine</h3>
-              <p className="description">
-                Can't find your favorite AI prompt engine? Add it here and it.
-              </p>
-            </div>
-          </header>
+          <SettingsSectionHeader
+            title="Add new AI prompt Engine"
+            description="Can't find your favorite AI prompt engine? Add it here and it."
+          />
           <AddSearchEngine />
         </>
       </>

@@ -90,15 +90,15 @@ export const ShareModal = ({ showModal, closeModal, shareData }: ShareModalProps
       </div>
 
       <div className="mt-6 flex flex-col gap-3 rounded-md border border-border bg-card-header-bg p-4">
-        <p className="m-0 p-0 text-sm capitalize text-text-secondary">{source}</p>
-        <h3 className="m-0 p-0 text-xl capitalize text-text-primary">{title}</h3>
-        <a className="m-0 break-all p-0 text-sm" href={link} target="_blank" rel="noreferrer">
+        <p className="text-sm capitalize text-text-secondary">{source}</p>
+        <h3 className="text-xl capitalize text-text-primary">{title}</h3>
+        <a className="break-all text-sm" href={link} target="_blank" rel="noreferrer">
           {link}
         </a>
       </div>
 
       <div className="my-6 flex flex-col">
-        <h3 className="mb-4 m-0 p-0 text-base text-text-primary">Share via</h3>
+        <h3 className="mb-4 text-base text-text-primary">Share via</h3>
         <div className="flex flex-row gap-3">
           {sharingButtons.map(({ component: ShareButton, body, icon: Icon, name }, index) => (
             <ShareButton
@@ -113,7 +113,7 @@ export const ShareModal = ({ showModal, closeModal, shareData }: ShareModalProps
       </div>
 
       <div className="my-6 flex flex-col">
-        <h3 className="mb-4 m-0 p-0 text-base text-text-primary">Or copy link</h3>
+        <h3 className="mb-4 text-base text-text-primary">Or copy link</h3>
         <div className="flex flex-row items-center justify-between border-b border-card-divider py-2.5">
           <div className="w-full flex-1">
             <div className="flex items-center gap-2">

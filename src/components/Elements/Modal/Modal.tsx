@@ -39,14 +39,14 @@ export const Modal = ({ showModal, className, header, onClose, children }: Modal
         <header className="relative mb-4 flex items-center justify-between">
           <h1
             className={clsx(
-              'inline-flex w-full items-center gap-2 p-0 text-xl text-text-primary',
+              'inline-flex w-full items-center gap-2 text-xl text-text-primary',
               header.className
             )}>
             {header.icon}
             {header.title}
           </h1>
           <button
-            className="absolute right-0 top-0 m-0 flex cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-text-primary hover:opacity-70"
+            className="absolute right-0 top-0 flex cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-text-primary hover:opacity-70"
             onClick={() => onClose()}
             aria-label="Close share modal">
             <VscClose size="24" />
