@@ -286,7 +286,7 @@
     overflow: hidden;
   }
 
-  .feedLoading .placeholder {
+  .feedLoadingGrid .placeholder {
     min-height: 360px;
   }
 

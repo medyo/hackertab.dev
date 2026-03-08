@@ -56,7 +56,7 @@ export const Feed = () => {
 
   if (isInitialLoading) {
     return (
-      <div className="feed feedLoading">
+      <div className="feed feedLoadingGrid">
         {Array.from({
           length: 10,
         }).map((_, index) => (
