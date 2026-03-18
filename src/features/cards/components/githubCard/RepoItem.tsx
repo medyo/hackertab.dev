@@ -30,7 +30,7 @@ const RepoItem = ({
       cardItem={
         <>
           <CardLink
-            className="text-[#0366d6]"
+            className="items-center text-[#0366d6]"
             link={item.url}
             analyticsAttributes={{
               [Attributes.POINTS]: item.stars_count,
@@ -42,7 +42,7 @@ const RepoItem = ({
             }}>
             <img
               src={`https://github.com/${item.owner}.png?size=64`}
-              className="mr-1.5 size-4 rounded align-sub"
+              className="mr-1.5 inline-block size-4 rounded align-middle"
             />
             {item.owner}/{item.name}
           </CardLink>
