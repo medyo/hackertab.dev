@@ -1,4 +1,5 @@
 import clsx from 'clsx'
+import { twMerge } from 'tailwind-merge'
 import React, { useCallback, useEffect, useState } from 'react'
 import { BiBookmarkMinus, BiBookmarkPlus, BiShareAlt } from 'react-icons/bi'
 import { ShareModal } from 'src/features/shareModal'
@@ -20,6 +21,7 @@ type CardItemWithActionsProps = {
     Component: React.ReactNode
   }>
   sourceType?: 'rss' | 'supported'
+  containerClassName?: string
 }
 
 export const CardItemWithActions = ({
@@ -29,6 +31,7 @@ export const CardItemWithActions = ({
   showBookmarkAction = true,
   customActions,
   sourceType = 'supported',
+  containerClassName,
 }: CardItemWithActionsProps) => {
   const [shareModalData, setShareModalData] = useState<ShareModalData>()
 
@@ -73,7 +76,10 @@ export const CardItemWithActions = ({
   return (
     <div
       key={item.id}
-      className="group/card-row relative snap-start border-b border-card-divider px-4 py-2 last:border-b-0 hover:bg-card-focus">
+      className={twMerge(
+        'group/card-row relative snap-start border-b border-card-divider px-4 py-2 last:border-b-0 hover:bg-card-focus',
+        containerClassName ? clsx(containerClassName) : ''
+      )}>
       <ShareModal
         showModal={setShareModalData !== undefined}
         closeModal={() => setShareModalData(undefined)}

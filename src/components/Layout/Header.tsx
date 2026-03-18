@@ -20,12 +20,14 @@ import {
   trackThemeSelect,
 } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
+import { useUiStore } from 'src/stores/ui'
 import { Button, CircleButton } from '../Elements'
 import { SearchEngineBar } from '../Elements/SearchBar/SearchEngineBar'
 export const Header = () => {
   const { openAuthModal, user, isConnected, isConnecting } = useAuth()
 
   const [themeIcon, setThemeIcon] = useState(<BsMoonFill />)
+  const dndOverlayVisible = useUiStore((state) => state.dndOverlayVisible)
   const { theme, setTheme, setDNDDuration, isDNDModeActive, layout, setLayout } =
     useUserPreferences()
   const navigate = useNavigate()
@@ -70,12 +72,12 @@ export const Header = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-[1] mx-[1%] mt-2.5 flex flex-row flex-wrap items-center content-center gap-2.5">
-        <span className="order-1 mr-auto inline-flex items-center gap-1 !rounded-none !bg-transparent !p-0 text-[var(--app-name-text-color)] md:order-none md:mr-0">
+      <header className="sticky top-0 z-[1] mx-[1%] mt-2.5 flex min-h-12 flex-row flex-wrap items-center gap-2.5">
+        <span className="order-1 mr-auto inline-flex h-10 items-center gap-1 !rounded-none !bg-transparent !p-0 text-[var(--app-name-text-color)] md:order-none md:mr-0">
           <span className="inline-flex items-center text-2xl">
             <CgTab />
           </span>
-          <Link to="/" className="inline-flex items-center">
+          <Link to="/" className="inline-flex items-center leading-none">
             <HackertabLogo
               aria-label="hackertab.dev"
               className="inline-block h-4 w-auto fill-[var(--app-name-text-color)]"
@@ -83,13 +85,18 @@ export const Header = () => {
           </Link>
           <Changelog />
         </span>
-        <SearchEngineBar />
-        <div className="order-2 inline-flex flex-row content-center gap-2 md:hidden">
+        <div
+          className={`flex h-10 flex-1 items-center transition-[opacity,transform,visibility] duration-300 ${
+            dndOverlayVisible ? 'invisible translate-y-[5px] opacity-0' : ''
+          }`}>
+          <SearchEngineBar />
+        </div>
+        <div className="order-2 ml-auto inline-flex flex-row content-center gap-2 md:hidden">
           <CircleButton onClick={onSettingsClick}>
             <BsFillGearFill />
           </CircleButton>
         </div>
-        <div className="order-2 hidden flex-row content-center gap-2 md:inline-flex md:order-none">
+        <div className="order-2 ml-auto hidden flex-row content-center gap-2 md:inline-flex md:order-none">
           {isDNDModeActive() && (
             <Button onClick={onUnpauseClicked} className="font-bold">
               <MdDoDisturbOff />

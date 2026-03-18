@@ -9,15 +9,15 @@ export const AdvFeedItem = ({ className }: BaseItemPropsType<AdFeedItemData>) =>
   const [adMeta, setAdMeta] = useState<Ad | null>()
 
   return (
-    <div className={clsx('advFeed relative w-full box-border snap-start p-4', className)}>
+    <div className={clsx('relative w-full box-border snap-start p-4 flex flex-col', className)}>
       <AdvBanner
         feedDisplay={true}
         onAdLoaded={setAdMeta}
         loadingState={
-          <div className="placeholder">
-            <div className="image"></div>
-            <div className="line"></div>
-            <div className="smallLine"></div>
+          <div className="flex h-full w-full animate-pulse flex-col gap-4 p-0">
+            <div className="h-[70%] w-full bg-placeholder-bg" />
+            <div className="m-0 block h-[17px] w-full rounded bg-placeholder-bg" />
+            <div className="mt-2 block h-3 w-full rounded bg-placeholder-bg" />
           </div>
         }
       />

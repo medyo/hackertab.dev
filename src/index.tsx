@@ -1,5 +1,8 @@
 import * as Sentry from '@sentry/react'
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
+import '@szhsin/react-menu/dist/index.css'
+import '@szhsin/react-menu/dist/transitions/zoom.css'
+import 'react-simple-toasts/dist/style.css'
 import 'src/assets/tailwind.css'
 import { ConfigurationWrapper } from 'src/features/remoteConfig/'
 import { persister, queryClient } from 'src/lib/react-query'

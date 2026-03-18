@@ -8,22 +8,14 @@ import {
   trackPageView,
 } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
+import { useUiStore } from 'src/stores/ui'
 import { AppContentLayout } from './components/Layout'
 import { verifyAdvStatus } from './features/adv/utils/status'
 import { lazyImport } from './utils/lazyImport'
 const { OnboardingModal } = lazyImport(() => import('src/features/onboarding'), 'OnboardingModal')
 
-const intersectionCallback = (entries: IntersectionObserverEntry[]) => {
-  entries.forEach((entry) => {
-    if (!entry.isIntersecting) {
-      document.documentElement.classList.remove('dndState')
-    } else {
-      document.documentElement.classList.add('dndState')
-    }
-  })
-}
-
 export const App = () => {
+  const setDndOverlayVisible = useUiStore((state) => state.setDndOverlayVisible)
   const {
     maxVisibleCards,
     onboardingCompleted,
@@ -58,6 +50,11 @@ export const App = () => {
 
   useLayoutEffect(() => {
     let dndContent = document.querySelector('.DNDContent')
+    const intersectionCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        setDndOverlayVisible(entry.isIntersecting)
+      })
+    }
     let observer = new IntersectionObserver(intersectionCallback, {
       threshold: 0.1,
     })
@@ -65,13 +62,13 @@ export const App = () => {
     if (dndContent) {
       observer.observe(dndContent)
     } else {
-      document.documentElement.classList.remove('dndState')
+      setDndOverlayVisible(false)
     }
 
     return () => {
       observer.disconnect()
     }
-  }, [DNDDuration])
+  }, [DNDDuration, setDndOverlayVisible])
 
   return (
     <>

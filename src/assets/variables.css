@@ -227,7 +227,7 @@ html.light {
   /* Tailwind compatibility tokens for light mode. */
   --ht-color-primary: var(--tooltip-accent-color);
   --ht-color-secondary: var(--dark-mode-background-color);
-  --ht-color-accent: var(--dark-mode-text-color);
+  --ht-color-accent: #0366d6;
   --ht-color-success: #18bc2d;
   --ht-color-warning: #ee802f;
   --ht-color-danger: #ff4d4f;

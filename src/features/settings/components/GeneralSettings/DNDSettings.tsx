@@ -19,6 +19,52 @@ const DNDDurations: DndOption[] = [
   { value: 'always', label: 'Until you turn it off' },
 ]
 
+const selectStyles = {
+  control: (base: any) => ({
+    ...base,
+    backgroundColor: 'var(--card-background-color)',
+    borderColor: 'var(--tag-border-color)',
+  }),
+  indicatorSeparator: (base: any) => ({
+    ...base,
+    backgroundColor: 'var(--tag-secondary-color)',
+  }),
+  dropdownIndicator: (base: any) => ({
+    ...base,
+    color: 'var(--tag-secondary-color)',
+  }),
+  menu: (base: any) => ({
+    ...base,
+    backgroundColor: 'var(--card-background-color)',
+  }),
+  option: (base: any, state: any) => ({
+    ...base,
+    backgroundColor: state.isFocused
+      ? 'var(--tag-background-color)'
+      : 'var(--card-background-color)',
+    color: state.isFocused ? 'var(--tag-text-color)' : 'var(--tag-input-background)',
+  }),
+  singleValue: (base: any) => ({
+    ...base,
+    color: 'var(--primary-text-color)',
+  }),
+  multiValue: (base: any) => ({
+    ...base,
+    backgroundColor: 'var(--tag-background-color)',
+    borderColor: 'var(--tag-background-color)',
+    borderRadius: 20,
+  }),
+  multiValueLabel: (base: any) => ({
+    ...base,
+    color: 'var(--tag-text-color)',
+  }),
+  multiValueRemove: (base: any) => ({
+    ...base,
+    borderRadius: 20,
+    color: 'var(--tag-secondary-color)',
+  }),
+}
+
 export const DNDSettings = () => {
   const [selectedDNDDuration, setSelectedDNDDuration] = useState<DndOption['value']>()
   const navigate = useNavigate()
@@ -93,7 +139,7 @@ export const DNDSettings = () => {
             isClearable={false}
             isSearchable={false}
             defaultValue={getDefaultValue()}
-            classNamePrefix={'hackertab'}
+            styles={selectStyles}
             onChange={onPeriodSelect}
           />
         </div>

@@ -23,6 +23,52 @@ const Layouts: LayoutOption[] = [
   { value: 'cards', label: 'Cards', icon: <TfiLayoutColumn4Alt /> },
 ]
 
+const selectStyles = {
+  control: (base: any) => ({
+    ...base,
+    backgroundColor: 'var(--card-background-color)',
+    borderColor: 'var(--tag-border-color)',
+  }),
+  indicatorSeparator: (base: any) => ({
+    ...base,
+    backgroundColor: 'var(--tag-secondary-color)',
+  }),
+  dropdownIndicator: (base: any) => ({
+    ...base,
+    color: 'var(--tag-secondary-color)',
+  }),
+  menu: (base: any) => ({
+    ...base,
+    backgroundColor: 'var(--card-background-color)',
+  }),
+  option: (base: any, state: any) => ({
+    ...base,
+    backgroundColor: state.isFocused
+      ? 'var(--tag-background-color)'
+      : 'var(--card-background-color)',
+    color: state.isFocused ? 'var(--tag-text-color)' : 'var(--tag-input-background)',
+  }),
+  singleValue: (base: any) => ({
+    ...base,
+    color: 'var(--primary-text-color)',
+  }),
+  multiValue: (base: any) => ({
+    ...base,
+    backgroundColor: 'var(--tag-background-color)',
+    borderColor: 'var(--tag-background-color)',
+    borderRadius: 20,
+  }),
+  multiValueLabel: (base: any) => ({
+    ...base,
+    color: 'var(--tag-text-color)',
+  }),
+  multiValueRemove: (base: any) => ({
+    ...base,
+    borderRadius: 20,
+    color: 'var(--tag-secondary-color)',
+  }),
+}
+
 const IconOption = (props: OptionProps<LayoutOption, false, GroupBase<LayoutOption>>) => (
   <components.Option {...props}>
     <SettingsOptionLabel icon={props.data.icon} label={props.data.label} />
@@ -65,7 +111,7 @@ export const LayoutSettings = () => {
             isClearable={false}
             isSearchable={false}
             defaultValue={getDefaultValue()}
-            classNamePrefix={'hackertab'}
+            styles={selectStyles}
             onChange={onPeriodSelect}
           />
         </div>

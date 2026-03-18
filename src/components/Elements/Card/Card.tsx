@@ -4,6 +4,7 @@ import { AdvBanner } from 'src/features/adv'
 import { useAuth } from 'src/features/auth'
 import { DesktopBreakpoint } from 'src/providers/DesktopBreakpoint'
 import { MobileBreakpoint } from 'src/providers/MobileBreakpoint'
+import { useUiStore } from 'src/stores/ui'
 import { CardPropsType } from 'src/types'
 
 type RootCardProps = CardPropsType & {
@@ -29,27 +30,14 @@ export const Card = React.forwardRef<HTMLDivElement, RootCardProps>(
     const { icon, label, badge } = meta
     const [canAdsLoad, setCanAdsLoad] = useState(true)
     const { user } = useAuth()
+    const dndOverlayVisible = useUiStore((state) => state.dndOverlayVisible)
 
     useEffect(() => {
       if (!withAds) {
         return
       }
-
-      const handleClassChange = () => {
-        if (document.documentElement.classList.contains('dndState')) {
-          setCanAdsLoad(false)
-        } else {
-          setCanAdsLoad(true)
-        }
-      }
-
-      const observer = new MutationObserver(handleClassChange)
-      observer.observe(document.documentElement, { attributes: true })
-
-      return () => {
-        observer.disconnect()
-      }
-    }, [withAds])
+      setCanAdsLoad(!dndOverlayVisible)
+    }, [withAds, dndOverlayVisible])
 
     return (
       <div

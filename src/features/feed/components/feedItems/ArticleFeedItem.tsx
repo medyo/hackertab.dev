@@ -15,6 +15,7 @@ export const ArticleFeedItem = (props: BaseItemPropsType<ArticleFeedItemData>) =
       <CardItemWithActions
         source={analyticsTag}
         item={item}
+        containerClassName="p-2"
         cardItem={
           <>
             <FeedItemHeader {...item} />

@@ -35,6 +35,7 @@
     "react-simple-toasts": "^6.1.0",
     "react-spinners": "^0.10.4",
     "react-tooltip": "^4.2.21",
+    "tailwind-merge": "^3.5.0",
     "timeago.js": "^4.0.2",
     "type-fest": "^1.2.0",
     "vite-plugin-ejs": "^1.7.0",
@@ -69,8 +70,8 @@
     "@tailwindcss/oxide": "4.1.12"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "4.1.12",
     "@sentry/vite-plugin": "^3.5.0",
+    "@tailwindcss/vite": "4.1.12",
     "@types/chrome": "^0.0.241",
     "@types/dompurify": "^2.3.4",
     "@types/jest": "^29.1.2",
@@ -94,8 +95,8 @@
     "eslint-plugin-react": "^7.28.0",
     "eslint-plugin-react-hooks": "^4.3.0",
     "prettier": "^2.7.1",
-    "terser": "^5.19.2",
     "tailwindcss": "4.1.12",
+    "terser": "^5.19.2",
     "typescript": "^5.1.6",
     "vite": "^6.2.7",
     "vite-plugin-svgr": "^4.3.0",
