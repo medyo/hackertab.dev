@@ -92,7 +92,8 @@ const CardSettings = ({
       menuClassName={CARD_MENU_CLASS}
       transition
       direction={'bottom'}
-      align="start">
+      align="start"
+    >
       {customStartMenuItems}
       {showLanguageFilter && userTagsMemo.length > 0 && (
         <SubMenu
@@ -101,7 +102,8 @@ const CardSettings = ({
             <span className={CARD_MENU_ITEM_CLASS}>
               <AiOutlineCode /> Language
             </span>
-          }>
+          }
+        >
           {userTagsMemo.map((tag, i) => (
             <>
               {i === firstSpecialIndex && <MenuDivider />}
@@ -113,7 +115,8 @@ const CardSettings = ({
                 disabled={language === tag.value}
                 onClick={() => {
                   setCardSettings(id, { ...cardSettings, language: tag.value })
-                }}>
+                }}
+              >
                 {tag.label}
               </MenuItem>
             </>
@@ -124,13 +127,13 @@ const CardSettings = ({
       {showDateRangeFilter && (
         <SubMenu
           menuClassName={CARD_MENU_CLASS}
-          className="subMenuItem"
           label={
             <span className={CARD_MENU_ITEM_CLASS}>
               <LiaSortSolid />
               Sort by
             </span>
-          }>
+          }
+        >
           {resolvedSortOptions.map((option) => (
             <MenuItem
               className={CARD_MENU_ITEM_CLASS}
@@ -138,7 +141,8 @@ const CardSettings = ({
               disabled={sortBy === option.value}
               onClick={() => {
                 setCardSettings(id, { ...cardSettings, sortBy: option.value })
-              }}>
+              }}
+            >
               {option.icon} {option.label}
             </MenuItem>
           ))}
@@ -149,7 +153,8 @@ const CardSettings = ({
         className={CARD_MENU_ITEM_CLASS}
         onClick={() => {
           removeCard(id)
-        }}>
+        }}
+      >
         <IoTrashBinOutline />
         Remove card
       </MenuItem>

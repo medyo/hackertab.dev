@@ -94,9 +94,9 @@ export const Steps = <T extends any>({
                 {stepsStatuses[index] === 'completed' || stepsStatuses[index] === 'current' ? (
                   <button
                     onClick={(e) => onStepClicked(e, index)}
-                    className="relative flex flex-row items-center justify-center border-0 bg-transparent">
-                    <span
-                      className="flex size-10 items-center justify-center rounded-full border border-transparent bg-step-active-bg text-base font-bold text-step-active-text hover:opacity-90">
+                    className="relative flex flex-row items-center justify-center border-0 bg-transparent"
+                  >
+                    <span className="flex size-10 items-center justify-center rounded-full border border-transparent bg-step-active-bg text-base font-bold text-step-active-text hover:opacity-90">
                       {index + 1}
                     </span>
 
@@ -114,10 +114,9 @@ export const Steps = <T extends any>({
                         onStepClicked(e, index)
                       }
                     }}
-                    className="relative flex flex-row items-center justify-center border-0 bg-transparent">
-                    <span
-                      className="flex size-10 items-center justify-center rounded-full border border-step-normal-border text-base font-bold text-step-normal-text hover:opacity-90"
-                      style={{ backgroundColor: 'var(--step-normal-background-color)' }}>
+                    className="relative flex flex-row items-center justify-center border-0 bg-transparent"
+                  >
+                    <span className="flex size-10 items-center justify-center rounded-full border border-step-normal-border bg-step-normal-bg text-base font-bold text-step-normal-text hover:opacity-90">
                       {index + 1}
                     </span>
                     <div className="flex flex-row items-center">

@@ -131,7 +131,7 @@ export const DNDSettings = () => {
     <SettingsField title="Do not disturb">
       <SettingsHint className="mt-0 mb-3">Pause Hackertab for a period of time</SettingsHint>
       <SettingsFormRow>
-        <div style={{ flex: 1 }}>
+        <div className="flex-1">
           <Select
             options={DNDDurations}
             placeholder="For x minutes"

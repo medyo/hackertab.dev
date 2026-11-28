@@ -108,7 +108,7 @@ export const ScrollCardsNavigator = () => {
   }, [cards, maxVisibleCards, updateNavigationVisibility])
 
   return (
-    <div className="scrollCardsNavigator">
+    <div>
       {leftButtonVisible && (
         <button
           aria-label="Previous cards"

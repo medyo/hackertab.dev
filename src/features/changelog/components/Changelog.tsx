@@ -55,7 +55,8 @@ export const Changelog = () => {
             <a
               href="/#"
               className="cursor-pointer rounded-full bg-tooltip-accent px-2 py-0.5 text-sm font-bold text-white no-underline"
-              onClick={() => window.open(item.html_url, '_blank')}>
+              onClick={() => window.open(item.html_url, '_blank')}
+            >
               {item.name}
             </a>
             <span className="text-xs">{format(new Date(item.published_at))}</span>
@@ -81,8 +82,9 @@ export const Changelog = () => {
             setTooltipShown(true)
           }}
           place="bottom"
-          className="pointer-events-auto !w-[360px] !min-h-60 !max-h-[400px] !overflow-x-hidden !overflow-y-scroll !bg-[var(--tooltip-background-color)] !p-0 !text-[var(--tooltip-text-color)] shadow-[0_4px_10px_var(--tooltip-shadow-color)] [scrollbar-color:var(--scrollbar-accent-color)_var(--scrollbar-background-color)] [scrollbar-gutter:stable] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-[var(--scrollbar-background-color)] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-[var(--scrollbar-background-color)] [&::-webkit-scrollbar-thumb]:bg-[var(--scrollbar-accent-color)] [&::-webkit-scrollbar-thumb:hover]:bg-card-header-fg"
-          globalEventOff="click">
+          className="app-scrollbar pointer-events-auto !max-h-[400px] !min-h-60 !w-[360px] !overflow-x-hidden !overflow-y-scroll !bg-[var(--tooltip-background-color)] !p-0 !text-[var(--tooltip-text-color)] shadow-[0_4px_10px_var(--tooltip-shadow-color)]"
+          globalEventOff="click"
+        >
           {isLoading ? (
             <div className="flex min-h-60 items-center justify-center">
               <BeatLoader color={'#A9B2BD'} loading={isLoading} size={15} />
@@ -103,9 +105,10 @@ export const Changelog = () => {
           !isChangelogRead() && 'bg-tooltip-accent'
         )}
         data-for={tooltipId}
-        data-tip>
+        data-tip
+      >
         <div className="flex flex-row items-center">
-          <HiSparkles style={{ width: 14 }} /> {!isChangelogRead() && 'New'}
+          <HiSparkles className="w-3.5" /> {!isChangelogRead() && 'New'}
         </div>
       </button>
     </>

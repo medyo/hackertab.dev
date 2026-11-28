@@ -50,6 +50,7 @@
   --color-tag-fg: var(--tag-text-color);
   --color-primary-hover: var(--primary-hover-text-color);
   --color-step-normal-border: var(--step-normal-border-color);
+  --color-step-normal-bg: var(--step-normal-background-color);
   --color-step-normal-text: var(--step-normal-text-color);
   --color-step-active-bg: var(--step-active-background-color);
   --color-step-active-text: var(--step-active-text-color);
@@ -140,6 +141,32 @@
   & > [data-card-wrapper] {
     min-width: 0;
     flex: 0 0 var(--visible-card-width);
+  }
+}
+
+@utility app-scrollbar {
+  scrollbar-color: var(--scrollbar-accent-color) var(--scrollbar-background-color);
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+
+  &::-webkit-scrollbar-track {
+    border-radius: 9999px;
+    background: var(--scrollbar-background-color);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border: 2px solid var(--scrollbar-background-color);
+    border-radius: 9999px;
+    background: var(--scrollbar-accent-color);
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--card-header-text-color);
   }
 }
 

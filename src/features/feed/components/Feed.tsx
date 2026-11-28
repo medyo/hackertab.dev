@@ -10,8 +10,6 @@ const FEED_LAYOUT_CLASS =
   'grid grid-cols-1 gap-4 ml-[1%] pr-[1%] [scroll-margin-top:12px] md:grid-cols-2 lg:grid-cols-3 [&>*]:box-border [&>*]:max-w-full [&>*]:overflow-hidden'
 const FEED_ITEM_CLASS =
   'flex w-full flex-col rounded-[10px] border border-card-border bg-card-bg shadow-[var(--feed-card-shadow)] transition-all duration-200 ease-in-out hover:scale-[1.01] hover:opacity-90'
-const FEED_SCROLLBAR_CLASS =
-  '[scrollbar-color:var(--scrollbar-accent-color)_var(--scrollbar-background-color)] [scrollbar-gutter:stable] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-[var(--scrollbar-background-color)] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-[var(--scrollbar-background-color)] [&::-webkit-scrollbar-thumb]:bg-[var(--scrollbar-accent-color)] [&::-webkit-scrollbar-thumb:hover]:bg-card-header-fg'
 
 export const Feed = () => {
   const { userSelectedTags } = useUserPreferences()
@@ -80,10 +78,7 @@ export const Feed = () => {
   }
 
   return (
-    <div
-      ref={rootRef}
-      className={`${FEED_LAYOUT_CLASS} ${FEED_SCROLLBAR_CLASS}`}
-      style={{ overflow: 'auto', maxHeight: '100%' }}>
+    <div ref={rootRef} className={`${FEED_LAYOUT_CLASS} app-scrollbar max-h-full overflow-auto`}>
       {(feed?.pages.flatMap((page) => page.data) || []).map((article, index) => {
         return (
           <FeedItem
@@ -95,7 +90,10 @@ export const Feed = () => {
         )
       })}
       {hasNextPage && (
-        <div className="col-[1/-1] mb-5 flex flex-col items-center justify-center py-4" ref={infiniteRef}>
+        <div
+          className="col-[1/-1] mb-5 flex flex-col items-center justify-center py-4"
+          ref={infiniteRef}
+        >
           <PropagateLoader color={'#A9B2BD'} loading={true} size={8} />
         </div>
       )}

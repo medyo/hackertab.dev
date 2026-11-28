@@ -103,7 +103,7 @@ export const LayoutSettings = () => {
   return (
     <SettingsField title="Layout Style">
       <SettingsFormRow>
-        <div style={{ flex: 1 }}>
+        <div className="flex-1">
           <Select
             options={Layouts}
             components={{ Option: IconOption, SingleValue: SingleIconOption }}
