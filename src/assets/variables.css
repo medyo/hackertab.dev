@@ -15,7 +15,9 @@ html {
   --max-layout-cards-count: 1;
   --visible-cards: min(var(--max-layout-cards-count), var(--user-cards-count, 1));
   --cards-gap: 12px;
-  --max-visible-cards: 4;
+  --visible-card-width: calc(
+    (100% - (var(--visible-cards) * var(--cards-gap))) / var(--visible-cards)
+  );
 
   /* Tailwind compatibility tokens (defaults prevent unset vars before theme class mounts). */
   --ht-color-primary: #0366d6;

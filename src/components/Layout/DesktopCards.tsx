@@ -43,7 +43,7 @@ const SortableItem = ({ id, card, withAds }: SortableItemProps) => {
   const Component = card.component || CustomRssCard
 
   return (
-    <div ref={setNodeRef} style={style}>
+    <div ref={setNodeRef} style={style} data-card-wrapper>
       <Component
         meta={card}
         className={clsx(isDragging && 'rotate-3 opacity-50')}
@@ -53,7 +53,8 @@ const SortableItem = ({ id, card, withAds }: SortableItemProps) => {
             <button
               className="absolute left-0 top-0 hidden h-full w-12 cursor-grab items-center justify-center border-0 bg-transparent p-0 text-2xl text-[#96a2ae] opacity-0 transition-opacity duration-200 group-hover/card-header:flex group-hover/card-header:opacity-100 focus-visible:flex focus-visible:opacity-100"
               {...attributes}
-              {...listeners}>
+              {...listeners}
+            >
               <MdOutlineDragIndicator />
             </button>
           </DesktopBreakpoint>
@@ -125,18 +126,21 @@ export const DesktopCards = ({
     <div
       data-cards-container="true"
       className={clsx(
-        'relative box-border flex h-full flex-1 flex-nowrap gap-[var(--cards-gap)] overflow-y-hidden pt-5 md:pb-5 [scroll-snap-type:x_mandatory] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:min-w-0 [&>*]:flex-[0_0_calc((100%_-_(var(--visible-cards)_*_var(--cards-gap)))_/_var(--visible-cards))]',
+        'cards-track relative box-border flex h-full flex-1 flex-nowrap gap-[var(--cards-gap)] overflow-y-hidden pt-5 md:pb-5 [scroll-snap-type:x_mandatory] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
         isDragging && 'snap-none'
-      )}>
+      )}
+    >
       <DndContext
         sensors={sensors}
         autoScroll={false}
         onDragCancel={() => setIsDragging(false)}
         onDragEnd={handleDragEnd}
-        onDragStart={handleDragStart}>
+        onDragStart={handleDragStart}
+      >
         <SortableContext
           items={memoCards.map(({ id }) => id)}
-          strategy={horizontalListSortingStrategy}>
+          strategy={horizontalListSortingStrategy}
+        >
           {memoCards.map(({ id, card }, index) => {
             return <SortableItem key={id} id={id} card={card} withAds={index === 0} />
           })}

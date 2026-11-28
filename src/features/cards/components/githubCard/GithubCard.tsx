@@ -64,7 +64,6 @@ export function GithubCard(props: CardPropsType) {
   return (
     <Card
       ref={ref}
-      fullBlock={true}
       titleComponent={headerTitle}
       settingsComponent={
         <MemoizedCardSettings
@@ -82,7 +81,8 @@ export function GithubCard(props: CardPropsType) {
                   disabled={selectedDateRange.value === date.value}
                   onClick={() => {
                     setCardSettings(meta.value, { ...cardSettings, dateRange: date.value })
-                  }}>
+                  }}
+                >
                   {date.label}
                 </MenuItem>
               ))}
@@ -108,7 +108,8 @@ export function GithubCard(props: CardPropsType) {
           ]}
         />
       }
-      {...props}>
+      {...props}
+    >
       <ListRepoComponent
         sortBy={sortBy as keyof Repository}
         items={data}

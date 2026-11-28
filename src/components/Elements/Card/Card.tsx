@@ -11,20 +11,10 @@ type RootCardProps = CardPropsType & {
   children: React.ReactNode
   titleComponent?: React.ReactNode
   settingsComponent?: React.ReactNode
-  fullBlock?: boolean
 }
 export const Card = React.forwardRef<HTMLDivElement, RootCardProps>(
   (
-    {
-      meta,
-      titleComponent,
-      settingsComponent,
-      className,
-      withAds = false,
-      children,
-      fullBlock = false,
-      knob,
-    },
+    { meta, titleComponent, settingsComponent, className, withAds = false, children, knob },
     ref
   ) => {
     const { icon, label, badge } = meta
@@ -43,14 +33,13 @@ export const Card = React.forwardRef<HTMLDivElement, RootCardProps>(
       <div
         ref={ref}
         className={clsx(
-          'card-shell flex grow-0 shrink-0 basis-auto snap-start flex-col overflow-hidden border rounded-lg border-card-border bg-card-bg ',
-          fullBlock && 'fullBlock',
+          'card-shell flex snap-start flex-col overflow-hidden rounded-lg border border-card-border bg-card-bg',
           className
-        )}>
+        )}
+      >
         <MobileBreakpoint>
           {settingsComponent && (
-            <button
-              className="fixed right-4 bottom-16 z-[2] flex size-12 items-center justify-center rounded-full border border-transparent bg-primary text-white shadow-[0_2px_8px_var(--card-actions-shadow)] md:hidden [&_svg]:text-2xl">
+            <button className="fixed right-4 bottom-16 z-[2] flex size-12 items-center justify-center rounded-full border border-transparent bg-primary text-white shadow-[0_2px_8px_var(--card-actions-shadow)] md:hidden [&_svg]:text-2xl">
               {settingsComponent}
             </button>
           )}

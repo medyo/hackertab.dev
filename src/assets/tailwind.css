@@ -88,7 +88,6 @@
   }
 
   html {
-    --ht-card-width: 100vw;
     --ht-card-shadow: none;
     background: var(--background-color);
     scroll-behavior: smooth;
@@ -102,50 +101,46 @@
     }
   }
 
-  @media only screen and (min-width: 768px) {
-    html {
-      --ht-card-width: calc(96vw / min(3, var(--max-visible-cards)));
-      --max-layout-cards-count: 2;
-    }
-  }
-
-  @media only screen and (min-width: 1200px) {
-    html {
-      --ht-card-width: calc(96vw / min(4, var(--max-visible-cards)));
-      --max-layout-cards-count: 4;
-    }
-  }
-
-  @media only screen and (min-width: 1400px) {
-    html {
-      --ht-card-width: calc(95vw / min(4, var(--max-visible-cards)));
-    }
-  }
-
-  @media (min-width: 1800px) {
-    html {
-      --ht-card-width: calc(
-        (1800px - 20px * min(5, var(--max-visible-cards))) / min(5, var(--max-visible-cards))
-      );
-      --max-layout-cards-count: 5;
-    }
-  }
-
-  @media (min-width: 2048px) {
-    html {
-      --max-layout-cards-count: 6;
-    }
-  }
-
   html[data-theme='light'] {
     --ht-card-shadow: 0 0 20px var(--card-border-color);
   }
 }
 
+@media (min-width: 768px) {
+  html {
+    --max-layout-cards-count: 2;
+  }
+}
+
+@media (min-width: 1200px) {
+  html {
+    --max-layout-cards-count: 4;
+  }
+}
+
+@media (min-width: 1800px) {
+  html {
+    --max-layout-cards-count: 5;
+  }
+}
+
+@media (min-width: 2048px) {
+  html {
+    --max-layout-cards-count: 6;
+  }
+}
+
 @utility card-shell {
-  width: var(--ht-card-width);
-  height: calc(100%);
+  width: 100%;
+  height: 100%;
   box-shadow: var(--ht-card-shadow);
+}
+
+@utility cards-track {
+  & > [data-card-wrapper] {
+    min-width: 0;
+    flex: 0 0 var(--visible-card-width);
+  }
 }
 
 @utility search-input-shadow {
