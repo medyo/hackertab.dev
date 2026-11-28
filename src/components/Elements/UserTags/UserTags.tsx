@@ -58,7 +58,7 @@ export const UserTags = () => {
   }, [userSelectedTags])
 
   const tagClasses =
-    'inline-flex items-center justify-center cursor-pointer rounded-full border border-transparent bg-tag-bg gap-2 px-2 py-0.5 font-medium leading-none text-tag-fg hover:bg-primary-hover dark:border-tag-border'
+    'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-tag-outline bg-tag-bg px-2 py-0.5 font-medium leading-none text-tag-fg hover:bg-primary-hover'
 
   return (
     <div

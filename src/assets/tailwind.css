@@ -57,14 +57,24 @@
   --color-step-line-active: var(--step-active-background-color);
   --color-tabs-text: var(--horizontal-tabs-layout-text-color);
   --color-tabs-active: var(--horizontal-tabs-layout-active-color);
+  --color-source-icon: var(--source-icon-color);
+  --color-information-panel-bg: var(--information-panel-background-color);
+  --color-information-panel-fg: var(--information-panel-text-color);
+  --color-tag-outline: var(--tag-outline-color);
 }
 
 @layer base {
   body {
     margin: 0;
     font-family: var(--font-sans);
+    color: var(--primary-text-color);
+    font-size: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: var(--primary-text-color);
   }
 
   hr {
@@ -80,17 +90,29 @@
   html {
     --ht-card-width: 100vw;
     --ht-card-shadow: none;
+    background: var(--background-color);
+    scroll-behavior: smooth;
+    overflow: hidden;
+  }
+
+  @media (max-width: 768px) {
+    ::-webkit-scrollbar {
+      width: 0;
+      background: transparent;
+    }
   }
 
   @media only screen and (min-width: 768px) {
     html {
       --ht-card-width: calc(96vw / min(3, var(--max-visible-cards)));
+      --max-layout-cards-count: 2;
     }
   }
 
   @media only screen and (min-width: 1200px) {
     html {
       --ht-card-width: calc(96vw / min(4, var(--max-visible-cards)));
+      --max-layout-cards-count: 4;
     }
   }
 
@@ -105,10 +127,17 @@
       --ht-card-width: calc(
         (1800px - 20px * min(5, var(--max-visible-cards))) / min(5, var(--max-visible-cards))
       );
+      --max-layout-cards-count: 5;
     }
   }
 
-  html.light {
+  @media (min-width: 2048px) {
+    html {
+      --max-layout-cards-count: 6;
+    }
+  }
+
+  html[data-theme='light'] {
     --ht-card-shadow: 0 0 20px var(--card-border-color);
   }
 }
@@ -126,58 +155,3 @@
 @utility animate-spin-slow {
   animation: spin 1.5s linear infinite;
 }
-
-/* Migrated from App.css */
-
-html {
-  background: var(--background-color);
-  scroll-behavior: smooth;
-  overflow: hidden;
-}
-
-body {
-  color: var(--primary-text-color);
-  font-size: 100%;
-}
-
-a {
-  color: var(--primary-text-color);
-}
-
-/*****************
-*** BREAKPOINTS
-*******************/
-/* Extra small devices (phones, 600px and down) */
-@media (max-width: 768px) {
-  ::-webkit-scrollbar {
-    width: 0px;
-    background: transparent;
-  }
-}
-
-@media (min-width: 768px) {
-  html {
-    --max-layout-cards-count: 2;
-  }
-}
-
-@media (min-width: 1200px) {
-  html {
-    --max-layout-cards-count: 4;
-  }
-}
-
-@media (min-width: 1800px) {
-  html {
-    --max-layout-cards-count: 5;
-  }
-}
-
-@media (min-width: 2048px) {
-  html {
-    --max-layout-cards-count: 6;
-  }
-}
-
-/***** PAGE ****/
-/*Helpers */

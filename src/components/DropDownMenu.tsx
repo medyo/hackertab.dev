@@ -39,7 +39,7 @@ export const DropDownMenu = ({
       <Menu
         id={tagId}
         animation={animation.fade}
-        className="!bg-card-bg [&_.react-contexify__item__content]:!text-text-primary [&_.react-contexify__item__content:hover]:!bg-[var(--app-name-text-color)] [&_.react-contexify__item__content:hover]:!text-bg [&_.react-contexify__item__content:active]:!bg-[var(--app-name-text-color)] [&_.react-contexify__item__content:active]:!text-bg">
+        className="!bg-card-bg [&_.react-contexify__item__content]:!text-text-primary [&_.react-contexify__item__content:hover]:!bg-[var(--app-name-text-color)] [&_.react-contexify__item__content:hover]:!text-background [&_.react-contexify__item__content:active]:!bg-[var(--app-name-text-color)] [&_.react-contexify__item__content:active]:!text-background">
         {data &&
           data.map((tag) => {
             return (

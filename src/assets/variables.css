@@ -33,7 +33,8 @@ html {
   --ht-color-text-secondary: #a2a7ad;
 }
 
-html.dark {
+html[data-theme='dark'] {
+  color-scheme: dark;
   --app-name-text-color: #fff;
   --background-color: #0d1116;
   --primary-text-color: #fff;
@@ -42,6 +43,11 @@ html.dark {
   --overlay-background-color: #7985958a;
   --language-dot-background-color: #424d5a;
   --icons-accent-color: #ffffff;
+  --source-icon-color: #ffffff;
+  --information-panel-background-color: #1f242a;
+  --information-panel-text-color: #ffffff;
+  --tag-outline-color: var(--tag-border-color);
+  --feed-card-shadow: none;
 
   --dark-mode-background-color: #1c2026;
   --dark-mode-text-color: #f0c73d;
@@ -137,7 +143,8 @@ html.dark {
   --ht-color-text-secondary: var(--secondary-text-color);
 }
 
-html.light {
+html[data-theme='light'] {
+  color-scheme: light;
   --app-name-text-color: #253b53;
   --background-color: #eff6fe;
   --primary-text-color: #2d3b4a;
@@ -146,6 +153,11 @@ html.light {
   --primary-hover-text-color: #495a6b;
   --language-dot-background-color: #cfddec;
   --icons-accent-color: #3c5065;
+  --source-icon-color: #000000;
+  --information-panel-background-color: #cce6ff;
+  --information-panel-text-color: #000000;
+  --tag-outline-color: transparent;
+  --feed-card-shadow: 0 0 12px var(--card-border-color);
 
   --scrollbar-background-color: #f4faff;
   --scrollbar-accent-color: #8ea8c2;

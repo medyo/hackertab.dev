@@ -1,5 +1,5 @@
 import { clsx } from 'clsx'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useLayoutEffect } from 'react'
 import { BsFillBookmarksFill, BsFillGearFill, BsMoonFill } from 'react-icons/bs'
 import { CgTab } from 'react-icons/cg'
 import { IoMdSunny } from 'react-icons/io'
@@ -26,26 +26,14 @@ import { SearchEngineBar } from '../Elements/SearchBar/SearchEngineBar'
 export const Header = () => {
   const { openAuthModal, user, isConnected, isConnecting } = useAuth()
 
-  const [themeIcon, setThemeIcon] = useState(<BsMoonFill />)
   const dndOverlayVisible = useUiStore((state) => state.dndOverlayVisible)
   const { theme, setTheme, setDNDDuration, isDNDModeActive, layout, setLayout } =
     useUserPreferences()
   const navigate = useNavigate()
   const location = useLocation()
 
-  useEffect(() => {
-    document.documentElement.classList.add(theme)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  useEffect(() => {
-    if (theme === 'light') {
-      document.documentElement.classList.replace('dark', theme)
-      setThemeIcon(<BsMoonFill />)
-    } else if (theme === 'dark') {
-      document.documentElement.classList.replace('light', theme)
-      setThemeIcon(<IoMdSunny />)
-    }
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme
   }, [theme])
 
   const onThemeChange = useCallback(() => {
@@ -111,7 +99,7 @@ export const Header = () => {
             {layout === 'cards' ? <RiDashboardHorizontalFill /> : <TfiLayoutColumn4Alt />}
           </CircleButton>
           <CircleButton onClick={onThemeChange} variant="darkfocus">
-            {themeIcon}
+            {theme === 'dark' ? <IoMdSunny /> : <BsMoonFill />}
           </CircleButton>
           <CircleButton onClick={() => navigate('/settings/bookmarks')}>
             <BsFillBookmarksFill />

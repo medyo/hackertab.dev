@@ -41,7 +41,7 @@ const ArticleItem = ({ item, selectedTag, analyticsTag }: BaseItemPropsType<Arti
             <CardMetaContainer as="p">
               <CardMetaItem
                 noWrap
-                className="text-black dark:text-white"
+                className="text-source-icon"
                 iconClassName="text-inherit"
                 icon={<MdWavingHand />}>
                 {item.points_count || 0} claps

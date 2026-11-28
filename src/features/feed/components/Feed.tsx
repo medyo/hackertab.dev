@@ -9,7 +9,7 @@ import { FeedItem } from './feedItems/FeedItem'
 const FEED_LAYOUT_CLASS =
   'grid grid-cols-1 gap-4 ml-[1%] pr-[1%] [scroll-margin-top:12px] md:grid-cols-2 lg:grid-cols-3 [&>*]:box-border [&>*]:max-w-full [&>*]:overflow-hidden'
 const FEED_ITEM_CLASS =
-  'flex w-full flex-col rounded-[10px] border border-card-border bg-card-bg transition-all duration-200 ease-in-out hover:scale-[1.01] hover:opacity-90 shadow-[0_0_12px_var(--card-border-color)] dark:shadow-none'
+  'flex w-full flex-col rounded-[10px] border border-card-border bg-card-bg shadow-[var(--feed-card-shadow)] transition-all duration-200 ease-in-out hover:scale-[1.01] hover:opacity-90'
 const FEED_SCROLLBAR_CLASS =
   '[scrollbar-color:var(--scrollbar-accent-color)_var(--scrollbar-background-color)] [scrollbar-gutter:stable] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-[var(--scrollbar-background-color)] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-[var(--scrollbar-background-color)] [&::-webkit-scrollbar-thumb]:bg-[var(--scrollbar-accent-color)] [&::-webkit-scrollbar-thumb:hover]:bg-card-header-fg'
 

@@ -7,6 +7,7 @@ import 'src/assets/tailwind.css'
 import { ConfigurationWrapper } from 'src/features/remoteConfig/'
 import { persister, queryClient } from 'src/lib/react-query'
 import { AppErrorBoundary } from 'src/providers/AppErrorBoundary'
+import { useUserPreferences } from 'src/stores/preferences'
 import { AppRoutes } from './routes/AppRoutes'
 
 import { createRoot } from 'react-dom/client'
@@ -16,6 +17,9 @@ const container = document.getElementById('root')
 if (!container) {
   throw new Error('Failed to find the root element')
 }
+
+document.documentElement.classList.remove('dark', 'light')
+document.documentElement.dataset.theme = useUserPreferences.getState().theme
 
 initSentry()
 const root = createRoot(container)

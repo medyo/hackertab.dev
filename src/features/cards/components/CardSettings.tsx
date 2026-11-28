@@ -30,9 +30,9 @@ type CardSettingsProps = {
 const DEFAULT_SORT_OPTIONS = [{ label: 'Newest', value: 'published_at', icon: <MdDateRange /> }]
 const SPECIAL_LABELS = ['global', MY_LANGUAGES_OPTION.label.toLowerCase()]
 export const CARD_MENU_ITEM_CLASS =
-  'flex flex-row gap-2 font-nunito text-base text-card-header-fg dark:text-text-primary [&.szh-menu__item--disabled]:cursor-not-allowed [&.szh-menu__item--disabled]:text-text-secondary [&.szh-menu__item--disabled]:opacity-60 [&_svg]:text-[1.1em]'
+  'flex flex-row gap-2 font-sans text-base text-text-primary [&.szh-menu__item--disabled]:cursor-not-allowed [&.szh-menu__item--disabled]:text-text-secondary [&.szh-menu__item--disabled]:opacity-60 [&_svg]:text-[1.1em]'
 export const CARD_MENU_CLASS =
-  'dark:rounded-xl dark:border dark:border-card-border dark:bg-card-bg dark:shadow-[0_0_20px_var(--card-border-color)] dark:[&_.szh-menu__divider]:bg-card-border dark:[&_.szh-menu__item--hover]:bg-[var(--app-name-text-color)] dark:[&_.szh-menu__item--hover]:text-bg dark:[&_.szh-menu__submenu]:bg-card-bg'
+  'rounded-xl border border-card-border bg-card-bg shadow-[0_0_20px_var(--card-border-color)] [&_.szh-menu__divider]:bg-card-border [&_.szh-menu__item--hover]:bg-[var(--app-name-text-color)] [&_.szh-menu__item--hover]:text-background [&_.szh-menu__submenu]:bg-card-bg'
 
 const CardSettings = ({
   id,
