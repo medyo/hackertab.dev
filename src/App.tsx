@@ -3,21 +3,13 @@ import { useEffect, useLayoutEffect } from 'react'
 import { DNDLayout } from 'src/components/Layout'
 import { setupAnalytics, setupIdentification, trackPageView } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
+import { useUiStore } from 'src/stores/ui'
 import { AppContentLayout } from './components/Layout'
 import { lazyImport } from './utils/lazyImport'
 const { OnboardingModal } = lazyImport(() => import('src/features/onboarding'), 'OnboardingModal')
 
-const intersectionCallback = (entries: IntersectionObserverEntry[]) => {
-  entries.forEach((entry) => {
-    if (!entry.isIntersecting) {
-      document.documentElement.classList.remove('dndState')
-    } else {
-      document.documentElement.classList.add('dndState')
-    }
-  })
-}
-
 export const App = () => {
+  const setDndOverlayVisible = useUiStore((state) => state.setDndOverlayVisible)
   const {
     maxVisibleCards,
     onboardingCompleted,
@@ -32,7 +24,6 @@ export const App = () => {
   }, [maxVisibleCards])
 
   useEffect(() => {
-    document.body.classList.remove('preload')
     setupAnalytics()
     setupIdentification()
   }, [])
@@ -46,6 +37,11 @@ export const App = () => {
 
   useLayoutEffect(() => {
     let dndContent = document.querySelector('.DNDContent')
+    const intersectionCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        setDndOverlayVisible(entry.isIntersecting)
+      })
+    }
     let observer = new IntersectionObserver(intersectionCallback, {
       threshold: 0.1,
     })
@@ -53,21 +49,23 @@ export const App = () => {
     if (dndContent) {
       observer.observe(dndContent)
     } else {
-      document.documentElement.classList.remove('dndState')
+      setDndOverlayVisible(false)
     }
 
     return () => {
       observer.disconnect()
     }
-  }, [DNDDuration])
+  }, [DNDDuration, setDndOverlayVisible])
 
   return (
     <>
       {!onboardingCompleted && <OnboardingModal />}
       <div
         className={clsx(
-          'layoutLayers hideScrollBar',
-          layout === 'cards' ? 'cardsLayout' : 'gridLayout'
+          'flex h-screen flex-col overflow-y-scroll [scroll-snap-type:y_mandatory] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:snap-end',
+          layout === 'cards'
+            ? 'md:mx-[1%]'
+            : 'md:mt-[1%] md:shadow-[0_-10px_20px_-15px_var(--card-border-color)]'
         )}>
         {isDNDModeActive() && <DNDLayout />}
         <AppContentLayout />

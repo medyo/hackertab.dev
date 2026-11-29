@@ -1,25 +1,76 @@
 import clsx from 'clsx'
-import { useEffect, useState } from 'react'
+import { cloneElement, isValidElement, ReactElement, useEffect, useState } from 'react'
 import { IoIosClose } from 'react-icons/io'
 import { Option } from 'src/types'
-import './chipset.css'
 type ChipProps = {
   option: Option
   onSelect: (option: Option) => void
   onRemove?: (option: Option) => void
   active: boolean
+  isAlternativeColor: boolean
 }
 
-const Chip = ({ option, onSelect, onRemove, active = false }: ChipProps) => {
+const Chip = ({ option, onSelect, onRemove, active = false, isAlternativeColor }: ChipProps) => {
+  const activeTextClass = isAlternativeColor ? 'text-chip-alt-active-fg' : 'text-chip-active-fg'
+  const inactiveTextClass = 'text-chip-fg'
+  const chipBackgroundClass = active
+    ? isAlternativeColor
+      ? 'bg-chip-alt-active-bg'
+      : 'bg-chip-active-bg'
+    : isAlternativeColor
+      ? 'bg-chip-alt-bg'
+      : 'bg-chip-bg'
+
+  const icon = option.icon
+    ? isValidElement(option.icon)
+      ? cloneElement(option.icon as ReactElement<any>, {
+          className: clsx(
+            (option.icon as ReactElement<{ className?: string }>).props.className,
+            'size-4'
+          ),
+          style: {
+            ...((option.icon as ReactElement<any>).props.style || {}),
+            color: 'var(--tag-background-color)',
+          },
+        })
+      : option.icon
+    : null
+
   return (
-    <div className={'chip ' + (active && 'active')}>
-      <button onClick={() => onSelect(option)}>
-        {option.icon && <span className="chipIcon">{option.icon}</span>}
+    <div
+      className={clsx(
+        'flex cursor-pointer items-center gap-0.5 rounded-full border border-transparent px-3 py-1.5 font-medium',
+        'hover:brightness-95',
+        chipBackgroundClass
+      )}>
+      <button
+        type="button"
+        className={clsx(
+          'flex cursor-pointer items-center gap-2 border-0 bg-transparent text-base font-medium leading-none [font-family:inherit]',
+          {
+            [activeTextClass]: active,
+            [inactiveTextClass]: !active,
+          }
+        )}
+        onClick={() => onSelect(option)}>
+        {icon && (
+          <span className="inline-flex size-5 items-center justify-center overflow-hidden rounded-full bg-white p-0.5 text-black">
+            {icon}
+          </span>
+        )}
         {option.label}
       </button>
       {option.removeable && onRemove && (
-        <button className="deleteButton" onClick={() => onRemove(option)}>
-          <IoIosClose className="icon" />
+        <button
+          type="button"
+          className="cursor-pointer border-0 bg-transparent p-0"
+          onClick={() => onRemove(option)}>
+          <IoIosClose
+            className={clsx('size-5', {
+              [activeTextClass]: active,
+              'text-chip-delete-fg': !active,
+            })}
+          />
         </button>
       )}
     </div>
@@ -47,6 +98,7 @@ export const ChipsSet = ({
   defaultValues,
 }: ChipsSetProps) => {
   const [selectedChips, setSelectedChips] = useState<string[] | undefined>(defaultValues || [])
+  const isAlternativeColor = className?.split(' ').includes('alternative-color') || false
 
   useEffect(() => {
     setSelectedChips(defaultValues || [])
@@ -88,7 +140,7 @@ export const ChipsSet = ({
   }
 
   return (
-    <div className={clsx('chipsSet', className)}>
+    <div className={clsx('my-1.5 flex flex-wrap gap-3', className)}>
       {options.map((option) => {
         return (
           <Chip
@@ -96,6 +148,7 @@ export const ChipsSet = ({
             option={option}
             onSelect={onSelect}
             onRemove={onRemove}
+            isAlternativeColor={isAlternativeColor}
             active={selectedChips?.some((chipValue) => chipValue === option.value) || false}
           />
         )

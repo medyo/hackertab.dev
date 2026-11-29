@@ -4,7 +4,14 @@ import { BsArrowReturnRight } from 'react-icons/bs'
 import { GoDotFill } from 'react-icons/go'
 import { MdAccessTime } from 'react-icons/md'
 import { VscTriangleUp } from 'react-icons/vsc'
-import { CardItemWithActions, CardLink, ClickableItem } from 'src/components/Elements'
+import {
+  CardItemWithActions,
+  CardCompactCounter,
+  CardLink,
+  CardMetaContainer,
+  CardMetaItem,
+  ClickableItem,
+} from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
@@ -38,27 +45,24 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
               [Attributes.SOURCE]: analyticsTag,
             }}>
             {listingMode === 'compact' && (
-              <div className="counterWrapper">
-                <VscTriangleUp />
-                <span className="value">{item.points_count}</span>
-              </div>
+              <CardCompactCounter icon={<VscTriangleUp />} value={item.points_count} />
             )}
 
-            <div className="subTitle">{item.title}</div>
+            <div>{item.title}</div>
           </CardLink>
 
-          <div className="rowDetails">
+          <CardMetaContainer>
             {listingMode === 'normal' && (
               <>
-                <span className="rowItem redditRowItem">
-                  <GoDotFill className="rowItemIcon" /> {item.points_count} upvotes
-                </span>
-                <span className="rowItem">
-                  <MdAccessTime className="rowItemIcon" /> {format(new Date(item.published_at))}
-                </span>
+                <CardMetaItem noWrap className="text-[#fa481d]" icon={<GoDotFill />}>
+                  {item.points_count} upvotes
+                </CardMetaItem>
+                <CardMetaItem noWrap icon={<MdAccessTime />}>
+                  {format(new Date(item.published_at))}
+                </CardMetaItem>
                 <ClickableItem
                   link={item.canonical_url || item.url}
-                  className="rowItem rowItemClickable"
+                  className="mb-1 mr-4 whitespace-nowrap text-xs text-text-secondary no-underline"
                   analyticsAttributes={{
                     [Attributes.POINTS]: item.points_count,
                     [Attributes.TRIGERED_FROM]: 'card',
@@ -66,16 +70,15 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
                     [Attributes.LINK]: item.canonical_url,
                     [Attributes.SOURCE]: analyticsTag,
                   }}>
-                  <BiCommentDetail className="rowItemIcon" /> {item.comments_count} comments
+                  <BiCommentDetail className="mr-1.5 inline-block align-[-0.125em]" /> {item.comments_count}{' '}
+                  comments
                 </ClickableItem>
                 {subReddit && (
-                  <span className="rowItem">
-                    <BsArrowReturnRight className="rowItemIcon" /> {`r/${subReddit}`}
-                  </span>
+                  <CardMetaItem noWrap icon={<BsArrowReturnRight />}>{`r/${subReddit}`}</CardMetaItem>
                 )}
               </>
             )}
-          </div>
+          </CardMetaContainer>
         </>
       }
     />

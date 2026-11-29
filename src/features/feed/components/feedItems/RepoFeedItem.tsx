@@ -1,5 +1,5 @@
 import { VscRepoForked, VscStarFull } from 'react-icons/vsc'
-import { CardItemWithActions, ColoredLanguagesBadge } from 'src/components/Elements'
+import { CardItemWithActions, CardMetaContainer, CardMetaItem, ColoredLanguagesBadge } from 'src/components/Elements'
 import { useUserPreferences } from 'src/stores/preferences'
 import { BaseItemPropsType, GithubFeedItemData } from 'src/types'
 import { FeedItemHeader } from '../FeedItemHeader'
@@ -18,24 +18,27 @@ export const RepoFeedItem = (props: BaseItemPropsType<GithubFeedItemData>) => {
       <CardItemWithActions
         source={analyticsTag}
         item={item}
+        containerClassName="p-2"
         cardItem={
           <>
             <FeedItemHeader
               {...item}
               source="github"
               fallbackImage={
-                <div className="rowCover repo">
-                  <img src={`https://github.com/${repoOwner}.png?size=128`} className="logo" />
-                  <p className="title">{item.title}</p>
-                  <p className="description">{item.description}</p>
-                  <div className="details">
-                    <p>
-                      <VscStarFull className="rowItemIcon" /> {numberWithCommas(item.stars || 0)}{' '}
-                      stars
+                <div className="mb-3 flex w-full flex-col items-center justify-center gap-3 rounded border-b-[12px] border-b-green-600 bg-card-bg p-0 object-cover [aspect-ratio:16/9]">
+                  <img src={`https://github.com/${repoOwner}.png?size=128`} className="size-16 rounded" />
+                  <p className="m-0 p-0 text-center text-[1.4rem] text-card-header-fg">{item.title}</p>
+                  <p className="m-0 max-h-[3em] overflow-hidden px-3 text-center text-[0.9rem] leading-6 text-text-primary">
+                    {item.description}
+                  </p>
+                  <div className="flex flex-row gap-2 text-sm">
+                    <p className="m-0 p-0">
+                      <VscStarFull className="inline-block align-[-0.125em]" />{' '}
+                      {numberWithCommas(item.stars || 0)} stars
                     </p>
-                    <p>
-                      <VscRepoForked className="rowItemIcon" /> {numberWithCommas(item?.forks || 0)}{' '}
-                      forks
+                    <p className="m-0 p-0">
+                      <VscRepoForked className="inline-block align-[-0.125em]" />{' '}
+                      {numberWithCommas(item?.forks || 0)} forks
                     </p>
                   </div>
                 </div>
@@ -43,30 +46,27 @@ export const RepoFeedItem = (props: BaseItemPropsType<GithubFeedItemData>) => {
             />
 
             {listingMode === 'normal' && (
-              <div className="rowDetails">
-                <span className="rowItem verticalAligned">
+              <CardMetaContainer>
+                <CardMetaItem noWrap className="inline-flex items-center gap-1">
                   <FeedItemSource source={'github'} />
-                </span>
+                </CardMetaItem>
                 {item.stars && (
-                  <span className="rowItem">
-                    <VscStarFull className="rowItemIcon" /> {numberWithCommas(item.stars || 0)}{' '}
-                    stars
-                  </span>
+                  <CardMetaItem noWrap icon={<VscStarFull />}>
+                    {numberWithCommas(item.stars || 0)} stars
+                  </CardMetaItem>
                 )}
                 {item.stars_in_range && (
-                  <span className="rowItem">
-                    <VscStarFull className="rowItemIcon" />{' '}
+                  <CardMetaItem noWrap icon={<VscStarFull />}>
                     {numberWithCommas(item.stars_in_range || 0)} stars today
-                  </span>
+                  </CardMetaItem>
                 )}
-                <span className="rowItem">
-                  <VscRepoForked className="rowItemIcon" /> {numberWithCommas(item?.forks || 0)}{' '}
-                  forks
-                </span>
-                <span className="rowItem">
+                <CardMetaItem noWrap icon={<VscRepoForked />}>
+                  {numberWithCommas(item?.forks || 0)} forks
+                </CardMetaItem>
+                <CardMetaItem noWrap>
                   <ColoredLanguagesBadge languages={item.tags} />
-                </span>
-              </div>
+                </CardMetaItem>
+              </CardMetaContainer>
             )}
           </>
         }

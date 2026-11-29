@@ -1,7 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
 echo 'building extension for Chrome...'
 
 # Merge base and chrome jsons
-if [ -n "$version" ]; then
+if [ -n "${version:-}" ]; then
     echo "Change manifest version to ${version}"
     jq ".version = \"$version\"" ./public/base.manifest.json > base.manifest.temp.json
     echo 'Generate Chrome manifest'

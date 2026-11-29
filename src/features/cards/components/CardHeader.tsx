@@ -1,5 +1,6 @@
 import { memo, useMemo } from 'react'
 import { MY_LANGUAGES_OPTION } from '../config'
+import { CardHeaderPill } from './CardHeaderPill'
 
 type HeaderTitleProps = {
   label: string
@@ -27,7 +28,7 @@ const CardHeader = ({ label, fallbackTag, selectedTag, children }: HeaderTitlePr
   return (
     <>
       {label}
-      {highlightLabel && <span className="blockHeaderHighlight">{highlightLabel}</span>}
+      {highlightLabel && <CardHeaderPill>{highlightLabel}</CardHeaderPill>}
     </>
   )
 }

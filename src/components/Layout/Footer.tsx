@@ -6,32 +6,35 @@ import { getAppVersion } from 'src/utils/Os'
 
 export const Footer = () => {
   const appVersion = getAppVersion()
+  const linkClassName =
+    'inline-flex cursor-pointer items-center align-middle text-xs text-text-primary no-underline hover:text-primary-hover'
+
   return (
-    <footer className="AppFooter">
-      <a className="linkItem" href={supportLink} onClick={() => trackPageView('Feature Request')}>
-        <HiLightBulb className="linkItemIcon" /> New Feature?
+    <footer className="mt-6 flex flex-row items-center justify-center gap-3">
+      <a className={linkClassName} href={supportLink} onClick={() => trackPageView('Feature Request')}>
+        <HiLightBulb className="mr-1" /> New Feature?
       </a>
       <a
-        className="linkItem"
+        className={linkClassName}
         href={repository}
         target="_blank"
         onClick={() => trackPageView('Source Code')}
         rel="noreferrer">
-        <RiCodeSSlashFill className="linkItemIcon" /> Source code
+        <RiCodeSSlashFill className="mr-1" /> Source code
       </a>
       <a
-        className="linkItem"
+        className={linkClassName}
         href={termsAndConditionsLink}
         onClick={() => trackPageView('Terms And Conditions')}>{`Terms & conditions`}</a>
       <a
-        className="linkItem"
+        className={linkClassName}
         href={privacyPolicyLink}
         onClick={() => trackPageView('Privacy Policy')}>
         Privacy policy
       </a>
       {appVersion && (
         <a
-          className="linkItem"
+          className={linkClassName}
           href={repository}
           target="_blank"
           rel="noreferrer"

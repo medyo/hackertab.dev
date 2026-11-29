@@ -1,6 +1,7 @@
 import clsx from 'clsx'
 import { VscClose } from 'react-icons/vsc'
 import ReactModal from 'react-modal'
+import { MODAL_CONTENT_CLASS, MODAL_OVERLAY_CLASS } from './modalStyles'
 type ModalProps = {
   showModal: boolean
   onClose: () => void
@@ -21,23 +22,25 @@ export const Modal = ({ showModal, className, header, onClose, children }: Modal
       shouldCloseOnOverlayClick={true}
       shouldFocusAfterRender={false}
       onRequestClose={onClose}
-      className={clsx('Modal', className)}
-      style={{
-        overlay: {
-          zIndex: 3,
-        },
-      }}
-      overlayClassName="Overlay">
+      className={clsx(MODAL_CONTENT_CLASS, 'max-h-[80vh]', className)}
+      overlayClassName={MODAL_OVERLAY_CLASS}
+    >
       <div>
-        <header className="modalHeader">
-          <h1 className={clsx('modalTitle', header.className)}>
+        <header className="relative mb-4 flex items-center justify-between">
+          <h1
+            className={clsx(
+              'inline-flex w-full items-center gap-2 text-xl text-text-primary',
+              header.className
+            )}
+          >
             {header.icon}
             {header.title}
           </h1>
           <button
-            className="modalCloseBtn"
+            className="absolute right-0 top-0 flex cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-text-primary hover:opacity-70"
             onClick={() => onClose()}
-            aria-label="Close share modal">
+            aria-label="Close share modal"
+          >
             <VscClose size="24" />
           </button>
         </header>

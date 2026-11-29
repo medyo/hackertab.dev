@@ -13,7 +13,6 @@ export const slogan = '— Stay updated with the new technology and trends'
 export const repository = 'https://github.com/medyo/hackertab.dev'
 export const ref = 'ref=hackertab.dev'
 export const contactEmail = 'hello@hackertab.dev'
-export const maxCardsPerRow = 4
 export const supportLink = 'https://github.com/medyo/hackertab.dev/issues'
 export const privacyPolicyLink = 'https://www.hackertab.dev/privacy-policy'
 export const termsAndConditionsLink = 'https://www.hackertab.dev/terms-and-conditions'

@@ -5,6 +5,7 @@ import { TiPlus } from 'react-icons/ti'
 import { Button } from 'src/components/Elements'
 import { AI_PROMPT_ENGINES } from 'src/config/SearchEngines'
 import { useUserPreferences } from 'src/stores/preferences'
+import { SettingsField, SettingsFormRow, SettingsHint, SettingsTextInput } from './ui'
 
 export const AddSearchEngine = () => {
   const { addSearchEngine, promptEngines } = useUserPreferences()
@@ -37,28 +38,25 @@ export const AddSearchEngine = () => {
   }
 
   return (
-    <div className="settingRow">
-      <p className="settingTitle">AI prompt Engine URL</p>
-      <div className="settingContent">
-        <div className="form">
-          <input
-            type="text"
-            value={searchEngineUrl || ''}
-            onChange={(e) => setSearchEngineUrl(e.target.value)}
-            placeholder="https://chatgpt.com?q="
-          />
-          <div>
-            <Button startIcon={<TiPlus />} size="small" onClick={onAddSearchEngine}>
-              Add
-            </Button>
-          </div>
+    <SettingsField title="AI prompt Engine URL">
+      <SettingsFormRow>
+        <SettingsTextInput
+          type="text"
+          value={searchEngineUrl || ''}
+          onChange={(e) => setSearchEngineUrl(e.target.value)}
+          placeholder="https://chatgpt.com?q="
+        />
+        <div>
+          <Button startIcon={<TiPlus />} size="small" onClick={onAddSearchEngine}>
+            Add
+          </Button>
         </div>
-        {inputFeedback && (
-          <div className="settingHint">
-            <p>{inputFeedback}</p>
-          </div>
-        )}
-      </div>
-    </div>
+      </SettingsFormRow>
+      {inputFeedback && (
+        <SettingsHint>
+          <p>{inputFeedback}</p>
+        </SettingsHint>
+      )}
+    </SettingsField>
   )
 }

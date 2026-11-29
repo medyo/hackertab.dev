@@ -61,33 +61,32 @@ export const StickyBanner = () => {
   }
 
   return (
-    <a
-      className="stickyAd"
-      href={ad.link}
+    <div
+      className="relative flex items-center justify-center gap-3 px-3 py-2 text-white"
       style={{ background: ad.style.bg_color, color: ad.style.text_color }}
-      target="_blank"
-      onClick={onAdClick}
-      title={ad.title}>
-      <div className="content">
-        <img src={ad.imageUrl} className="logo" />
-        <span className="title">{ad.title}</span>
+    >
+      <a
+        className="absolute inset-0 z-10"
+        href={ad.link}
+        target="_blank"
+        rel="noopener sponsored noreferrer"
+        onClick={onAdClick}
+        title={ad.title}
+        aria-label={ad.title}
+      />
+      <div className="flex flex-row items-center gap-[22px]">
+        <img src={ad.imageUrl} alt="" className="m-0 block h-4 w-auto shrink-0" />
+        <span className="m-0 p-0 text-[15px] font-bold">{ad.title}</span>
       </div>
-
-      <button
-        className="cta"
-        style={{ background: ad.style.cta_bg_color, color: ad.style.cta_text_color }}>
+      <span
+        className="rounded bg-white px-2 py-1 text-[13px] font-semibold text-black"
+        style={{ background: ad.style.cta_bg_color, color: ad.style.cta_text_color }}
+      >
         {ad.cta_text}
-      </button>
-
+      </span>
       {ad.sponsored_by && (
-        <a
-          href={`https://hackertab.dev/advertise`}
-          className="sponsoredBadge"
-          target="_blank"
-          title="Sponsored">
-          {ad.sponsored_by}
-        </a>
+        <span className="absolute bottom-0.5 right-1 text-[8px] opacity-70">{ad.sponsored_by}</span>
       )}
-    </a>
+    </div>
   )
 }

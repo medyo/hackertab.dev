@@ -1,7 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
 echo 'building extension for Firefox...'
 
 # Merge base and Firefox jsons
-if [ -n "$version" ]; then
+if [ -n "${version:-}" ]; then
     echo "Change manifest version to ${version}"
     jq ".version = \"$version\"" ./public/base.manifest.json > base.manifest.temp.json
     echo 'Generate Firefox manifest'
@@ -31,4 +34,4 @@ cd dist/ && zip -r ../firefox_extension.zip * -x "*.DS_Store" "web_manifest.json
 
 #
 echo 'Zip the source code'
-zip -r source_code.zip 'public/' 'script/' 'src' 'LICENSE' 'package.json' 'yarn.lock' 'README.md' 'vite.config.js' '.env' 'tsconfig.json' -x "*.DS_Store"
+zip -r source_code.zip 'public/' 'script/' 'src' 'LICENSE' 'package.json' 'yarn.lock' 'README.md' 'vite.config.mjs' 'tsconfig.json' -x "*.DS_Store" '.env*'

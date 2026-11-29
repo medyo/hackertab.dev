@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import ReactModal from 'react-modal'
+import { MODAL_OVERLAY_CLASS, MODAL_SCREEN_CONTENT_CLASS } from 'src/components/Elements'
 import { trackOnboardingStart } from 'src/lib/analytics'
 import { HelloTab } from './steps/HelloTab'
-import './steps/tabs.css'
 
 export const OnboardingModal = () => {
   useEffect(() => {
@@ -17,14 +17,10 @@ export const OnboardingModal = () => {
       shouldCloseOnOverlayClick={false}
       shouldFocusAfterRender={false}
       contentLabel="Onboarding"
-      className="Modal scrollable"
-      style={{
-        overlay: {
-          zIndex: 3,
-        },
-      }}
-      overlayClassName="Overlay">
-      <div className="onboardingModal">
+      className={MODAL_SCREEN_CONTENT_CLASS}
+      overlayClassName={MODAL_OVERLAY_CLASS}
+    >
+      <div className="pt-6">
         <HelloTab />
       </div>
     </ReactModal>

@@ -11,7 +11,7 @@ import CardIcon from './CardIcon'
 const HeaderTitle = ({ title }: { title: string }) => {
   return (
     <>
-      <p className="maxTitle"> {title} </p>
+      <p className="m-0 max-w-44 overflow-hidden text-ellipsis whitespace-nowrap p-0"> {title} </p>
     </>
   )
 }

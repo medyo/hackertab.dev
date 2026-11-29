@@ -9,7 +9,8 @@ import { CardPropsType, Repository } from 'src/types'
 import { useGetGithubRepos } from '../../api/getGithubRepos'
 import { useLazyListLoad } from '../../hooks/useLazyListLoad'
 import { useSelectedTags } from '../../hooks/useSelectedTags'
-import { MemoizedCardSettings } from '../CardSettings'
+import { CardHeaderPill } from '../CardHeaderPill'
+import { CARD_MENU_ITEM_CLASS, MemoizedCardSettings } from '../CardSettings'
 import RepoItem from './RepoItem'
 
 const GLOBAL_TAG = { label: 'Global', value: 'global' }
@@ -54,8 +55,8 @@ export function GithubCard(props: CardPropsType) {
   const headerTitle = useMemo(() => {
     return (
       <>
-        Github <span className="blockHeaderHighlight">{selectedTag.label}</span>{' '}
-        <span className="blockHeaderHighlight">{selectedDateRange.label.toLowerCase()}</span>
+        Github <CardHeaderPill>{selectedTag.label}</CardHeaderPill>{' '}
+        <CardHeaderPill>{selectedDateRange.label.toLowerCase()}</CardHeaderPill>
       </>
     )
   }, [selectedTag, selectedDateRange])
@@ -63,7 +64,6 @@ export function GithubCard(props: CardPropsType) {
   return (
     <Card
       ref={ref}
-      fullBlock={true}
       titleComponent={headerTitle}
       settingsComponent={
         <MemoizedCardSettings
@@ -76,16 +76,17 @@ export function GithubCard(props: CardPropsType) {
             <>
               {dateRanges.map((date) => (
                 <MenuItem
-                  className={`menuItem`}
+                  className={CARD_MENU_ITEM_CLASS}
                   value={date.value}
                   disabled={selectedDateRange.value === date.value}
                   onClick={() => {
                     setCardSettings(meta.value, { ...cardSettings, dateRange: date.value })
-                  }}>
+                  }}
+                >
                   {date.label}
                 </MenuItem>
               ))}
-              <MenuDivider />
+              <MenuDivider className="!bg-card-border" />
             </>
           }
           sortOptions={[
@@ -107,7 +108,8 @@ export function GithubCard(props: CardPropsType) {
           ]}
         />
       }
-      {...props}>
+      {...props}
+    >
       <ListRepoComponent
         sortBy={sortBy as keyof Repository}
         items={data}

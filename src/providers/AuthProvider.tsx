@@ -60,7 +60,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
           providerId: authProvider.providerId,
         })
         if (user.displayName) {
-          toast(`Welcome, ${user.displayName}`, { theme: 'successToast' })
+          toast(`Welcome, ${user.displayName}`, {
+            className: 'rounded-[10px] bg-[#52c41a] px-5 py-2.5 text-white',
+          })
         }
         closeAuthModal()
         navigate(window.location.pathname, { replace: true })
@@ -163,7 +165,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const unsubscribe = firebaseAuth.onAuthStateChanged(async (fbUser) => {
       if (!fbUser) {
         if (isConnected) {
-          toast('Session expired, please reconnect', { theme: 'dangerToast' })
+          toast('Session expired, please reconnect', {
+            className: 'rounded-[10px] bg-[#ff4d4f] px-5 py-2.5 text-white',
+          })
 
           Sentry.withScope((scope) => {
             scope.setContext('auth_debug', {

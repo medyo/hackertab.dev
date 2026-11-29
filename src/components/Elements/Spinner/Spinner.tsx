@@ -1,10 +1,9 @@
 import clsx from 'clsx'
-import './Spinner.css'
 
 const sizes = {
-  small: 'small',
-  medium: 'medium',
-  large: 'large',
+  small: 'size-5',
+  medium: 'size-10',
+  large: 'size-12',
 }
 
 export type SpinnerProps = {
@@ -13,5 +12,13 @@ export type SpinnerProps = {
 }
 
 export const Spinner = ({ size = 'medium', className = '' }: SpinnerProps) => {
-  return <div className={clsx('spinner', className, sizes[size])}></div>
+  return (
+    <div
+      className={clsx(
+        'relative inline-block rounded-full border-2 border-transparent border-t-current border-r-current border-b-current',
+        'animate-spin-slow',
+        className,
+        sizes[size]
+      )}></div>
+  )
 }

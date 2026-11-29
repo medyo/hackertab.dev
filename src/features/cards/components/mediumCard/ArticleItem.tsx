@@ -1,6 +1,12 @@
 import { BiCommentDetail } from 'react-icons/bi'
 import { MdAccessTime, MdWavingHand } from 'react-icons/md'
-import { CardItemWithActions, CardLink } from 'src/components/Elements'
+import {
+  CardCompactCounter,
+  CardItemWithActions,
+  CardLink,
+  CardMetaContainer,
+  CardMetaItem,
+} from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
@@ -26,26 +32,27 @@ const ArticleItem = ({ item, selectedTag, analyticsTag }: BaseItemPropsType<Arti
               [Attributes.LANGUAGE]: selectedTag?.value,
             }}>
             {listingMode === 'compact' && (
-              <div className="counterWrapper">
-                <MdWavingHand />
-                <span className="value">{item.points_count || 0}</span>
-              </div>
+              <CardCompactCounter icon={<MdWavingHand />} value={item.points_count || 0} />
             )}
-            <div className="subTitle">{item.title}</div>
+            <div>{item.title}</div>
           </CardLink>
 
           {listingMode === 'normal' && (
-            <p className="rowDetails">
-              <span className="rowItem mediumRowItem">
-                <MdWavingHand className={'rowItemIcon'} /> {item.points_count || 0} claps
-              </span>
-              <span className="rowItem">
-                <BiCommentDetail className={'rowItemIcon'} /> {item.comments_count || 0} comments
-              </span>
-              <span className="rowItem">
-                <MdAccessTime className={'rowItemIcon'} /> {format(new Date(item.published_at))}
-              </span>
-            </p>
+            <CardMetaContainer as="p">
+              <CardMetaItem
+                noWrap
+                className="text-source-icon"
+                iconClassName="text-inherit"
+                icon={<MdWavingHand />}>
+                {item.points_count || 0} claps
+              </CardMetaItem>
+              <CardMetaItem noWrap icon={<BiCommentDetail />}>
+                {item.comments_count || 0} comments
+              </CardMetaItem>
+              <CardMetaItem noWrap icon={<MdAccessTime />}>
+                {format(new Date(item.published_at))}
+              </CardMetaItem>
+            </CardMetaContainer>
           )}
         </>
       }
