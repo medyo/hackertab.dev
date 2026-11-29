@@ -16,7 +16,7 @@ export const SettingsContentLayout = ({
   bodyClassName,
 }: SettingsContentLayoutProps) => {
   return (
-    <div className="flex h-screen min-h-screen flex-col gap-8 p-4 md:h-full md:min-h-0 md:p-8">
+    <div className="flex h-full min-h-0 flex-col gap-8 p-4 md:p-8">
       <header className="flex items-center justify-between">
         <div className="flex flex-col gap-2">
           <h1 className="text-2xl text-text-primary">{title}</h1>

@@ -23,20 +23,24 @@ export const AppLayout = () => {
 
   return (
     <AuthProvider>
-      <StickyBanner />
-      <AdInitializer />
-      <div className="flex h-screen max-w-[3000px] flex-col text-text-primary xl:mx-auto [@media(min-width:1800px)]:max-w-[1800px] [@media(min-width:2048px)]:max-w-[3000px]">
-        <Header />
-        <AuthModal showAuth={isAuthModalOpen} />
-        <React.Suspense
-          fallback={
-            <div className="flex h-screen w-screen items-center justify-center">
-              <BeatLoader color={'#A9B2BD'} loading={true} size={15} />
-            </div>
-          }
-        >
-          <Outlet />
-        </React.Suspense>
+      <div className="flex h-screen flex-col overflow-hidden">
+        <StickyBanner />
+        <AdInitializer />
+        <div className="flex min-h-0 w-full max-w-[3000px] flex-1 flex-col text-text-primary xl:mx-auto [@media(min-width:1800px)]:max-w-[1800px] [@media(min-width:2048px)]:max-w-[3000px]">
+          <Header />
+          <AuthModal showAuth={isAuthModalOpen} />
+          <div className="min-h-0 flex-1">
+            <React.Suspense
+              fallback={
+                <div className="flex h-full w-full items-center justify-center">
+                  <BeatLoader color={'#A9B2BD'} loading={true} size={15} />
+                </div>
+              }
+            >
+              <Outlet />
+            </React.Suspense>
+          </div>
+        </div>
       </div>
     </AuthProvider>
   )

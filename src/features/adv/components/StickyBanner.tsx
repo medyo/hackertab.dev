@@ -62,7 +62,7 @@ export const StickyBanner = () => {
 
   return (
     <div
-      className="relative isolate flex h-[68px] items-center justify-center gap-2 px-3 text-white md:h-[39px] md:gap-3"
+      className="relative isolate flex h-[68px] shrink-0 items-center justify-center gap-2 px-3 text-white md:h-[39px] md:gap-3"
       style={{ background: ad.style.bg_color, color: ad.style.text_color }}
     >
       <a

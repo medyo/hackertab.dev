@@ -30,7 +30,7 @@ export const SettingsLayout = () => {
     },
   ]
   return (
-    <div className="flex h-screen flex-col">
+    <div className="flex h-full min-h-0 flex-col">
       <button
         type="button"
         aria-label="Close settings menu"
@@ -41,7 +41,7 @@ export const SettingsLayout = () => {
         onClick={() => setDrawerOpen(false)}
       />
 
-      <div className="box-border flex min-h-full flex-col md:flex-row md:p-5">
+      <div className="box-border flex min-h-0 flex-1 flex-col md:flex-row md:p-5">
         <nav
           className={clsx(
             'app-scrollbar fixed inset-y-0 left-0 z-[5] flex w-72 flex-col gap-2 overflow-y-auto bg-card-bg p-4 shadow-2xl transition-transform duration-200 md:static md:z-auto md:h-auto md:w-64 md:shrink-0 md:translate-x-0 md:gap-2.5 md:overflow-visible md:bg-transparent md:pb-10 md:pl-6 md:pr-4 md:pt-6 md:shadow-none',
@@ -77,7 +77,7 @@ export const SettingsLayout = () => {
           })}
         </nav>
 
-        <div className="h-auto w-full min-w-0 rounded-xl bg-card-bg shadow-[0_0_12px_var(--card-border-color)] md:flex-1">
+        <div className="h-full min-h-0 w-full min-w-0 rounded-xl bg-card-bg shadow-[0_0_12px_var(--card-border-color)] md:flex-1">
           <React.Suspense fallback={<></>}>
             <Outlet />
           </React.Suspense>
