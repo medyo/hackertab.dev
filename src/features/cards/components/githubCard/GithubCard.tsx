@@ -86,7 +86,7 @@ export function GithubCard(props: CardPropsType) {
                   {date.label}
                 </MenuItem>
               ))}
-              <MenuDivider />
+              <MenuDivider className="!bg-card-border" />
             </>
           }
           sortOptions={[

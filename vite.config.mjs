@@ -76,7 +76,6 @@ export default defineConfig(({ mode }) => {
               'react-error-boundary',
             ],
             ui: [
-              'react-contexify',
               'react-select',
               'react-share',
               'react-simple-toasts',

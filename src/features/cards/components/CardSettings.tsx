@@ -30,9 +30,9 @@ type CardSettingsProps = {
 const DEFAULT_SORT_OPTIONS = [{ label: 'Newest', value: 'published_at', icon: <MdDateRange /> }]
 const SPECIAL_LABELS = ['global', MY_LANGUAGES_OPTION.label.toLowerCase()]
 export const CARD_MENU_ITEM_CLASS =
-  'flex flex-row gap-2 font-sans text-base text-text-primary [&.szh-menu__item--disabled]:cursor-not-allowed [&.szh-menu__item--disabled]:text-text-secondary [&.szh-menu__item--disabled]:opacity-60 [&_svg]:text-[1.1em]'
+  'flex flex-row gap-2 font-sans text-base !text-text-primary [&.szh-menu__item--disabled]:!cursor-not-allowed [&.szh-menu__item--disabled]:!text-text-secondary [&.szh-menu__item--disabled]:!opacity-60 [&.szh-menu__item--hover]:!bg-[var(--app-name-text-color)] [&.szh-menu__item--hover]:!text-background [&_svg]:text-[1.1em]'
 export const CARD_MENU_CLASS =
-  'rounded-xl border border-card-border bg-card-bg shadow-[0_0_20px_var(--card-border-color)] [&_.szh-menu__divider]:bg-card-border [&_.szh-menu__item--hover]:bg-[var(--app-name-text-color)] [&_.szh-menu__item--hover]:text-background [&_.szh-menu__submenu]:bg-card-bg'
+  '!rounded-xl !border !border-card-border !bg-card-bg !text-text-primary !shadow-[0_0_20px_var(--card-border-color)]'
 
 const CardSettings = ({
   id,
@@ -87,7 +87,6 @@ const CardSettings = ({
   return (
     <Menu
       menuButton={menuIcon}
-      theming="dark"
       portal={true}
       menuClassName={CARD_MENU_CLASS}
       transition
@@ -97,6 +96,7 @@ const CardSettings = ({
       {customStartMenuItems}
       {showLanguageFilter && userTagsMemo.length > 0 && (
         <SubMenu
+          className={CARD_MENU_ITEM_CLASS}
           menuClassName={CARD_MENU_CLASS}
           label={
             <span className={CARD_MENU_ITEM_CLASS}>
@@ -106,7 +106,7 @@ const CardSettings = ({
         >
           {userTagsMemo.map((tag, i) => (
             <>
-              {i === firstSpecialIndex && <MenuDivider />}
+              {i === firstSpecialIndex && <MenuDivider className="!bg-card-border" />}
               <MenuItem
                 className={CARD_MENU_ITEM_CLASS}
                 type="radio"
@@ -126,6 +126,7 @@ const CardSettings = ({
 
       {showDateRangeFilter && (
         <SubMenu
+          className={CARD_MENU_ITEM_CLASS}
           menuClassName={CARD_MENU_CLASS}
           label={
             <span className={CARD_MENU_ITEM_CLASS}>
@@ -148,7 +149,7 @@ const CardSettings = ({
           ))}
         </SubMenu>
       )}
-      {(showDateRangeFilter || showLanguageFilter) && <MenuDivider />}
+      {(showDateRangeFilter || showLanguageFilter) && <MenuDivider className="!bg-card-border" />}
       <MenuItem
         className={CARD_MENU_ITEM_CLASS}
         onClick={() => {

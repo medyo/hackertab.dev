@@ -112,6 +112,8 @@ export const MarketingBanner = () => {
   const currentCampaign = availableCampaigns[0]
 
   return (
+    // Remote campaign classes are not Tailwind sources. Campaigns use sanitized inline styles;
+    // `close` and `cta` are reserved as behavioral hooks for the delegated click handler above.
     <div
       id={currentCampaign.id}
       onClick={(e) => onBannerClick(e, currentCampaign)}

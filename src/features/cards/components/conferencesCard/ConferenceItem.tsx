@@ -101,7 +101,8 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
               description: `Find out more at ${item.url}.\nThis event was added via Hackertab.dev`,
               location: location,
             })
-          }}>
+          }}
+        >
           <Logo className="mr-1.5 inline-block size-4 rounded align-sub" /> Add to {name}
         </MenuItem>
       )
@@ -123,12 +124,12 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
                   <LiaCalendarPlus />
                 </div>
               }
-              theming="dark"
               portal={true}
               transition
               menuClassName={CARD_MENU_CLASS}
               direction={'bottom'}
-              align="start">
+              align="start"
+            >
               {calendarProvidersMenu}
             </Menu>
           ),
@@ -143,7 +144,8 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
               [Attributes.TITLE]: item.title,
               [Attributes.LINK]: item.url,
               [Attributes.SOURCE]: analyticsTag,
-            }}>
+            }}
+          >
             <div>
               {differenceInDays < 0 && (
                 <span className="mr-1 inline-flex h-5 items-center justify-center rounded-full bg-[#dd5353] px-1.5 text-xs lowercase text-white">

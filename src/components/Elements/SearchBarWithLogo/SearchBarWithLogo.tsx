@@ -19,7 +19,7 @@ export const SearchBarWithLogo = () => {
         </div>
       ) : (
         <img
-          className={'mx-auto h-32 w-72 text-center ' + userSearchEngine.className}
+          className="mx-auto h-32 w-72 text-center"
           src={`/searchengine_logos/${userSearchEngine.label.toLowerCase()}_logo.svg`}
         />
       )}
