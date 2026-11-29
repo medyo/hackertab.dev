@@ -30,37 +30,38 @@ export const DonateView = ({ setModalOpen }: DonateViewProps) => {
         <img className="w-full rounded-t-lg" src={headerImage} alt="" />
       </header>
       <div className="px-4 pb-4">
-        <p className="text-center text-base font-bold leading-6 text-text-primary">
-          {leadDescription}
-        </p>
+        <p className="my-5 text-center text-base leading-6 text-text-primary">{leadDescription}</p>
         <div className="mt-2 text-[15px] text-text-secondary">
           <b>What you get</b>
           <ul className="mt-4 flex list-none flex-col gap-3 pl-0">
             {features.map((feature, index) => (
-              <li key={index} className="flex items-center gap-2 text-primary">
-                <TbCheck className="shrink-0" /> {feature}
+              <li key={index} className="flex items-center gap-3 text-text-secondary">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                  <TbCheck className="h-4 w-4" />
+                </span>
+                <span>{feature}</span>
               </li>
             ))}
           </ul>
         </div>
-        <div className="mt-5 flex gap-2">
-          <Button size="medium" className="flex-1" onClick={() => setModalOpen(false)}>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+          <Button size="medium" variant="secondary" onClick={() => setModalOpen(false)}>
             Cancel
           </Button>
           <Button
             size="medium"
-            className="flex-1 bg-primary font-bold text-white hover:opacity-90"
+            variant="primary"
+            className="whitespace-nowrap"
             startIcon={<FaCrown />}
             onClick={() => {
               window.open(ctaUrl, '_blank', 'noopener,noreferrer')
               trackDonationOpen(paywall.id, { source: 'modal' })
               setModalOpen(false)
-            }}
-          >
+            }}>
             {cta}
           </Button>
         </div>
-        <p className="mb-0 text-center text-xs text-text-secondary">{caption}</p>
+        <p className="mb-2 mt-3 text-center text-xs text-text-secondary">{caption}</p>
       </div>
     </div>
   )

@@ -62,7 +62,7 @@ export const StickyBanner = () => {
 
   return (
     <div
-      className="relative flex items-center justify-center gap-3 px-3 py-2 text-white"
+      className="relative isolate flex h-[68px] items-center justify-center gap-2 px-3 text-white md:h-[39px] md:gap-3"
       style={{ background: ad.style.bg_color, color: ad.style.text_color }}
     >
       <a
@@ -74,12 +74,14 @@ export const StickyBanner = () => {
         title={ad.title}
         aria-label={ad.title}
       />
-      <div className="flex flex-row items-center gap-[22px]">
+      <div className="flex min-w-0 flex-row items-center gap-2 md:gap-[22px]">
         <img src={ad.imageUrl} alt="" className="m-0 block h-4 w-auto shrink-0" />
-        <span className="m-0 p-0 text-[15px] font-bold">{ad.title}</span>
+        <span className="m-0 min-w-0 p-0 text-[15px] font-bold leading-tight">
+          {ad.title}
+        </span>
       </div>
       <span
-        className="rounded bg-white px-2 py-1 text-[13px] font-semibold text-black"
+        className="shrink-0 whitespace-nowrap rounded bg-white px-2 py-1 text-[13px] font-semibold text-black"
         style={{ background: ad.style.cta_bg_color, color: ad.style.cta_text_color }}
       >
         {ad.cta_text}

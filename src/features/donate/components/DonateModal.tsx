@@ -16,7 +16,7 @@ export const DonateModal = ({ setModalOpen }: DonateModalProps) => {
       shouldCloseOnEsc={false}
       shouldCloseOnOverlayClick={false}
       shouldFocusAfterRender={false}
-      className={`${MODAL_SCREEN_CONTENT_CLASS} md:w-auto md:max-w-none md:p-0`}
+      className={`${MODAL_SCREEN_CONTENT_CLASS} md:!w-fit md:!max-w-[400px] md:!p-0`}
       style={{
         overlay: {
           zIndex: 3,

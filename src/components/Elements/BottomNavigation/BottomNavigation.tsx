@@ -22,16 +22,19 @@ export const BottomNavigation = ({ selectedCard, setSelectedCard }: BottomNaviga
           <button
             key={card.name}
             className={clsx(
-              'm-0 h-full grow cursor-pointer border-0 bg-transparent text-2xl leading-[56px] text-text-primary hover:block hover:h-full hover:bg-[#3c4f651f]',
-              selectedCard && selectedCard.name === card.name && 'bg-[#3c4f651f]'
+              'm-0 inline-flex h-full min-w-0 flex-1 cursor-pointer items-center justify-center overflow-hidden border-0 bg-transparent p-0 text-text-primary hover:bg-card-focus',
+              selectedCard && selectedCard.name === card.name && 'bg-card-focus'
             )}
+            aria-label={constantCard?.label || card.name}
             onClick={() => setSelectedCard(card)}>
             {React.isValidElement(constantCard?.icon) ? (
-              constantCard.icon
+              <span className="inline-flex size-6 items-center justify-center [&_img]:max-h-full [&_img]:max-w-full [&_img]:object-contain [&_svg]:size-6">
+                {constantCard.icon}
+              </span>
             ) : typeof constantCard?.icon === 'string' ? (
-              <img src={constantCard.icon} alt="" className="size-[18px]" />
+              <img src={constantCard.icon} alt="" className="size-6 object-contain" />
             ) : (
-              <BsRssFill className="rss" />
+              <BsRssFill className="size-6" />
             )}
           </button>
         )

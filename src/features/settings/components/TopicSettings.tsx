@@ -74,8 +74,12 @@ export const TopicSettings = () => {
       {userSelectedTags.length > 0 ? (
         <ChipsSet
           canSelectMultiple={true}
-          options={userSelectedTags}
+          options={userSelectedTags.map((tag) => ({ ...tag, removeable: true }))}
           defaultValues={userSelectedTags.map((tag) => tag.value)}
+          onRemove={(option) => {
+            unfollowTag(option as Tag)
+            trackLanguageRemove(option.value)
+          }}
           onChange={(changes) => {
             if (changes.action == 'ADD') {
               followTag(changes.option as Tag)
@@ -102,7 +106,7 @@ export const TopicSettings = () => {
       />
       <div>
         <SearchBar
-          iconStart={<IoMdSearch className="absolute left-4 inline-flex h-5 w-5 items-center justify-center rounded-full bg-white p-0.5 text-tag-background" />}
+          iconStart={<IoMdSearch className="absolute left-4 h-5 w-5 text-text-secondary" />}
           placeholder="Search by programming language, framework, or topic"
           withShadow={false}
           onChange={(keyword) => {
@@ -119,7 +123,8 @@ export const TopicSettings = () => {
               If you think this technology is missing, feel free to{' '}
               <a
                 href={`${repository}/issues/new?title=[${searchKeyword}] New technology`}
-                target="_blank">
+                target="_blank"
+                className="font-bold underline underline-offset-2">
                 open an issue
               </a>{' '}
               to suggest it.
@@ -137,7 +142,9 @@ export const TopicSettings = () => {
                       : [...expandedCategories, category]
                   )
                 }>
-                <span className="inline-flex items-center text-base">{CATEGORY_TO_ICON[category.toLowerCase()]}</span>
+                <span className="inline-flex items-center text-base">
+                  {CATEGORY_TO_ICON[category.toLowerCase()]}
+                </span>
                 <span>{category}</span>
                 <span className="inline-flex items-center">
                   {expandedCategories.includes(category) ? (

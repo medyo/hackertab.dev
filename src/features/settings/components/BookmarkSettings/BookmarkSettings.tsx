@@ -46,9 +46,11 @@ export const BookmarkItem = ({ item, appendRef = false }: BookmarkItemProps) => 
         {source && (
           <div className="flex flex-row items-center gap-1 text-sm text-text-secondary">
             {source.type === 'supported' ? (
-              <span className="[&_svg]:size-4">{source.icon}</span>
+              <span className="inline-flex size-4 shrink-0 items-center justify-center [&_img]:size-4 [&_img]:object-contain [&_svg]:size-4">
+                {source.icon}
+              </span>
             ) : (
-              <img className="h-4 w-4" src={source.icon as string} alt="" />
+              <img className="size-4 shrink-0 object-contain" src={source.icon as string} alt="" />
             )}
             <span>{source.label}</span>
           </div>

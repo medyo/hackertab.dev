@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { BsFillBookmarksFill, BsFillGearFill } from 'react-icons/bs'
 import { CgTab } from 'react-icons/cg'
 import { FaCrown } from 'react-icons/fa'
+import { HiMenuAlt2 } from 'react-icons/hi'
 import { MdDoDisturbOff } from 'react-icons/md'
 import { RiDashboardHorizontalFill } from 'react-icons/ri'
 import { TfiLayoutColumn4Alt } from 'react-icons/tfi'
@@ -29,6 +30,7 @@ export const Header = () => {
   const [openDonateModal, setOpenDonateModal] = useState(false)
   const paywall = useRemoteConfigStore((state) => state.paywall)
   const dndOverlayVisible = useUiStore((state) => state.dndOverlayVisible)
+  const setSettingsDrawerOpen = useUiStore((state) => state.setSettingsDrawerOpen)
   const { theme, setDNDDuration, isDNDModeActive, layout, setLayout } = useUserPreferences()
   const navigate = useNavigate()
   const location = useLocation()
@@ -50,7 +52,14 @@ export const Header = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-[1] mx-[1%] mt-2.5 flex min-h-12 flex-row flex-wrap items-center gap-2.5">
+      <header className="sticky top-0 z-[1] mx-[1%] mt-2.5 flex min-h-24 flex-row flex-wrap items-center gap-2.5 md:min-h-12">
+        {location.pathname.startsWith('/settings') && (
+          <div className="order-1 md:hidden">
+            <CircleButton onClick={() => setSettingsDrawerOpen(true)}>
+              <HiMenuAlt2 />
+            </CircleButton>
+          </div>
+        )}
         <span className="order-1 mr-auto inline-flex h-10 items-center gap-1 !rounded-none !bg-transparent !p-0 text-[var(--app-name-text-color)] md:order-none md:mr-0">
           <span className="inline-flex items-center text-2xl">
             <CgTab />
@@ -66,18 +75,19 @@ export const Header = () => {
 
         <div
           className={clsx(
-            'flex h-10 flex-1 items-center transition-[opacity,transform,visibility] duration-300',
+            'order-3 flex h-10 w-full flex-none items-center transition-[opacity,transform,visibility] duration-300 md:order-none md:w-auto md:flex-1',
             dndOverlayVisible && 'invisible translate-y-[5px] opacity-0'
-          )}
-        >
+          )}>
           <SearchEngineBar />
         </div>
 
-        <div className="order-2 ml-auto inline-flex flex-row content-center gap-2 md:hidden">
-          <CircleButton onClick={onSettingsClick}>
-            <BsFillGearFill />
-          </CircleButton>
-        </div>
+        {!location.pathname.startsWith('/settings') && (
+          <div className="order-2 ml-auto inline-flex flex-row content-center gap-2 md:hidden">
+            <CircleButton onClick={onSettingsClick}>
+              <BsFillGearFill />
+            </CircleButton>
+          </div>
+        )}
 
         <div className="order-2 ml-auto hidden flex-row content-center gap-2 md:order-none md:inline-flex">
           {isDNDModeActive() && (
@@ -98,8 +108,7 @@ export const Header = () => {
           <CircleButton
             isLoading={isConnecting}
             className={clsx('relative', !isConnected && 'overflow-hidden')}
-            onClick={() => (isConnected ? navigate('/settings/general') : openAuthModal())}
-          >
+            onClick={() => (isConnected ? navigate('/settings/general') : openAuthModal())}>
             {isConnected ? (
               <>
                 <img
@@ -121,8 +130,8 @@ export const Header = () => {
           {paywall?.enabled && (
             <Button
               onClick={() => setOpenDonateModal(true)}
-              className="bg-primary font-bold text-white hover:opacity-80"
-            >
+              variant="primary"
+              className="font-bold">
               <FaCrown />
               {paywall.headerCta}
             </Button>

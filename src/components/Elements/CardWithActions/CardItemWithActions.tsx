@@ -55,13 +55,13 @@ export const CardItemWithActions = ({
   )
 
   const onMarkAsReadClicked = useCallback(() => {
-    if (!isRead) {
+    if (isRead) {
       markAsUnread(item.id)
     } else {
       markAsRead(item.id)
     }
 
-    if (isRead) {
+    if (!isRead) {
       const analyticsAttrs = {
         [Attributes.TRIGERED_FROM]: 'card',
         [Attributes.TITLE]: item.title,

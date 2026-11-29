@@ -18,8 +18,8 @@ const Chip = ({ option, onSelect, onRemove, active = false, isAlternativeColor }
       ? 'bg-chip-alt-active-bg'
       : 'bg-chip-active-bg'
     : isAlternativeColor
-      ? 'bg-chip-alt-bg'
-      : 'bg-chip-bg'
+    ? 'bg-chip-alt-bg'
+    : 'bg-chip-bg'
 
   const icon = option.icon
     ? isValidElement(option.icon)
@@ -39,7 +39,7 @@ const Chip = ({ option, onSelect, onRemove, active = false, isAlternativeColor }
   return (
     <div
       className={clsx(
-        'flex cursor-pointer items-center gap-0.5 rounded-full border border-transparent px-3 py-1.5 font-medium',
+        'flex cursor-pointer items-center justify-between gap-2 rounded-full border border-transparent px-3 py-1.5 font-medium',
         'hover:brightness-95',
         chipBackgroundClass
       )}>
@@ -63,10 +63,12 @@ const Chip = ({ option, onSelect, onRemove, active = false, isAlternativeColor }
       {option.removeable && onRemove && (
         <button
           type="button"
-          className="cursor-pointer border-0 bg-transparent p-0"
+          aria-label={`Remove ${option.label}`}
+          title={`Remove ${option.label}`}
+          className="ml-auto inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0"
           onClick={() => onRemove(option)}>
           <IoIosClose
-            className={clsx('size-5', {
+            className={clsx('size-4', {
               [activeTextClass]: active,
               'text-chip-delete-fg': !active,
             })}

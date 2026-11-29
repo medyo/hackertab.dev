@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
 import { clsx } from 'clsx'
+import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { HiSparkles } from 'react-icons/hi'
 import ReactMarkdown from 'react-markdown'
@@ -55,8 +55,7 @@ export const Changelog = () => {
             <a
               href="/#"
               className="cursor-pointer rounded-full bg-tooltip-accent px-2 py-0.5 text-sm font-bold text-white no-underline"
-              onClick={() => window.open(item.html_url, '_blank')}
-            >
+              onClick={() => window.open(item.html_url, '_blank')}>
               {item.name}
             </a>
             <span className="text-xs">{format(new Date(item.published_at))}</span>
@@ -82,18 +81,19 @@ export const Changelog = () => {
             setTooltipShown(true)
           }}
           place="bottom"
-          className="app-scrollbar pointer-events-auto !max-h-[400px] !min-h-60 !w-[360px] !overflow-x-hidden !overflow-y-scroll !bg-[var(--tooltip-background-color)] !p-0 !text-[var(--tooltip-text-color)] shadow-[0_4px_10px_var(--tooltip-shadow-color)]"
-          globalEventOff="click"
-        >
-          {isLoading ? (
-            <div className="flex min-h-60 items-center justify-center">
-              <BeatLoader color={'#A9B2BD'} loading={isLoading} size={15} />
-            </div>
-          ) : isError || !versions.length ? (
-            <p className="text-center text-sm text-red-500">Failed to load the changelog</p>
-          ) : (
-            versionsMemo
-          )}
+          className="!pointer-events-auto !w-[360px] !bg-[var(--tooltip-background-color)] !p-0 !text-[var(--tooltip-text-color)] !opacity-100 shadow-[0_4px_10px_var(--tooltip-shadow-color)]"
+          globalEventOff="click">
+          <div className="app-scrollbar max-h-[400px] min-h-60 overflow-x-hidden overflow-y-auto overscroll-contain bg-[var(--tooltip-background-color)]">
+            {isLoading ? (
+              <div className="flex min-h-60 items-center justify-center">
+                <BeatLoader color={'#A9B2BD'} loading={isLoading} size={15} />
+              </div>
+            ) : isError || !versions.length ? (
+              <p className="text-center text-sm text-red-500">Failed to load the changelog</p>
+            ) : (
+              versionsMemo
+            )}
+          </div>
         </ReactTooltip>,
         document.body
       )}
@@ -101,14 +101,13 @@ export const Changelog = () => {
       <button
         aria-label="Open changelog"
         className={clsx(
-          'relative -left-1.5 -top-2.5 hidden h-5 w-auto cursor-pointer items-center justify-center rounded-full border-2 border-bg bg-gray-500 px-1 text-center text-xs lowercase text-white md:inline-flex',
+          'relative -left-1.5 -top-2.5 hidden h-5 w-auto cursor-pointer items-center justify-center rounded-full bg-gray-500 px-1 text-center text-xs lowercase text-white md:inline-flex',
           !isChangelogRead() && 'bg-tooltip-accent'
         )}
         data-for={tooltipId}
-        data-tip
-      >
+        data-tip>
         <div className="flex flex-row items-center">
-          <HiSparkles className="w-3.5" /> {!isChangelogRead() && 'New'}
+          <HiSparkles className="w-4" /> {!isChangelogRead() && 'New'}
         </div>
       </button>
     </>

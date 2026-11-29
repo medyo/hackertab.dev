@@ -1,5 +1,5 @@
-import clsx from 'clsx'
 import React from 'react'
+import { twMerge } from 'tailwind-merge'
 import { Spinner } from '../Spinner'
 const sizes = {
   small: 'px-3 py-1 text-sm',
@@ -9,6 +9,9 @@ const sizes = {
 
 const variants = {
   default: 'bg-button-bg text-button-fg hover:bg-button-bg-hover hover:text-button-fg-hover',
+  primary: 'bg-primary text-white hover:opacity-90',
+  secondary:
+    'bg-button-bg text-button-fg hover:bg-button-bg-hover hover:text-button-fg-hover',
 }
 
 type ButtonProps = {
@@ -33,7 +36,7 @@ export const Button = ({
 }: ButtonProps) => {
   return (
     <button
-      className={clsx(
+      className={twMerge(
         'relative inline-flex items-center justify-center gap-2 rounded-full border-0 text-center',
         'cursor-pointer',
         variants[variant],
