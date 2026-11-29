@@ -170,6 +170,21 @@
   }
 }
 
+@utility card-menu-item {
+  color: var(--ht-color-text-primary) !important;
+
+  &.szh-menu__item--disabled {
+    cursor: not-allowed !important;
+    color: var(--ht-color-text-secondary) !important;
+    opacity: 0.6 !important;
+  }
+
+  &.szh-menu__item--hover {
+    background: var(--app-name-text-color) !important;
+    color: var(--ht-color-background) !important;
+  }
+}
+
 @utility search-input-shadow {
   box-shadow: 0 0 20px var(--card-border-color);
 }

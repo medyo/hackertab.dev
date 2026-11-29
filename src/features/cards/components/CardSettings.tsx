@@ -1,5 +1,5 @@
 import { Menu, MenuDivider, MenuItem, SubMenu } from '@szhsin/react-menu'
-import { memo, useCallback, useMemo } from 'react'
+import { Fragment, memo, useCallback, useMemo } from 'react'
 import { AiOutlineCode } from 'react-icons/ai'
 import { BsBoxArrowInUpRight } from 'react-icons/bs'
 import { FiFilter } from 'react-icons/fi'
@@ -30,7 +30,7 @@ type CardSettingsProps = {
 const DEFAULT_SORT_OPTIONS = [{ label: 'Newest', value: 'published_at', icon: <MdDateRange /> }]
 const SPECIAL_LABELS = ['global', MY_LANGUAGES_OPTION.label.toLowerCase()]
 export const CARD_MENU_ITEM_CLASS =
-  'flex flex-row gap-2 font-sans text-base !text-text-primary [&.szh-menu__item--disabled]:!cursor-not-allowed [&.szh-menu__item--disabled]:!text-text-secondary [&.szh-menu__item--disabled]:!opacity-60 [&.szh-menu__item--hover]:!bg-[var(--app-name-text-color)] [&.szh-menu__item--hover]:!text-background [&_svg]:text-[1.1em]'
+  'card-menu-item flex flex-row gap-2 font-sans text-base [&_svg]:text-[1.1em]'
 export const CARD_MENU_CLASS =
   '!rounded-xl !border !border-card-border !bg-card-bg !text-text-primary !shadow-[0_0_20px_var(--card-border-color)]'
 
@@ -105,13 +105,12 @@ const CardSettings = ({
           }
         >
           {userTagsMemo.map((tag, i) => (
-            <>
+            <Fragment key={tag.value}>
               {i === firstSpecialIndex && <MenuDivider className="!bg-card-border" />}
               <MenuItem
                 className={CARD_MENU_ITEM_CLASS}
                 type="radio"
                 value={tag.value}
-                key={tag.value}
                 disabled={language === tag.value}
                 onClick={() => {
                   setCardSettings(id, { ...cardSettings, language: tag.value })
@@ -119,7 +118,7 @@ const CardSettings = ({
               >
                 {tag.label}
               </MenuItem>
-            </>
+            </Fragment>
           ))}
         </SubMenu>
       )}

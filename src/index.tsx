@@ -3,6 +3,7 @@ import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client
 import '@szhsin/react-menu/dist/index.css'
 import '@szhsin/react-menu/dist/transitions/zoom.css'
 import 'react-simple-toasts/dist/style.css'
+import ReactModal from 'react-modal'
 import 'src/assets/tailwind.css'
 import { ConfigurationWrapper } from 'src/features/remoteConfig/'
 import { persister, queryClient } from 'src/lib/react-query'
@@ -17,6 +18,7 @@ const container = document.getElementById('root')
 if (!container) {
   throw new Error('Failed to find the root element')
 }
+ReactModal.setAppElement(container)
 
 document.documentElement.classList.remove('dark', 'light')
 document.documentElement.dataset.theme = useUserPreferences.getState().theme
@@ -25,9 +27,8 @@ initSentry()
 const root = createRoot(container)
 root.render(
   <Sentry.ErrorBoundary
-    fallback={({ error, resetError }) => (
-      <AppErrorBoundary error={error} resetError={resetError} />
-    )}>
+    fallback={({ error, resetError }) => <AppErrorBoundary error={error} resetError={resetError} />}
+  >
     <PersistQueryClientProvider client={queryClient} persistOptions={{ persister: persister }}>
       <ConfigurationWrapper>
         <AppRoutes />

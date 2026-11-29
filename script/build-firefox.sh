@@ -31,4 +31,4 @@ cd dist/ && zip -r ../firefox_extension.zip * -x "*.DS_Store" "web_manifest.json
 
 #
 echo 'Zip the source code'
-zip -r source_code.zip 'public/' 'script/' 'src' 'LICENSE' 'package.json' 'yarn.lock' 'README.md' 'vite.config.js' '.env' 'tsconfig.json' -x "*.DS_Store"
+zip -r source_code.zip 'public/' 'script/' 'src' 'LICENSE' 'package.json' 'yarn.lock' 'README.md' 'vite.config.mjs' '.env' 'tsconfig.json' -x "*.DS_Store"

@@ -20,10 +20,11 @@ export const SettingsField = ({
       className={clsx(
         'flex flex-col items-start justify-between border-b border-card-divider py-2.5 md:flex-row md:items-center',
         className
-      )}>
-      <p className={clsx('mr-2 w-full self-start text-text-primary md:w-72', titleClassName)}>
+      )}
+    >
+      <div className={clsx('mr-2 w-full self-start text-text-primary md:w-72', titleClassName)}>
         {title}
-      </p>
+      </div>
       <div className={clsx('mt-1.5 w-full flex-1 md:mt-0', contentClassName)}>{children}</div>
     </div>
   )
