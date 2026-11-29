@@ -2,6 +2,7 @@ export type SearchEngineType = {
   url: string
   label: string
   default?: boolean
+  requiresLightLogoBackground?: boolean
 }
 
 export type SelectedCard = {

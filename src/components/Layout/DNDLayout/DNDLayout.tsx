@@ -21,7 +21,7 @@ export const DNDLayout = () => {
   return (
     <section className="DNDContent mx-2 flex min-h-full flex-col items-center justify-center">
       <div className="flex w-full grow items-center justify-center">
-        <div className="w-full max-w-[480px]">
+        <div className="w-full max-w-4xl px-4">
           <SearchBarWithLogo />
         </div>
       </div>

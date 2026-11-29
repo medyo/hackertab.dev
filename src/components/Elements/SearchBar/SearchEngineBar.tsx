@@ -4,7 +4,7 @@ import { trackSearchEngineUse } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { SearchBar } from './SearchBar'
 
-export const SearchEngineBar = () => {
+export const SearchEngineBar = ({ className }: { className?: string }) => {
   const { promptEngine, promptEngines } = useUserPreferences()
   const mergedEngines = [...AI_PROMPT_ENGINES, ...promptEngines]
 
@@ -14,6 +14,7 @@ export const SearchEngineBar = () => {
 
   return (
     <SearchBar
+      className={className}
       iconStart={
         usedSearchEngine.default === false ? (
           <HiSparkles className="absolute left-4 inline-flex h-5 w-5 items-center justify-center rounded-full bg-white p-0.5 text-tag-background" />

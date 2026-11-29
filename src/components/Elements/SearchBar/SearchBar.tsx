@@ -1,7 +1,9 @@
 import { clsx } from 'clsx'
 import React, { useEffect, useRef } from 'react'
+import { twMerge } from 'tailwind-merge'
 
 type SearchBarProps = {
+  className?: string
   iconStart?: React.ReactNode
   placeholder: string
   inputClassName?: string
@@ -10,6 +12,7 @@ type SearchBarProps = {
   onChange?: (keyword: string) => void
 }
 export const SearchBar = ({
+  className,
   iconStart,
   placeholder,
   onChange,
@@ -34,7 +37,10 @@ export const SearchBar = ({
 
   return (
     <form
-      className="relative order-3 flex w-full items-center transition-[opacity,transform,visibility] duration-300 md:order-none md:mx-auto md:w-auto md:flex-1"
+      className={twMerge(
+        'relative order-3 flex w-full items-center transition-[opacity,transform,visibility] duration-300 md:order-none md:mx-auto md:w-auto md:flex-1',
+        className
+      )}
       onSubmit={handleSubmit}>
       {iconStart}
       <input
