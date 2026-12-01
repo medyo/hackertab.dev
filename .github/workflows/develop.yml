@@ -15,7 +15,9 @@ env:
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
-
+    concurrency:
+      group: dev-deployment
+      cancel-in-progress: false
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -32,6 +34,13 @@ jobs:
 
       - name: Build project
         run: yarn build:web --mode development
+
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: tag:github-action
 
       - name: Copy build to remote host
         uses: appleboy/scp-action@v0.1.4
