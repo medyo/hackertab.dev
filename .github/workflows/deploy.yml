@@ -13,6 +13,10 @@ env:
   VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
   VITE_SENTRY_TOKEN: ${{ secrets.VITE_SENTRY_TOKEN }}
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
