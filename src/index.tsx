@@ -1,7 +1,5 @@
 import * as Sentry from '@sentry/react'
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client'
-import '@szhsin/react-menu/dist/index.css'
-import '@szhsin/react-menu/dist/transitions/zoom.css'
 import 'react-simple-toasts/dist/style.css'
 import ReactModal from 'react-modal'
 import 'src/assets/tailwind.css'
