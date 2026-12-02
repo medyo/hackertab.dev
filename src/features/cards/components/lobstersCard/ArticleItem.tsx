@@ -1,5 +1,4 @@
 import { BiCommentDetail } from 'react-icons/bi'
-import { GoDotFill } from 'react-icons/go'
 import { MdAccessTime } from 'react-icons/md'
 import { VscTriangleUp } from 'react-icons/vsc'
 import {
@@ -35,7 +34,11 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
                 [Attributes.SOURCE]: analyticsTag,
               }}>
               {listingMode === 'compact' && (
-                <CardCompactCounter icon={<VscTriangleUp />} value={item.points_count} />
+                <CardCompactCounter
+                  className="!text-[#a91916]"
+                  icon={<VscTriangleUp color="#a91916" />}
+                  value={item.points_count}
+                />
               )}
 
               <span>{item.title}</span>
@@ -43,7 +46,10 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
           </p>
           {listingMode === 'normal' && (
             <CardMetaContainer>
-              <CardMetaItem noWrap className="text-[#a91916]" icon={<GoDotFill />}>
+              <CardMetaItem
+                noWrap
+                className="!text-[#a91916]"
+                icon={<VscTriangleUp color="#a91916" />}>
                 {item.points_count} points
               </CardMetaItem>
               <CardMetaItem

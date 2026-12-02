@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
 import { BiCommentDetail } from 'react-icons/bi'
 import { BsArrowReturnRight } from 'react-icons/bs'
-import { GoDotFill } from 'react-icons/go'
 import { MdAccessTime } from 'react-icons/md'
 import { VscTriangleUp } from 'react-icons/vsc'
 import {
@@ -45,7 +44,11 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
               [Attributes.SOURCE]: analyticsTag,
             }}>
             {listingMode === 'compact' && (
-              <CardCompactCounter icon={<VscTriangleUp />} value={item.points_count} />
+              <CardCompactCounter
+                className="!text-[#fa481d]"
+                icon={<VscTriangleUp color="#fa481d" />}
+                value={item.points_count}
+              />
             )}
 
             <div>{item.title}</div>
@@ -54,7 +57,10 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
           <CardMetaContainer>
             {listingMode === 'normal' && (
               <>
-                <CardMetaItem noWrap className="text-[#fa481d]" icon={<GoDotFill />}>
+                <CardMetaItem
+                  noWrap
+                  className="!text-[#fa481d]"
+                  icon={<VscTriangleUp color="#fa481d" />}>
                   {item.points_count} upvotes
                 </CardMetaItem>
                 <CardMetaItem noWrap icon={<MdAccessTime />}>

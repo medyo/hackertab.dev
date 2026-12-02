@@ -36,7 +36,11 @@ export const ArticleItem = (props: BaseItemPropsType<Article>) => {
                 [Attributes.SOURCE]: analyticsTag,
               }}>
               {listingMode === 'compact' && (
-                <CardCompactCounter icon={<VscTriangleUp />} value={item.points_count} />
+                <CardCompactCounter
+                  className="!text-[#4799eb]"
+                  icon={<VscTriangleUp color="#4799eb" />}
+                  value={item.points_count}
+                />
               )}
 
               <span>{item.title}</span>
@@ -44,7 +48,10 @@ export const ArticleItem = (props: BaseItemPropsType<Article>) => {
           </p>
           {listingMode === 'normal' && (
             <CardMetaContainer>
-              <CardMetaItem noWrap className="text-[#4799eb]" icon={<FaChevronUp />}>
+              <CardMetaItem
+                noWrap
+                className="!text-[#4799eb]"
+                icon={<FaChevronUp color="#4799eb" />}>
                 {item.points_count} points
               </CardMetaItem>
               <CardMetaItem noWrap icon={<MdAccessTime />}>

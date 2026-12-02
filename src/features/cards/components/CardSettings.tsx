@@ -30,7 +30,7 @@ type CardSettingsProps = {
 const DEFAULT_SORT_OPTIONS = [{ label: 'Newest', value: 'published_at', icon: <MdDateRange /> }]
 const SPECIAL_LABELS = ['global', MY_LANGUAGES_OPTION.label.toLowerCase()]
 export const CARD_MENU_ITEM_CLASS =
-  'card-menu-item flex flex-row gap-2 font-sans text-base [&_svg]:text-[1.1em]'
+  'card-menu-item flex w-full flex-row items-center gap-2 font-sans text-base [&_svg]:text-[1.1em]'
 export const CARD_MENU_CLASS =
   '!rounded-xl !border !border-card-border !bg-card-bg !text-text-primary !shadow-[0_0_20px_var(--card-border-color)]'
 
@@ -96,10 +96,10 @@ const CardSettings = ({
       {customStartMenuItems}
       {showLanguageFilter && userTagsMemo.length > 0 && (
         <SubMenu
-          className={CARD_MENU_ITEM_CLASS}
+          itemProps={{ className: CARD_MENU_ITEM_CLASS }}
           menuClassName={CARD_MENU_CLASS}
           label={
-            <span className={CARD_MENU_ITEM_CLASS}>
+            <span className="flex w-full items-center gap-2">
               <AiOutlineCode /> Language
             </span>
           }
@@ -125,10 +125,10 @@ const CardSettings = ({
 
       {showDateRangeFilter && (
         <SubMenu
-          className={CARD_MENU_ITEM_CLASS}
+          itemProps={{ className: CARD_MENU_ITEM_CLASS }}
           menuClassName={CARD_MENU_CLASS}
           label={
-            <span className={CARD_MENU_ITEM_CLASS}>
+            <span className="flex w-full items-center gap-2">
               <LiaSortSolid />
               Sort by
             </span>
