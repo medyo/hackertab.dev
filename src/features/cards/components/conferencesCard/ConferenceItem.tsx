@@ -120,7 +120,7 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
           Component: (
             <Menu
               menuButton={
-                <div className="pointer-events-auto mb-1.5 mr-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full border-0 bg-card-action-bg p-0 text-lg leading-3 text-card-action-fg shadow-md transition-opacity duration-300">
+                <div className="pointer-events-auto mb-1.5 mr-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full border-0 bg-card-action-bg p-0 text-lg leading-3 text-card-action-fg opacity-100 shadow-md transition-opacity duration-300 focus-visible:opacity-100 md:opacity-0 md:group-hover/card-row:opacity-100">
                   <LiaCalendarPlus />
                 </div>
               }
