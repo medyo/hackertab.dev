@@ -44,9 +44,9 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Product>) => {
               </CardMetaContainer>
             )}
           </div>
-          <div className="ml-1 block h-0 w-[45px] rounded-[2px] border border-card-border px-2 py-3 text-center">
-            <VscTriangleUp className="inline-block align-[-0.125em]" />
-            <span className="mt-1 block text-sm font-bold">{item.votes_count}</span>
+          <div className="ml-1 flex h-[52px] w-[45px] shrink-0 flex-col items-center justify-center rounded-[2px] border border-card-border px-2 text-center">
+            <VscTriangleUp />
+            <span className="mt-1 block text-sm font-bold leading-none">{item.votes_count}</span>
           </div>
         </div>
       }
