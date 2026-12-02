@@ -30,7 +30,9 @@ const Chip = ({ option, onSelect, onRemove, active = false, isAlternativeColor }
           ),
           style: {
             ...((option.icon as ReactElement<any>).props.style || {}),
-            color: 'var(--tag-background-color)',
+            ...(!(option.icon as ReactElement<any>).props.color && {
+              color: 'var(--tag-background-color)',
+            }),
           },
         })
       : option.icon
