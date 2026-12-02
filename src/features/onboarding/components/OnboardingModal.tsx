@@ -1,10 +1,15 @@
 import { useEffect } from 'react'
 import ReactModal from 'react-modal'
+import BeatLoader from 'react-spinners/BeatLoader'
 import { MODAL_OVERLAY_CLASS, MODAL_SCREEN_CONTENT_CLASS } from 'src/components/Elements'
+import { useRemoteConfigStatus, useRemoteConfigStore } from 'src/features/remoteConfig'
 import { trackOnboardingStart } from 'src/lib/analytics'
 import { HelloTab } from './steps/HelloTab'
 
 export const OnboardingModal = () => {
+  const hasRemoteConfig = useRemoteConfigStore((state) => state.hasRemoteConfig)
+  const { isLoading, isError } = useRemoteConfigStatus()
+
   useEffect(() => {
     trackOnboardingStart()
   }, [])
@@ -21,7 +26,21 @@ export const OnboardingModal = () => {
       overlayClassName={MODAL_OVERLAY_CLASS}
     >
       <div className="pt-6">
-        <HelloTab />
+        {hasRemoteConfig ? (
+          <HelloTab />
+        ) : (
+          <div className="flex min-h-[400px] flex-col items-center justify-center gap-4 px-8 text-center text-text-secondary">
+            {isLoading && <BeatLoader color={'#A9B2BD'} loading={true} size={15} />}
+            {isError && (
+              <>
+                <p className="m-0 font-semibold text-text-primary">Could not load topics</p>
+                <p className="m-0 text-sm">
+                  Check your internet connection and reload the page to continue setup.
+                </p>
+              </>
+            )}
+          </div>
+        )}
       </div>
     </ReactModal>
   )
