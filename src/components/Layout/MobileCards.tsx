@@ -1,4 +1,5 @@
 import React from 'react'
+import { Placeholder } from 'src/components/placeholders'
 import { SUPPORTED_CARDS } from 'src/config/supportedCards'
 import { CustomRssCard } from 'src/features/cards'
 import { useUserPreferences } from 'src/stores/preferences'
@@ -10,11 +11,19 @@ export const MobileCards = ({ selectedCard }: { selectedCard: SelectedCard }) =>
     (c) => c.value === selectedCard.name
   )
 
-  return currentCard
-    ? React.createElement(currentCard?.component || CustomRssCard, {
+  return currentCard ? (
+    <React.Suspense
+      fallback={
+        <div className="card-shell overflow-hidden rounded-lg border border-card-border bg-card-bg">
+          <Placeholder />
+        </div>
+      }
+    >
+      {React.createElement(currentCard?.component || CustomRssCard, {
         key: currentCard.value,
         meta: currentCard,
         withAds: true,
-      })
-    : null
+      })}
+    </React.Suspense>
+  ) : null
 }

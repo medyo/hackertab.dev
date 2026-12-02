@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { Suspense, useMemo, useState } from 'react'
 //import SortableList, { SortableItem } from 'react-easy-sort'
 import {
   DndContext,
@@ -17,6 +17,7 @@ import {
 import { CSS } from '@dnd-kit/utilities'
 import { clsx } from 'clsx'
 import { MdOutlineDragIndicator } from 'react-icons/md'
+import { Placeholder } from 'src/components/placeholders'
 import { SUPPORTED_CARDS } from 'src/config/supportedCards'
 import { CustomRssCard } from 'src/features/cards'
 import { trackPageDrag } from 'src/lib/analytics'
@@ -44,22 +45,30 @@ const SortableItem = ({ id, card, withAds }: SortableItemProps) => {
 
   return (
     <div ref={setNodeRef} style={style} data-card-wrapper>
-      <Component
-        meta={card}
-        className={clsx(isDragging && 'rotate-3 opacity-50')}
-        withAds={withAds}
-        knob={
-          <DesktopBreakpoint>
-            <button
-              className="absolute left-0 top-0 hidden h-full w-12 cursor-grab items-center justify-center border-0 bg-transparent p-0 text-2xl text-[#96a2ae] opacity-0 transition-opacity duration-200 group-hover/card-header:flex group-hover/card-header:opacity-100 focus-visible:flex focus-visible:opacity-100"
-              {...attributes}
-              {...listeners}
-            >
-              <MdOutlineDragIndicator />
-            </button>
-          </DesktopBreakpoint>
+      <Suspense
+        fallback={
+          <div className="card-shell overflow-hidden rounded-lg border border-card-border bg-card-bg">
+            <Placeholder />
+          </div>
         }
-      />
+      >
+        <Component
+          meta={card}
+          className={clsx(isDragging && 'rotate-3 opacity-50')}
+          withAds={withAds}
+          knob={
+            <DesktopBreakpoint>
+              <button
+                className="absolute left-0 top-0 hidden h-full w-12 cursor-grab items-center justify-center border-0 bg-transparent p-0 text-2xl text-[#96a2ae] opacity-0 transition-opacity duration-200 group-hover/card-header:flex group-hover/card-header:opacity-100 focus-visible:flex focus-visible:opacity-100"
+                {...attributes}
+                {...listeners}
+              >
+                <MdOutlineDragIndicator />
+              </button>
+            </DesktopBreakpoint>
+          }
+        />
+      </Suspense>
     </div>
   )
 }
