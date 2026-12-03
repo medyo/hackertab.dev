@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { Outlet } from 'react-router-dom'
-import { BeatLoader } from 'react-spinners'
+import BeatLoader from 'react-spinners/BeatLoader'
 import { AdInitializer, StickyBanner } from 'src/features/adv'
 import { AuthModal, useAuth } from 'src/features/auth'
 import { usePostStreak } from 'src/features/hits'
