@@ -40,7 +40,7 @@ export default defineConfig(({ mode }) => {
       sentryVitePlugin({
         org: 'hackertabdev',
         project: 'hackertab',
-        authToken: env.VITE_SENTRY_TOKEN,
+        authToken: env.SENTRY_AUTH_TOKEN,
         disable: isDev,
         release: {
           name: `${appVersion}-${buildTarget == 'extension' ? buildPlatform : buildTarget}`,
@@ -58,46 +58,11 @@ export default defineConfig(({ mode }) => {
     build: {
       sourcemap: true,
       emptyOutDir: true,
-      cssCodeSplit: false,
       rollupOptions: {
         output: {
           entryFileNames: `assets/[name]-[hash].js`,
           chunkFileNames: `assets/[name]-[hash].js`,
           assetFileNames: `assets/[name]-[hash].[ext]`,
-          manualChunks: {
-            core: [
-              'react',
-              'react-dom',
-              'react-router-dom',
-              'zustand',
-              '@tanstack/react-query',
-              '@tanstack/react-query-persist-client',
-              'axios',
-              'react-error-boundary',
-            ],
-            ui: [
-              'react-select',
-              'react-share',
-              'react-simple-toasts',
-              'react-responsive',
-              'react-tooltip',
-              'react-icons',
-              'react-markdown',
-              'react-modal',
-              'react-infinite-scroll-hook',
-              '@dnd-kit/core',
-              '@dnd-kit/sortable',
-              '@szhsin/react-menu',
-            ],
-            utils: [
-              '@amplitude/analytics-browser',
-              'axios-cache-adapter',
-              'country-emoji',
-              'htmlparser2',
-              'dompurify',
-              'timeago.js',
-            ],
-          },
         },
       },
     },
