@@ -31,9 +31,9 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [
-      ViteEjsPlugin((viteConfig) => {
+      ViteEjsPlugin(() => {
         return {
-          isWebBuild: viteConfig.env.VITE_BUILD_TARGET === 'web',
+          isWebBuild: buildTarget === 'web',
         }
       }),
       tailwindcss(),
