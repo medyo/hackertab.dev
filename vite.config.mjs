@@ -55,9 +55,6 @@ export default defineConfig(({ mode }) => {
           : false,
       }),
     ],
-    define: {
-      'process.env': {},
-    },
     build: {
       outDir,
       sourcemap: true,
