@@ -8,8 +8,9 @@ const localStateStore: StateStorage = {
   setItem: (name: string, value: string) => {
     try {
       window.localStorage.setItem(name, value)
-    } catch (e) {
-      window.localStorage.setItem(name, '')
+    } catch {
+      // Keep the last successfully persisted value when storage is unavailable
+      // or full.
     }
   },
   removeItem: (name: string) => {
