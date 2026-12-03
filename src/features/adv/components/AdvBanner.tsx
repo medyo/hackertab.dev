@@ -2,6 +2,7 @@ import clsx from 'clsx'
 import { LuArrowUpRight } from 'react-icons/lu'
 import { AdPlaceholder } from 'src/components/placeholders'
 import { trackAdvOpen } from 'src/lib/analytics'
+import { getSafeHttpUrl } from 'src/utils/UrlUtils'
 import { useAdStore } from '../stores/AdStore'
 
 type AdvBannerProps = {
@@ -12,6 +13,7 @@ type AdvBannerProps = {
 export const AdvBanner = ({ feedDisplay = false, loadingState }: AdvBannerProps) => {
   const { ads, isLoading } = useAdStore()
   const ad = ads.find((item) => item.type !== 'sticky-ad')
+  const adLink = getSafeHttpUrl(ad?.link)
 
   const onAdClick = () => {
     if (ad?.id) {
@@ -23,7 +25,7 @@ export const AdvBanner = ({ feedDisplay = false, loadingState }: AdvBannerProps)
     return <>{loadingState || <AdPlaceholder />}</>
   }
 
-  if (!ad) {
+  if (!ad || !adLink) {
     return null
   }
 
@@ -31,7 +33,7 @@ export const AdvBanner = ({ feedDisplay = false, loadingState }: AdvBannerProps)
     return (
       <a
         onClick={onAdClick}
-        href={ad.link}
+        href={adLink}
         target="_blank"
         rel="noopener sponsored noreferrer"
         title={ad.title}
@@ -59,7 +61,7 @@ export const AdvBanner = ({ feedDisplay = false, loadingState }: AdvBannerProps)
         style={{ background: ad.style.bg_color, color: ad.style.text_color }}
       >
         <a
-          href={ad.link}
+          href={adLink}
           onClick={onAdClick}
           target="_blank"
           rel="noopener sponsored noreferrer"

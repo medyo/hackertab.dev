@@ -9,6 +9,7 @@ import { useUserPreferences } from 'src/stores/preferences'
 import { diffBetweenTwoDatesInDays } from 'src/utils/DateUtils'
 import { getBrowserName, isProduction, isWebOrExtensionVersion } from 'src/utils/Environment'
 import { getAppVersion } from 'src/utils/Os'
+import { getSafeHttpUrl } from 'src/utils/UrlUtils'
 
 export const StickyBanner = () => {
   const { isConnected, user } = useAuth()
@@ -45,6 +46,7 @@ export const StickyBanner = () => {
 
   const shouldShowAd =
     ad &&
+    getSafeHttpUrl(ad.link) &&
     !user?.isSupporter &&
     (!ad.condition || jsonPath.query([userAttributes], ad.condition)?.length > 0)
 
@@ -67,7 +69,7 @@ export const StickyBanner = () => {
     >
       <a
         className="absolute inset-0 z-10"
-        href={ad.link}
+        href={getSafeHttpUrl(ad.link) || undefined}
         target="_blank"
         rel="noopener sponsored noreferrer"
         onClick={onAdClick}
@@ -76,9 +78,7 @@ export const StickyBanner = () => {
       />
       <div className="flex min-w-0 flex-row items-center gap-2 md:gap-[22px]">
         <img src={ad.imageUrl} alt="" className="m-0 block h-4 w-auto shrink-0" />
-        <span className="m-0 min-w-0 p-0 text-[15px] font-bold leading-tight">
-          {ad.title}
-        </span>
+        <span className="m-0 min-w-0 p-0 text-[15px] font-bold leading-tight">{ad.title}</span>
       </div>
       <span
         className="shrink-0 whitespace-nowrap rounded bg-white px-2 py-1 text-[13px] font-semibold text-black"

@@ -18,4 +18,17 @@ export const isValidURL = (str: string): boolean => {
   return !!pattern.test(str)
 }
 
+export const getSafeHttpUrl = (value: unknown): string | null => {
+  if (typeof value !== 'string') {
+    return null
+  }
+
+  try {
+    const url = new URL(value)
+    return url.protocol === 'http:' || url.protocol === 'https:' ? url.toString() : null
+  } catch {
+    return null
+  }
+}
+
 export const encode = (value: string) => encodeURIComponent(value)

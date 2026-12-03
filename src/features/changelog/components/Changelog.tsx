@@ -6,6 +6,7 @@ import BeatLoader from 'react-spinners/BeatLoader'
 import ReactTooltip from 'react-tooltip'
 import { trackChangeLogOpen } from 'src/lib/analytics'
 import { getAppVersion } from 'src/utils/Os'
+import { getSafeHttpUrl } from 'src/utils/UrlUtils'
 import { format } from 'timeago.js'
 import { useGetVersions } from '../api/getVersions'
 import { useChangelogStore } from '../stores/changelog'
@@ -56,7 +57,11 @@ export const Changelog = () => {
             <a
               href="/#"
               className="cursor-pointer rounded-full bg-tooltip-accent px-2 py-0.5 text-sm font-bold text-white no-underline"
-              onClick={() => window.open(item.html_url, '_blank')}
+              onClick={(event) => {
+                event.preventDefault()
+                const url = getSafeHttpUrl(item.html_url)
+                if (url) window.open(url, '_blank', 'noopener,noreferrer')
+              }}
             >
               {item.name}
             </a>

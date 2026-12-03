@@ -8,6 +8,7 @@ import { BUILD_TARGET, privacyPolicyLink, termsAndConditionsLink } from 'src/con
 import { useAuth } from 'src/features/auth'
 import { getBrowserName } from 'src/utils/Environment'
 import { checkHostPermissions, requestHostPermissions } from 'src/utils/Permissions'
+import { getSafeHttpUrl } from 'src/utils/UrlUtils'
 import { useGetOauthLink } from '../api/getOauthLink'
 
 type AuthModalProps = {
@@ -33,7 +34,12 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
           },
         })
         .then(({ authLink }) => {
-          window.open(authLink, BUILD_TARGET === 'web' ? '_self' : '_blank')
+          const safeAuthLink = getSafeHttpUrl(authLink)
+          if (!safeAuthLink) {
+            throw new Error('The authentication service returned an invalid URL')
+          }
+          const target = BUILD_TARGET === 'web' ? '_self' : '_blank'
+          window.open(safeAuthLink, target, target === '_blank' ? 'noopener,noreferrer' : undefined)
         })
         .catch(() => {
           setAuthError({
@@ -85,7 +91,8 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
         title: 'Join Hackertab',
         icon: <IoHeartCircle className="text-xl" />,
       }}
-      className="md:max-w-sm">
+      className="md:max-w-sm"
+    >
       <div>
         <p className="p-5 text-center text-base">
           Create an account to sync, save bookmarks, and earn rewards.
@@ -98,7 +105,8 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
               signIn(githubAuthProvider)
             }}
             className="relative"
-            size="medium">
+            size="medium"
+          >
             {providerId === 'github.com' && (
               <span className="absolute -right-1.5 -top-1.5 rounded-xl bg-accent px-1 text-xs text-white">
                 Last used
@@ -111,7 +119,8 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
             startIcon={<FcGoogle className="text-2xl" />}
             onClick={() => signIn(googleAuthProvider)}
             className="relative"
-            size="medium">
+            size="medium"
+          >
             {providerId === 'google.com' && (
               <span className="absolute -right-1.5 -top-1.5 rounded-xl bg-accent px-1 text-xs text-white">
                 Last used

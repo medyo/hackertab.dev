@@ -20,6 +20,7 @@ import toast from 'react-simple-toasts'
 import { Button, MODAL_OVERLAY_CLASS, MODAL_SCREEN_CONTENT_CLASS } from 'src/components/Elements'
 import { twitterHandle } from 'src/config'
 import { trackLinkCopy, trackLinkShare } from 'src/lib/analytics'
+import { getSafeHttpUrl } from 'src/utils/UrlUtils'
 import { ShareModalData } from '../types'
 
 type ShareModalProps = {
@@ -49,9 +50,14 @@ export const ShareModal = ({ showModal, closeModal, shareData }: ShareModalProps
   }
 
   const { title, link, source } = shareData
+  const safeLink = getSafeHttpUrl(link)
+
+  if (!safeLink) {
+    return null
+  }
 
   const onCopyClicked = () => {
-    navigator.clipboard.writeText(shareData.link)
+    navigator.clipboard.writeText(safeLink)
     trackLinkCopy({
       ...shareData,
     })
@@ -91,8 +97,8 @@ export const ShareModal = ({ showModal, closeModal, shareData }: ShareModalProps
       <div className="mt-6 flex flex-col gap-3 rounded-md border border-border bg-card-header-bg p-4">
         <p className="text-sm capitalize text-text-secondary">{source}</p>
         <h3 className="text-xl capitalize text-text-primary">{title}</h3>
-        <a className="break-all text-sm" href={link} target="_blank" rel="noreferrer">
-          {link}
+        <a className="break-all text-sm" href={safeLink} target="_blank" rel="noreferrer">
+          {safeLink}
         </a>
       </div>
 
@@ -102,7 +108,7 @@ export const ShareModal = ({ showModal, closeModal, shareData }: ShareModalProps
           {sharingButtons.map(({ component: ShareButton, body, icon: Icon, name }, index) => (
             <ShareButton
               key={index}
-              url={link}
+              url={safeLink}
               title={!body ? title : `${title} ${body}`}
               onClick={() => onSocialMediaClicked(name)}
             >
@@ -119,7 +125,7 @@ export const ShareModal = ({ showModal, closeModal, shareData }: ShareModalProps
             <div className="flex items-center gap-2">
               <input
                 type="text"
-                value={link}
+                value={safeLink}
                 disabled
                 className="w-full flex-1 rounded-full border border-border bg-card-header-bg px-4 py-1.5 text-sm text-text-primary outline-none"
               />

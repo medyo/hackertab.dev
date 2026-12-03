@@ -105,8 +105,8 @@ export const DesktopCards = ({
         return
       }
 
-      const oldIndex = previousCard.id
-      const newIndex = newCard.id
+      const oldIndex = cards.findIndex((card) => card.name === previousCard.name)
+      const newIndex = cards.findIndex((card) => card.name === newCard.name)
 
       updateCardOrder(oldIndex, newIndex)
       trackPageDrag()

@@ -4,6 +4,7 @@ import { TbCheck } from 'react-icons/tb'
 import { Button } from 'src/components/Elements'
 import { useRemoteConfigStore } from 'src/features/remoteConfig'
 import { trackDonationOpen, trackDonationView } from 'src/lib/analytics'
+import { getSafeHttpUrl } from 'src/utils/UrlUtils'
 
 type DonateViewProps = {
   setModalOpen: (open: boolean) => void
@@ -23,6 +24,7 @@ export const DonateView = ({ setModalOpen }: DonateViewProps) => {
   }
 
   const { headerImage, ctaUrl, cta, leadDescription, caption, features } = paywall
+  const safeCtaUrl = getSafeHttpUrl(ctaUrl)
 
   return (
     <div className="flex w-auto max-w-[400px] flex-col overflow-hidden rounded-lg border border-button-bg bg-card-bg">
@@ -54,10 +56,12 @@ export const DonateView = ({ setModalOpen }: DonateViewProps) => {
             className="whitespace-nowrap"
             startIcon={<FaCrown />}
             onClick={() => {
-              window.open(ctaUrl, '_blank', 'noopener,noreferrer')
+              if (!safeCtaUrl) return
+              window.open(safeCtaUrl, '_blank', 'noopener,noreferrer')
               trackDonationOpen(paywall.id, { source: 'modal' })
               setModalOpen(false)
-            }}>
+            }}
+          >
             {cta}
           </Button>
         </div>
