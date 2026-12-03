@@ -72,7 +72,6 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       open: true,
-      sourcemap: false,
       proxy: {
         '/api': {
           target: env.VITE_API_URL,
@@ -80,11 +79,6 @@ export default defineConfig(({ mode }) => {
           secure: false,
           rewrite: (path) => path.replace(/^\/api/, ''),
         },
-      },
-    },
-    resolve: {
-      alias: {
-        src: path.resolve(__dirname, './src'),
       },
     },
   }
