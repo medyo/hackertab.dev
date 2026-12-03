@@ -1,8 +1,7 @@
 import { clsx } from 'clsx'
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { HiSparkles } from 'react-icons/hi'
-import ReactMarkdown from 'react-markdown'
 import BeatLoader from 'react-spinners/BeatLoader'
 import ReactTooltip from 'react-tooltip'
 import { trackChangeLogOpen } from 'src/lib/analytics'
@@ -11,6 +10,8 @@ import { format } from 'timeago.js'
 import { useGetVersions } from '../api/getVersions'
 import { useChangelogStore } from '../stores/changelog'
 import { isVersionLowerOrEqual } from '../utils/semver'
+
+const ReactMarkdown = lazy(() => import('react-markdown'))
 
 export const Changelog = () => {
   const tooltipId = 'tl-1'
@@ -55,13 +56,16 @@ export const Changelog = () => {
             <a
               href="/#"
               className="cursor-pointer rounded-full bg-tooltip-accent px-2 py-0.5 text-sm font-bold text-white no-underline"
-              onClick={() => window.open(item.html_url, '_blank')}>
+              onClick={() => window.open(item.html_url, '_blank')}
+            >
               {item.name}
             </a>
             <span className="text-xs">{format(new Date(item.published_at))}</span>
           </div>
           <div className="!px-4 text-[110%] leading-[26px] border-b border-[var(--tooltip-divider-color)]">
-            <ReactMarkdown children={item.body} />
+            <Suspense fallback={null}>
+              <ReactMarkdown>{item.body}</ReactMarkdown>
+            </Suspense>
           </div>
         </div>
       )
@@ -82,7 +86,8 @@ export const Changelog = () => {
           }}
           place="bottom"
           className="!pointer-events-auto !w-[360px] !bg-[var(--tooltip-background-color)] !p-0 !text-[var(--tooltip-text-color)] !opacity-100 shadow-[0_4px_10px_var(--tooltip-shadow-color)]"
-          globalEventOff="click">
+          globalEventOff="click"
+        >
           <div className="app-scrollbar max-h-[400px] min-h-60 overflow-x-hidden overflow-y-auto overscroll-contain bg-[var(--tooltip-background-color)]">
             {isLoading ? (
               <div className="flex min-h-60 items-center justify-center">
@@ -105,7 +110,8 @@ export const Changelog = () => {
           !isChangelogRead() && 'bg-tooltip-accent'
         )}
         data-for={tooltipId}
-        data-tip>
+        data-tip
+      >
         <div className="flex flex-row items-center">
           <HiSparkles className="w-4" /> {!isChangelogRead() && 'New'}
         </div>

@@ -2,7 +2,6 @@ import clsx from 'clsx'
 import { twMerge } from 'tailwind-merge'
 import React, { useCallback, useEffect, useState } from 'react'
 import { BiBookmarkMinus, BiBookmarkPlus, BiCheckDouble, BiShareAlt } from 'react-icons/bi'
-import { ShareModal } from 'src/features/shareModal'
 import { ShareModalData } from 'src/features/shareModal/types'
 import {
   Attributes,
@@ -12,7 +11,10 @@ import {
 } from 'src/lib/analytics'
 import { useBookmarks } from 'src/stores/bookmarks'
 import { useReadPosts } from 'src/stores/readPosts'
+import { lazyImport } from 'src/utils/lazyImport'
 import { useShallow } from 'zustand/shallow'
+
+const { ShareModal } = lazyImport(() => import('src/features/shareModal'), 'ShareModal')
 
 type CardItemWithActionsProps = {
   item: {
@@ -114,11 +116,15 @@ export const CardItemWithActions = ({
         containerClassName ? clsx(containerClassName) : ''
       )}
     >
-      <ShareModal
-        showModal={setShareModalData !== undefined}
-        closeModal={() => setShareModalData(undefined)}
-        shareData={shareModalData}
-      />
+      {shareModalData && (
+        <React.Suspense fallback={null}>
+          <ShareModal
+            showModal={true}
+            closeModal={() => setShareModalData(undefined)}
+            shareData={shareModalData}
+          />
+        </React.Suspense>
+      )}
       {cardItem}
       <div
         className={clsx(

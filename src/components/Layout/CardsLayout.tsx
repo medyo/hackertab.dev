@@ -1,11 +1,13 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { DesktopBreakpoint } from 'src/providers/DesktopBreakpoint'
 import { MobileBreakpoint } from 'src/providers/MobileBreakpoint'
 import { useUserPreferences } from 'src/stores/preferences'
 import { BottomNavigation } from '../Elements'
-import { DesktopCards } from './DesktopCards'
 import { MobileCards } from './MobileCards'
 import { ScrollCardsNavigator } from './ScrollCardsNavigator'
+import { lazyImport } from 'src/utils/lazyImport'
+
+const { DesktopCards } = lazyImport(() => import('./DesktopCards'), 'DesktopCards')
 
 export const CardsLayout = () => {
   const { cards, userCustomCards } = useUserPreferences()
@@ -14,7 +16,9 @@ export const CardsLayout = () => {
     <>
       <ScrollCardsNavigator />
       <DesktopBreakpoint>
-        <DesktopCards cards={cards} userCustomCards={userCustomCards} />
+        <Suspense fallback={null}>
+          <DesktopCards cards={cards} userCustomCards={userCustomCards} />
+        </Suspense>
       </DesktopBreakpoint>
       <MobileBreakpoint>
         <div

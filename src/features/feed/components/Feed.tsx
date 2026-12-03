@@ -1,9 +1,9 @@
 import useInfiniteScroll from 'react-infinite-scroll-hook'
 import { PropagateLoader } from 'react-spinners'
-import { useGetFeed } from 'src/features/cards'
 import { trackFeedScroll } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { FeedItemData } from 'src/types'
+import { useGetFeed } from '../api/getFeed'
 import { FeedItem } from './feedItems/FeedItem'
 
 const FEED_LAYOUT_CLASS =
