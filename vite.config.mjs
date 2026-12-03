@@ -16,6 +16,7 @@ export default defineConfig(({ mode }) => {
   const manifestPath = path.resolve(__dirname, 'public', 'base.manifest.json')
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'))
   const appVersion = manifest.version || '0.0.0'
+  const canUploadSourceMaps = !isDev && Boolean(env.SENTRY_AUTH_TOKEN)
   if (!env.VITE_API_URL) {
     throw new Error('VITE_API_URL is not defined, create an .env file with this variable')
   }
@@ -44,20 +45,20 @@ export default defineConfig(({ mode }) => {
         org: 'hackertabdev',
         project: 'hackertab',
         authToken: env.SENTRY_AUTH_TOKEN,
-        disable: isDev,
+        disable: !canUploadSourceMaps,
         release: {
           name: `${appVersion}-${buildTarget == 'extension' ? buildPlatform : buildTarget}`,
         },
-        sourcemaps: !isDev
+        sourcemaps: canUploadSourceMaps
           ? {
-              filesToDeleteAfterUpload: [`./dist/${outputTarget}/assets/*.map`],
+              filesToDeleteAfterUpload: [`./dist/${outputTarget}/**/*.map`],
             }
           : false,
       }),
     ],
     build: {
       outDir,
-      sourcemap: true,
+      sourcemap: canUploadSourceMaps ? 'hidden' : isDev,
       emptyOutDir: true,
       rollupOptions: {
         output: {
