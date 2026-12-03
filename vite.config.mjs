@@ -29,6 +29,7 @@ export default defineConfig(({ mode }) => {
 
   const outputTarget = buildTarget === 'web' ? 'web' : buildPlatform
   const outDir = path.resolve(__dirname, 'dist', outputTarget)
+  const sentryRelease = `${appVersion}-${outputTarget}`
 
   return {
     plugins: [
@@ -47,7 +48,7 @@ export default defineConfig(({ mode }) => {
         authToken: env.SENTRY_AUTH_TOKEN,
         disable: !canUploadSourceMaps,
         release: {
-          name: `${appVersion}-${buildTarget == 'extension' ? buildPlatform : buildTarget}`,
+          name: sentryRelease,
         },
         sourcemaps: canUploadSourceMaps
           ? {
@@ -56,6 +57,9 @@ export default defineConfig(({ mode }) => {
           : false,
       }),
     ],
+    define: {
+      __SENTRY_RELEASE__: JSON.stringify(sentryRelease),
+    },
     build: {
       outDir,
       sourcemap: canUploadSourceMaps ? 'hidden' : isDev,

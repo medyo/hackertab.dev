@@ -5,6 +5,7 @@ import { isDevelopment } from 'src/utils/Environment'
 export const initSentry = () => {
   Sentry.init({
     dsn: SENTRY_DSN,
+    release: __SENTRY_RELEASE__,
     sendDefaultPii: true,
     enabled: !isDevelopment(),
     integrations: [
