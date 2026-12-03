@@ -1,4 +1,6 @@
 import { Menu, MenuDivider, MenuItem, SubMenu } from '@szhsin/react-menu'
+import '@szhsin/react-menu/dist/index.css'
+import '@szhsin/react-menu/dist/transitions/zoom.css'
 import { Fragment, memo, useCallback, useMemo } from 'react'
 import { AiOutlineCode } from 'react-icons/ai'
 import { BsBoxArrowInUpRight } from 'react-icons/bs'
