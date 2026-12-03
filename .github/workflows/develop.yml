@@ -52,6 +52,7 @@ jobs:
           host: ${{ secrets.DEPLOY_SSH_HOST }}
           username: ${{ secrets.DEPLOY_SSH_USERNAME }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          source: 'dist/'
+          source: 'dist/web/*'
           target: '~/hackertab.dev-develop'
           rm: true
+          strip_components: 2

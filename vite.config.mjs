@@ -26,6 +26,9 @@ export default defineConfig(({ mode }) => {
     )
   }
 
+  const outputTarget = buildTarget === 'web' ? 'web' : buildPlatform
+  const outDir = path.resolve(__dirname, 'dist', outputTarget)
+
   return {
     plugins: [
       ViteEjsPlugin((viteConfig) => {
@@ -47,7 +50,7 @@ export default defineConfig(({ mode }) => {
         },
         sourcemaps: !isDev
           ? {
-              filesToDeleteAfterUpload: ['./dist/assets/*.map', './assets/*.map'],
+              filesToDeleteAfterUpload: [`./dist/${outputTarget}/assets/*.map`],
             }
           : false,
       }),
@@ -56,6 +59,7 @@ export default defineConfig(({ mode }) => {
       'process.env': {},
     },
     build: {
+      outDir,
       sourcemap: true,
       emptyOutDir: true,
       rollupOptions: {

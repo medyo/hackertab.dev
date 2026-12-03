@@ -2,7 +2,6 @@
 
 build() {
     echo 'Building Hackertab...'
-    rm -rf dist
     tsc
     vite build "$@"
 }
