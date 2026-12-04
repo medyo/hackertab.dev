@@ -2,6 +2,7 @@ import { HiSparkles } from 'react-icons/hi'
 import { AI_PROMPT_ENGINES } from 'src/config/SearchEngines'
 import { trackSearchEngineUse } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
+import { getSafeHttpUrl } from 'src/utils/UrlUtils'
 import { SearchBar } from './SearchBar'
 
 export const SearchEngineBar = ({ className }: { className?: string }) => {
@@ -10,7 +11,11 @@ export const SearchEngineBar = ({ className }: { className?: string }) => {
 
   const usedSearchEngine =
     mergedEngines.find((engine) => engine.label.toLowerCase() === promptEngine.toLowerCase()) ||
-    promptEngines[0]
+    mergedEngines[0]
+
+  if (!usedSearchEngine) {
+    return null
+  }
 
   return (
     <SearchBar
@@ -27,7 +32,10 @@ export const SearchEngineBar = ({ className }: { className?: string }) => {
       }
       onSubmit={(keyword) => {
         trackSearchEngineUse(usedSearchEngine.label)
-        window.open(`${usedSearchEngine.url}${keyword}`, '_self')
+        const destination = getSafeHttpUrl(`${usedSearchEngine.url}${encodeURIComponent(keyword)}`)
+        if (destination) {
+          window.open(destination, '_self')
+        }
       }}
       placeholder={`Ask ${usedSearchEngine.label}`}
     />
