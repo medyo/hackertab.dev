@@ -3,26 +3,15 @@ set -euo pipefail
 
 echo 'building extension for Firefox...'
 
-# Merge base and Firefox jsons
-if [ -n "${version:-}" ]; then
-    echo "Change manifest version to ${version}"
-    jq ".version = \"$version\"" ./public/base.manifest.json > base.manifest.temp.json
-    echo 'Generate Firefox manifest'
-    jq -s '.[0] * .[1]' base.manifest.temp.json ./public/firefox.manifest.json > ./public/manifest.json
-    rm -f base.manifest.temp.json
-else
-    echo 'Generate Firefox manifest'
-    jq -s '.[0] * .[1]' ./public/base.manifest.json ./public/firefox.manifest.json > ./public/manifest.json
-fi
+# Merge manifests using the package version
+echo 'Generate Firefox manifest'
+jq -s '.[0] * .[1] * {version: .[2].version}' \
+    ./public/base.manifest.json ./public/firefox.manifest.json ./package.json > ./public/manifest.json
 
 # Remove previous artifacts
 echo 'Remove previous zipped extension and sourcecode'
 rm -f source_code.zip
 rm -f firefox_extension.zip
-
-# Merge base and firefox jsons
-echo 'Generate Firefox manifest'
-jq -s '.[0] * .[1]' ./public/base.manifest.json ./public/firefox.manifest.json > ./public/manifest.json
 
 # Install dependencies
 echo 'Install dependencies'

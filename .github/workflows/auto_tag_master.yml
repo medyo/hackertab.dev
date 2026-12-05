@@ -11,7 +11,6 @@ on:
       - '.github/**'
       - '*.md'
       - '.vscode/**'
-      - 'public/base.manifest.json'
   workflow_dispatch:
 
 jobs:
@@ -22,10 +21,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Get manifest version
-        id: manifest_version
+      - name: Get package version
+        id: package_version
         run: |
-          version=$(jq -r .version public/base.manifest.json)
+          version=$(jq -r .version package.json)
           echo "version=$version" >> $GITHUB_OUTPUT
 
       - name: Bump version and push tag
@@ -35,20 +34,20 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WITH_V: true
           DRY_RUN: true
-          INITIAL_VERSION: ${{ steps.manifest_version.outputs.version }}
+          INITIAL_VERSION: ${{ steps.package_version.outputs.version }}
           RELEASE_BRANCHES: ^(master|main)$
           DEFAULT_BUMP: patch
 
-      - name: Update manifest version
+      - name: Update package version
         run: |
           new_version=$(echo "${{ steps.tag_version.outputs.new_tag }}" | sed 's/^v//')
-          jq --arg version "$new_version" '.version = $version' public/base.manifest.json > public/base.manifest.json.tmp && mv public/base.manifest.json.tmp public/base.manifest.json
+          jq --arg version "$new_version" '.version = $version' package.json > package.json.tmp && mv package.json.tmp package.json
 
-      - name: Commit manifest changes
+      - name: Commit package changes
         uses: stefanzweifel/git-auto-commit-action@v6
         with:
-          commit_message: 'ci: Bump manifest version to ${{ steps.tag_version.outputs.new_tag }}'
-          file_pattern: public/base.manifest.json
+          commit_message: 'ci: Bump package version to ${{ steps.tag_version.outputs.new_tag }}'
+          file_pattern: package.json
       - name: Tag branch
         run: |
           git config --global user.name "github-actions[bot]"

@@ -1,6 +1,6 @@
 {
   "name": "hackertab.dev",
-  "version": "1.1.0",
+  "version": "1.26.13",
   "private": false,
   "dependencies": {
     "@amplitude/analytics-browser": "^1.5.5",

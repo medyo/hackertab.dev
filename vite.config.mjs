@@ -13,9 +13,8 @@ export default defineConfig(({ mode }) => {
   const isDev = mode === 'development'
   const buildTarget = env.VITE_BUILD_TARGET || 'web'
   const buildPlatform = env.VITE_BUILD_PLATFORM
-  const manifestPath = path.resolve(__dirname, 'public', 'base.manifest.json')
-  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'))
-  const appVersion = manifest.version || '0.0.0'
+  const packagePath = path.resolve(__dirname, 'package.json')
+  const { version: appVersion } = JSON.parse(fs.readFileSync(packagePath, 'utf-8'))
   const canUploadSourceMaps = !isDev && Boolean(env.SENTRY_AUTH_TOKEN)
   if (!env.VITE_API_URL) {
     throw new Error('VITE_API_URL is not defined, create an .env file with this variable')
