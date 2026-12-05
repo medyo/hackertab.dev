@@ -9,11 +9,13 @@ type ConfigurationWrapperProps = {
 type RemoteConfigStatus = {
   isLoading: boolean
   isError: boolean
+  retry: () => void
 }
 
 const RemoteConfigStatusContext = createContext<RemoteConfigStatus>({
   isLoading: true,
   isError: false,
+  retry: () => undefined,
 })
 
 export const useRemoteConfigStatus = () => useContext(RemoteConfigStatusContext)
@@ -26,6 +28,7 @@ export const ConfigurationWrapper = ({ children }: ConfigurationWrapperProps) =>
     isLoading,
     isError,
     data: remoteConfig,
+    refetch,
   } = useGetRemoteConfig({
     config: {
       staleTime: 3600000, //1 Hour
@@ -44,6 +47,9 @@ export const ConfigurationWrapper = ({ children }: ConfigurationWrapperProps) =>
       value={{
         isLoading: !hasRemoteConfig && isLoading,
         isError: !hasRemoteConfig && isError,
+        retry: () => {
+          void refetch()
+        },
       }}
     >
       {children}
