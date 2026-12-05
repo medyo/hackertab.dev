@@ -48,7 +48,12 @@ export function RedditCard(props: CardPropsType) {
     <Card
       ref={ref}
       titleComponent={
-        <MemoizedCardHeader label={meta.label} fallbackTag={GLOBAL_TAG} selectedTag={selectedTag} />
+        <MemoizedCardHeader
+          source={meta.value}
+          label={meta.label}
+          fallbackTag={GLOBAL_TAG}
+          selectedTag={selectedTag}
+        />
       }
       {...props}
       settingsComponent={

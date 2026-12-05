@@ -44,7 +44,12 @@ export function ConferencesCard(props: CardPropsType) {
       ref={ref}
       {...props}
       titleComponent={
-        <MemoizedCardHeader label={meta.label} fallbackTag={GLOBAL_TAG} selectedTag={selectedTag} />
+        <MemoizedCardHeader
+          source={meta.value}
+          label={meta.label}
+          fallbackTag={GLOBAL_TAG}
+          selectedTag={selectedTag}
+        />
       }
       settingsComponent={
         <MemoizedCardSettings

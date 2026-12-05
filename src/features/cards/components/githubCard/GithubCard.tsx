@@ -10,6 +10,7 @@ import { useGetGithubRepos } from '../../api/getGithubRepos'
 import { useLazyListLoad } from '../../hooks/useLazyListLoad'
 import { useSelectedTags } from '../../hooks/useSelectedTags'
 import { CardHeaderPill } from '../CardHeaderPill'
+import { CardLanguagePill } from '../CardLanguagePill'
 import { CARD_MENU_ITEM_CLASS, MemoizedCardSettings } from '../CardSettings'
 import RepoItem from './RepoItem'
 
@@ -55,11 +56,18 @@ export function GithubCard(props: CardPropsType) {
   const headerTitle = useMemo(() => {
     return (
       <>
-        Github <CardHeaderPill>{selectedTag.label}</CardHeaderPill>{' '}
-        <CardHeaderPill>{selectedDateRange.label.toLowerCase()}</CardHeaderPill>
+        Github <CardLanguagePill source={meta.value} fallbackTag={GLOBAL_TAG} selectedTag={selectedTag} />{' '}
+        <CardHeaderPill
+          label="Change GitHub date range"
+          options={dateRanges}
+          value={selectedDateRange.value}
+          onSelect={(dateRange) => setCardSettings(meta.value, { ...cardSettings, dateRange })}
+        >
+          {selectedDateRange.label.toLowerCase()}
+        </CardHeaderPill>
       </>
     )
-  }, [selectedTag, selectedDateRange])
+  }, [selectedTag, selectedDateRange, meta.value, cardSettings, setCardSettings])
 
   return (
     <Card

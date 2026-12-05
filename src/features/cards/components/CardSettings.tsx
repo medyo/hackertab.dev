@@ -14,6 +14,7 @@ import { ref } from 'src/config'
 import { useUserPreferences } from 'src/stores/preferences'
 import { useShallow } from 'zustand/shallow'
 import { MY_LANGUAGES_OPTION } from '../config'
+import { useCardLanguageOptions } from '../hooks/useCardLanguageOptions'
 
 type SortOption = { label: string; value: string; icon?: React.ReactNode }
 
@@ -47,10 +48,9 @@ const CardSettings = ({
   customStartMenuItems,
   sortOptions,
 }: CardSettingsProps) => {
-  const { userSelectedTags, openLinksNewTab, removeCard, setCardSettings, cardSettings } =
+  const { openLinksNewTab, removeCard, setCardSettings, cardSettings } =
     useUserPreferences(
       useShallow((state) => ({
-        userSelectedTags: state.userSelectedTags,
         openLinksNewTab: state.openLinksNewTab,
         removeCard: state.removeCard,
         setCardSettings: state.setCardSettings,
@@ -58,13 +58,7 @@ const CardSettings = ({
       }))
     )
 
-  const userTagsMemo = useMemo(() => {
-    const tags = [...userSelectedTags]
-      .sort((a, b) => a.label.localeCompare(b.label))
-      .concat(globalTag ? [globalTag] : [])
-      .concat(MY_LANGUAGES_OPTION)
-    return tags
-  }, [userSelectedTags, globalTag])
+  const userTagsMemo = useCardLanguageOptions(globalTag)
 
   const resolvedSortOptions = useMemo(() => {
     return typeof sortOptions === 'function'
