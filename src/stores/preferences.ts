@@ -1,3 +1,4 @@
+import { AI_PROMPT_ENGINES } from 'src/config/SearchEngines'
 import { Tag } from 'src/features/remoteConfig'
 import localStateStore from 'src/utils/LocalStateStorage'
 import { capitalize } from 'src/utils/String'
@@ -127,6 +128,15 @@ export const useUserPreferences = create(
       setUserCustomCards: (cards: SupportedCardType[]) => set({ userCustomCards: cards }),
       updateCardOrder: (prevIndex: number, newIndex: number) =>
         set((state) => {
+          if (
+            prevIndex < 0 ||
+            newIndex < 0 ||
+            prevIndex >= state.cards.length ||
+            newIndex >= state.cards.length
+          ) {
+            return state
+          }
+
           const updated = [...state.cards]
           const [movedItem] = updated.splice(prevIndex, 1)
           updated.splice(newIndex, 0, movedItem)
@@ -161,15 +171,27 @@ export const useUserPreferences = create(
         }),
       removeSearchEngine: (engine: string) =>
         set((state) => {
+          const removedEngine = state.promptEngines.find(
+            (searchEngine) => searchEngine.url === engine
+          )
+          const promptEngines = state.promptEngines.filter(
+            (searchEngine) => searchEngine.url !== engine
+          )
           return {
-            promptEngines: state.promptEngines.filter((se) => se.url !== engine),
+            promptEngines,
+            promptEngine:
+              removedEngine?.label.toLowerCase() === state.promptEngine.toLowerCase()
+                ? AI_PROMPT_ENGINES[0].label
+                : state.promptEngine,
           }
         }),
       setShowReadPosts: (value) => set({ showReadPosts: value }),
       removeCard: (cardName: string) =>
         set((state) => {
           return {
-            cards: state.cards.filter((card) => card.name !== cardName),
+            cards: state.cards
+              .filter((card) => card.name !== cardName)
+              .map((card, index) => ({ ...card, id: index })),
           }
         }),
       followTag: (tag: Tag) =>
@@ -198,7 +220,11 @@ export const useUserPreferences = create(
           UserPreferencesStoreActions
 
         if (version === 0) {
-          const previousTags = state.userSelectedTags as unknown as string[]
+          const previousTags = Array.isArray(state.userSelectedTags)
+            ? (state.userSelectedTags as unknown[]).filter(
+                (tag): tag is string => typeof tag === 'string'
+              )
+            : []
 
           const MAP_OLD_TAGS: Record<string, string> = {
             'artificial-intelligence': 'artificial intelligence',
