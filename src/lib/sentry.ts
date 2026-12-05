@@ -6,12 +6,13 @@ export const initSentry = () => {
   Sentry.init({
     dsn: SENTRY_DSN,
     release: __SENTRY_RELEASE__,
-    sendDefaultPii: true,
+    sendDefaultPii: false,
     enabled: !isDevelopment(),
     integrations: [
       Sentry.replayIntegration({
-        maskAllText: false,
-        blockAllMedia: false,
+        maskAllText: true,
+        maskAllInputs: true,
+        blockAllMedia: true,
       }),
     ],
     replaysSessionSampleRate: 0.01,
