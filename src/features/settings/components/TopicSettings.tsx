@@ -71,7 +71,6 @@ export const TopicSettings = () => {
 
   return (
     <SettingsContentLayout
-      bodyClassName="mb-20 pb-6"
       title="Followed Topics"
       description={`Your feed will be tailored by following the technologies you are interested in.`}
     >
