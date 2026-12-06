@@ -39,6 +39,7 @@ const { NewsletterCard } = lazyImport(() => import('src/features/cards'), 'Newsl
 export const SUPPORTED_CARDS: SupportedCardType[] = [
   {
     value: 'docker',
+    category: 'company-blogs',
     analyticsTag: 'docker',
     label: 'Docker Blog',
     component: GenericArticleCard,
@@ -48,6 +49,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
   },
   {
     value: 'apple',
+    category: 'company-blogs',
     analyticsTag: 'apple',
     label: 'Apple Developer News',
     component: GenericArticleCard,
@@ -57,6 +59,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
   },
   {
     value: 'datadog',
+    category: 'company-blogs',
     analyticsTag: 'datadog',
     label: 'Datadog Blog',
     component: GenericArticleCard,
@@ -66,6 +69,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
   },
   {
     value: 'meta',
+    category: 'company-blogs',
     analyticsTag: 'meta',
     label: 'Meta Engineering',
     component: GenericArticleCard,
@@ -75,6 +79,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
   },
   {
     value: 'logrocket',
+    category: 'company-blogs',
     analyticsTag: 'logrocket',
     label: 'LogRocket Blog',
     component: GenericArticleCard,
@@ -84,6 +89,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
   },
   {
     value: 'netflix',
+    category: 'company-blogs',
     analyticsTag: 'netflix',
     label: 'Netflix Tech Blog',
     component: GenericArticleCard,
@@ -93,6 +99,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
   },
   {
     value: 'sentry',
+    category: 'company-blogs',
     analyticsTag: 'sentry',
     label: 'Sentry Blog',
     component: GenericArticleCard,
@@ -102,6 +109,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
   },
   {
     value: 'androidweekly',
+    category: 'newsletters',
     analyticsTag: 'androidweekly',
     label: 'Android Weekly',
     component: NewsletterCard,
@@ -111,6 +119,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
   },
   {
     value: 'weeklytf',
+    category: 'newsletters',
     analyticsTag: 'weeklytf',
     label: 'weekly.tf',
     component: NewsletterCard,
@@ -120,6 +129,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
   },
   {
     value: 'thisweekinreact',
+    category: 'newsletters',
     analyticsTag: 'thisweekinreact',
     label: 'This Week In React',
     component: NewsletterCard,
@@ -129,6 +139,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
   },
   {
     value: 'cloudflare',
+    category: 'company-blogs',
     analyticsTag: 'cloudflare',
     label: 'Cloudflare Blog',
     component: GenericArticleCard,

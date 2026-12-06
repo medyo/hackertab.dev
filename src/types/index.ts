@@ -105,6 +105,7 @@ export type Conference = BaseEntry & {
 
 export type SupportedCardType = {
   value: string
+  category?: 'platforms' | 'company-blogs' | 'newsletters'
   analyticsTag: string
   label: string
   link?: string
