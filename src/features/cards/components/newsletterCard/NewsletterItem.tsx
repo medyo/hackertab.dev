@@ -42,6 +42,11 @@ export const NewsletterItem = ({ item, analyticsTag }: BaseItemPropsType<Article
           <CardLink link={item.url} analyticsAttributes={analyticsAttributes}>
             <div>{item.title}</div>
           </CardLink>
+          {item.description?.trim() && (
+            <CardMetaContainer as="p" layout="block">
+              {item.description}
+            </CardMetaContainer>
+          )}
           <CardMetaContainer>
             <CardMetaItem noWrap icon={contentType.icon}>
               {contentType.label}
