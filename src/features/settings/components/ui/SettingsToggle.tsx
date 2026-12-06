@@ -14,7 +14,7 @@ export const SettingsToggle = ({ checked, onChange, ariaLabel }: SettingsToggleP
       aria-checked={checked}
       aria-label={ariaLabel}
       className={clsx(
-        'relative inline-flex h-6 w-11 items-center rounded-full border-0 p-0 outline-none transition-colors',
+        'relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full border-0 p-0 outline-none transition-colors',
         checked ? 'bg-primary' : 'bg-card-divider'
       )}
       onClick={() => onChange(!checked)}>
