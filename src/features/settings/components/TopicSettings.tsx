@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AiFillMobile } from 'react-icons/ai'
 import { BsChevronDown, BsChevronUp, BsFillGearFill, BsFillShieldLockFill } from 'react-icons/bs'
-import { FaDatabase, FaPaintBrush, FaRobot, FaServer } from 'react-icons/fa'
+import { FaDatabase, FaGithub, FaPaintBrush, FaRobot, FaServer } from 'react-icons/fa'
 import { IoMdSearch } from 'react-icons/io'
 import { RiDeviceFill } from 'react-icons/ri'
 import { SiBnbchain } from 'react-icons/si'
 import BeatLoader from 'react-spinners/BeatLoader'
-import { ChipsSet, SearchBar } from 'src/components/Elements'
+import { Button, ChipsSet, SearchBar } from 'src/components/Elements'
+import { showToast } from 'src/components/Elements/Toast'
 import { SettingsContentLayout } from 'src/components/Layout/SettingsContentLayout/SettingsContentLayout'
 import { repository } from 'src/config'
 import { Tag, useRemoteConfigStatus, useRemoteConfigStore } from 'src/features/remoteConfig'
@@ -33,6 +34,9 @@ export const TopicSettings = () => {
   const { isLoading: isRemoteConfigLoading, isError: isRemoteConfigError } = useRemoteConfigStatus()
 
   const [searchKeyword, setSearchKeyword] = useState<string>('')
+  const suggestionIssueUrl = `${repository}/issues/new?title=${encodeURIComponent(
+    `Please add the following missing technology${searchKeyword.trim() ? `: ${searchKeyword.trim()}` : ''}`
+  )}`
   const filteredTags = useMemo(() => {
     if (searchKeyword.trim() === '') {
       return tags
@@ -73,7 +77,20 @@ export const TopicSettings = () => {
     <SettingsContentLayout
       title="Followed Topics"
       description={`Your feed will be tailored by following the technologies you are interested in.`}
-    >
+      actions={
+        <Button
+          startIcon={<FaGithub />}
+          className="shrink-0 whitespace-nowrap"
+          onClick={() =>
+            window.open(
+              suggestionIssueUrl,
+              '_blank',
+              'noopener,noreferrer'
+            )
+          }>
+          Suggest a new topic
+        </Button>
+      }>
       {userSelectedTags.length > 0 ? (
         <ChipsSet
           canSelectMultiple={true}
@@ -82,14 +99,17 @@ export const TopicSettings = () => {
           onRemove={(option) => {
             unfollowTag(option as Tag)
             trackLanguageRemove(option.value)
+            showToast(`Unfollowed ${option.label}`, { variant: 'info' })
           }}
           onChange={(changes) => {
             if (changes.action == 'ADD') {
               followTag(changes.option as Tag)
               trackLanguageAdd(changes.option.value)
+              showToast(`Following ${changes.option.label}`, { variant: 'success' })
             } else {
               unfollowTag(changes.option as Tag)
               trackLanguageRemove(changes.option.value)
+              showToast(`Unfollowed ${changes.option.label}`, { variant: 'info' })
             }
           }}
         />
@@ -137,10 +157,10 @@ export const TopicSettings = () => {
                   <br />
                   If you think this technology is missing, feel free to{' '}
                   <a
-                    href={`${repository}/issues/new?title=[${searchKeyword}] New technology`}
+                    href={suggestionIssueUrl}
                     target="_blank"
-                    className="font-bold underline underline-offset-2"
-                  >
+                    rel="noopener noreferrer"
+                    className="font-bold underline underline-offset-2">
                     open an issue
                   </a>{' '}
                   to suggest it.
@@ -157,8 +177,7 @@ export const TopicSettings = () => {
                           ? expandedCategories.filter((c) => c !== category)
                           : [...expandedCategories, category]
                       )
-                    }
-                  >
+                    }>
                     <span className="inline-flex items-center text-base">
                       {CATEGORY_TO_ICON[category.toLowerCase()]}
                     </span>
@@ -187,9 +206,11 @@ export const TopicSettings = () => {
                         if (changes.action == 'ADD') {
                           followTag(changes.option as Tag)
                           trackLanguageAdd(changes.option.value)
+                          showToast(`Following ${changes.option.label}`, { variant: 'success' })
                         } else {
                           unfollowTag(changes.option as Tag)
                           trackLanguageRemove(changes.option.value)
+                          showToast(`Unfollowed ${changes.option.label}`, { variant: 'info' })
                         }
                       }}
                     />
