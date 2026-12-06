@@ -36,14 +36,13 @@ export function NewsletterCard(props: CardPropsType) {
           showDateRangeFilter={false}
         />
       }
-      {...props}
-    >
+      {...props}>
       <ListPostComponent
         error={error}
         items={data}
         isLoading={isLoading}
         renderItem={renderItem}
-        limit={50}
+        limit={72}
       />
     </Card>
   )
