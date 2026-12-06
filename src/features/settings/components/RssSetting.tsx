@@ -6,11 +6,16 @@ import { isValidURL } from 'src/utils/UrlUtils'
 
 import { BsRssFill } from 'react-icons/bs'
 import { Button } from 'src/components/Elements'
+import { showToast } from 'src/components/Elements/Toast'
 import { useUserPreferences } from 'src/stores/preferences'
 import { SupportedCardType } from 'src/types'
 import { SettingsField, SettingsFormRow, SettingsHint, SettingsTextInput } from './ui'
 
-export const RssSetting = () => {
+type RssSettingProps = {
+  onAdded?: () => void
+}
+
+export const RssSetting = ({ onAdded }: RssSettingProps) => {
   const { cards, setCards, userCustomCards, setUserCustomCards } = useUserPreferences()
   const [rssUrl, setRssUrl] = useState<string | undefined>()
   const [RssInputFeedback, setRssInputFeedback] = useState<string | undefined>()
@@ -53,11 +58,13 @@ export const RssSetting = () => {
         { id: cards.length, name: customCard.value, type: customCard.type },
       ]
       setCards(newCards)
+      showToast(`${customCard.label} added to your sources`, { variant: 'success' })
       //setSelectedCards(newCards)
       identifyUserCards(newCards.map((card) => card.name))
       trackRssSourceAdd(customCard.value)
       setRssUrl('')
       setRssInputFeedback('RSS Feed Added')
+      onAdded?.()
     } catch (_) {
       setRssInputFeedback('Error occured. Please check and try again')
     } finally {
