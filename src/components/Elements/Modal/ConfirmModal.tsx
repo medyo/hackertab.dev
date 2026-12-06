@@ -25,8 +25,8 @@ export const ConfirmModal = ({
         icon: undefined,
       }}
       className="md:max-w-sm md:overflow-y-hidden">
-      <div className="flex flex-col">
-        <p className="text-base">{description}</p>
+      <div className="flex flex-col gap-6">
+        <p className="m-0 text-base leading-relaxed">{description}</p>
         <div className="ml-auto flex flex-row gap-2.5">
           <Button onClick={onClose} size="medium">
             Cancel

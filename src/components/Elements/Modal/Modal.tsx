@@ -26,20 +26,21 @@ export const Modal = ({ showModal, className, header, onClose, children }: Modal
       overlayClassName={MODAL_OVERLAY_CLASS}
     >
       <div>
-        <header className="relative mb-4 flex items-center justify-between">
+        <header className="mb-4 flex items-start justify-between gap-4">
           <h1
             className={clsx(
-              'inline-flex w-full items-center gap-2 text-xl text-text-primary',
+              'm-0 flex min-w-0 flex-1 items-start gap-2 text-xl text-text-primary',
               header.className
             )}
           >
-            {header.icon}
-            {header.title}
+            {header.icon && <span className="inline-flex shrink-0 pt-1">{header.icon}</span>}
+            <span className="min-w-0 [overflow-wrap:anywhere]">{header.title}</span>
           </h1>
           <button
-            className="absolute right-0 top-0 flex cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-text-primary hover:opacity-70"
+            type="button"
+            className="-mr-2 -mt-2 inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-text-primary hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
             onClick={() => onClose()}
-            aria-label="Close share modal"
+            aria-label="Close dialog"
           >
             <VscClose size="24" />
           </button>
