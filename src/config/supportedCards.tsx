@@ -1,7 +1,21 @@
 import { CgIndieHackers } from 'react-icons/cg'
 import { FaDev, FaFreeCodeCamp, FaMediumM, FaReddit } from 'react-icons/fa'
 import { HiSparkles, HiTicket } from 'react-icons/hi'
-import { SiGithub, SiProducthunt, SiYcombinator } from 'react-icons/si'
+import {
+  SiAndroid,
+  SiApple,
+  SiCloudflare,
+  SiDatadog,
+  SiDocker,
+  SiGithub,
+  SiMeta,
+  SiNetflix,
+  SiProducthunt,
+  SiReact,
+  SiSentry,
+  SiTerraform,
+  SiYcombinator,
+} from 'react-icons/si'
 import HackernoonIcon from 'src/assets/icon_hackernoon.jpeg'
 import HashNodeIcon from 'src/assets/icon_hashnode.png'
 import LobstersIcon from 'src/assets/icon_lobsters.png'
@@ -19,9 +33,109 @@ const { IndiehackersCard } = lazyImport(() => import('src/features/cards'), 'Ind
 const { LobstersCard } = lazyImport(() => import('src/features/cards'), 'LobstersCard')
 const { ProductHuntCard } = lazyImport(() => import('src/features/cards'), 'ProductHuntCard')
 const { RedditCard } = lazyImport(() => import('src/features/cards'), 'RedditCard')
-const { HackernoonCard } = lazyImport(() => import('src/features/cards'), 'HackernoonCard')
+const { GenericArticleCard } = lazyImport(() => import('src/features/cards'), 'GenericArticleCard')
+const { NewsletterCard } = lazyImport(() => import('src/features/cards'), 'NewsletterCard')
 
 export const SUPPORTED_CARDS: SupportedCardType[] = [
+  {
+    value: 'docker',
+    analyticsTag: 'docker',
+    label: 'Docker Blog',
+    component: GenericArticleCard,
+    icon: <SiDocker color="#2496ED" />,
+    link: 'https://www.docker.com/blog/',
+    type: 'supported',
+  },
+  {
+    value: 'apple',
+    analyticsTag: 'apple',
+    label: 'Apple Developer News',
+    component: GenericArticleCard,
+    icon: <SiApple className="text-source-icon" />,
+    link: 'https://developer.apple.com/news/',
+    type: 'supported',
+  },
+  {
+    value: 'datadog',
+    analyticsTag: 'datadog',
+    label: 'Datadog Blog',
+    component: GenericArticleCard,
+    icon: <SiDatadog color="#632CA6" />,
+    link: 'https://www.datadoghq.com/blog/',
+    type: 'supported',
+  },
+  {
+    value: 'meta',
+    analyticsTag: 'meta',
+    label: 'Meta Engineering',
+    component: GenericArticleCard,
+    icon: <SiMeta color="#0866FF" />,
+    link: 'https://engineering.fb.com/',
+    type: 'supported',
+  },
+  {
+    value: 'logrocket',
+    analyticsTag: 'logrocket',
+    label: 'LogRocket Blog',
+    component: GenericArticleCard,
+    icon: <img alt="LogRocket" src="https://logrocket.com/favicon.ico" />,
+    link: 'https://blog.logrocket.com/',
+    type: 'supported',
+  },
+  {
+    value: 'netflix',
+    analyticsTag: 'netflix',
+    label: 'Netflix Tech Blog',
+    component: GenericArticleCard,
+    icon: <SiNetflix color="#E50914" />,
+    link: 'https://netflixtechblog.com/',
+    type: 'supported',
+  },
+  {
+    value: 'sentry',
+    analyticsTag: 'sentry',
+    label: 'Sentry Blog',
+    component: GenericArticleCard,
+    icon: <SiSentry className="text-source-icon" />,
+    link: 'https://blog.sentry.io/',
+    type: 'supported',
+  },
+  {
+    value: 'androidweekly',
+    analyticsTag: 'androidweekly',
+    label: 'Android Weekly',
+    component: NewsletterCard,
+    icon: <SiAndroid color="#3DDC84" />,
+    link: 'https://androidweekly.net/',
+    type: 'supported',
+  },
+  {
+    value: 'weeklytf',
+    analyticsTag: 'weeklytf',
+    label: 'weekly.tf',
+    component: NewsletterCard,
+    icon: <SiTerraform color="#0EB056" />,
+    link: 'https://weekly.tf/',
+    type: 'supported',
+  },
+  {
+    value: 'thisweekinreact',
+    analyticsTag: 'thisweekinreact',
+    label: 'This Week In React',
+    component: NewsletterCard,
+    icon: <SiReact color="#61DAFB" />,
+    link: 'https://thisweekinreact.com/',
+    type: 'supported',
+  },
+  {
+    value: 'cloudflare',
+    analyticsTag: 'cloudflare',
+    label: 'Cloudflare Blog',
+    component: GenericArticleCard,
+    icon: <SiCloudflare color="#F38020" />,
+    link: 'https://blog.cloudflare.com/',
+    type: 'supported',
+  },
   {
     value: 'github',
     analyticsTag: 'github',
@@ -134,7 +248,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
     value: 'hackernoon',
     analyticsTag: 'hackernoon',
     label: 'Hackernoon',
-    component: HackernoonCard,
+    component: GenericArticleCard,
     icon: <img alt="hackernoon" src={HackernoonIcon} />,
     link: 'https://hackernoon.com/',
     type: 'supported',

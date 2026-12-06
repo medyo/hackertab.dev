@@ -14,6 +14,7 @@ import { format } from 'timeago.js'
 const ArticleItem = (props: BaseItemPropsType<Article>) => {
   const { item, selectedTag, analyticsTag } = props
   const { listingMode } = useUserPreferences()
+
   return (
     <CardItemWithActions
       source={analyticsTag}
@@ -28,13 +29,16 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
               [Attributes.LINK]: item.url,
               [Attributes.SOURCE]: analyticsTag,
               [Attributes.LANGUAGE]: selectedTag?.value,
-            }}>
+            }}
+          >
             <div>{item.title}</div>
           </CardLink>
           {listingMode === 'normal' && (
             <>
               <CardMetaContainer as="p" layout="block">
-                <CardMetaItem icon={<MdAccessTime />}>{format(new Date(item.published_at))}</CardMetaItem>
+                <CardMetaItem icon={<MdAccessTime />}>
+                  {format(new Date(item.published_at))}
+                </CardMetaItem>
               </CardMetaContainer>
               <CardMetaContainer as="p">
                 <ColoredLanguagesBadge languages={item.tags.slice(0, 4)} />

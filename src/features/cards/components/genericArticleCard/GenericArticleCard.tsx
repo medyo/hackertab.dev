@@ -11,7 +11,7 @@ import ArticleItem from './ArticleItem'
 
 const GLOBAL_TAG = { label: 'Global', value: '' }
 
-export function HackernoonCard(props: CardPropsType) {
+export function GenericArticleCard(props: CardPropsType) {
   const { meta } = props
   const { ref, isVisible } = useLazyListLoad()
   const {
@@ -24,7 +24,7 @@ export function HackernoonCard(props: CardPropsType) {
   })
 
   const { data, error, isLoading } = useGetSourceArticles({
-    source: 'hackernoon',
+    source: meta.value,
     tags: queryTags,
     config: {
       enabled: isVisible,
@@ -32,8 +32,15 @@ export function HackernoonCard(props: CardPropsType) {
   })
 
   const renderItem = useCallback(
-    (item: Article) => <ArticleItem item={item} key={item.id} analyticsTag={meta.analyticsTag} />,
-    [meta.analyticsTag]
+    (item: Article) => (
+      <ArticleItem
+        item={item}
+        key={item.id}
+        analyticsTag={meta.analyticsTag}
+        selectedTag={selectedTag}
+      />
+    ),
+    [meta.analyticsTag, selectedTag]
   )
 
   return (
@@ -57,7 +64,8 @@ export function HackernoonCard(props: CardPropsType) {
           showDateRangeFilter={false}
         />
       }
-      {...props}>
+      {...props}
+    >
       <ListPostComponent
         sortBy={sortBy as keyof Article}
         error={error}
