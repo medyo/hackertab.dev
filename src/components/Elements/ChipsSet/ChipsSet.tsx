@@ -41,15 +41,16 @@ const Chip = ({ option, onSelect, onRemove, active = false, isAlternativeColor }
   return (
     <div
       className={clsx(
-        'flex cursor-pointer items-center justify-between gap-2 rounded-full border border-transparent px-3 py-1.5 font-medium',
+        'flex items-stretch justify-between rounded-full border border-transparent font-medium',
         'hover:brightness-95',
         chipBackgroundClass
       )}>
       <button
         type="button"
         className={clsx(
-          'flex cursor-pointer items-center gap-2 border-0 bg-transparent text-base font-medium leading-none [font-family:inherit]',
+          'flex flex-1 cursor-pointer items-center gap-2 rounded-full border-0 bg-transparent px-3 py-1.5 text-base font-medium leading-none [font-family:inherit]',
           {
+            'pr-0': option.removeable && onRemove,
             [activeTextClass]: active,
             [inactiveTextClass]: !active,
           }
@@ -67,7 +68,7 @@ const Chip = ({ option, onSelect, onRemove, active = false, isAlternativeColor }
           type="button"
           aria-label={`Remove ${option.label}`}
           title={`Remove ${option.label}`}
-          className="ml-auto inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0"
+          className="ml-auto inline-flex cursor-pointer items-center justify-center rounded-r-full border-0 bg-transparent py-1.5 pl-2 pr-3"
           onClick={() => onRemove(option)}>
           <IoIosClose
             className={clsx('size-4', {
