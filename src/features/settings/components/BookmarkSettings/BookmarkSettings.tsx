@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { BiBookmarkMinus } from 'react-icons/bi'
 import { RiFileDownloadFill, RiFileUploadFill } from 'react-icons/ri'
-import toast from 'react-simple-toasts'
+import { showToast } from 'src/components/Elements/Toast'
 import { Button, CardLink, CircleButton } from 'src/components/Elements'
 import { SettingsContentLayout } from 'src/components/Layout/SettingsContentLayout'
 import { SUPPORTED_CARDS } from 'src/config/supportedCards'
@@ -32,8 +32,8 @@ export const BookmarkItem = ({ item, appendRef = false }: BookmarkItemProps) => 
   const unBookmark = () => {
     unbookmarkPost(item)
     trackLinkUnBookmark(analyticsAttrs)
-    toast('Link removed from the bookmarks', {
-      className: 'rounded-[10px] bg-card-bg px-5 py-2.5 text-text-primary',
+    showToast('Link removed from the bookmarks', {
+      variant: 'info',
     })
   }
   return (
@@ -119,12 +119,12 @@ export const BookmarkSettings = () => {
           }
 
           initState({ userBookmarks: [...userBookmarks, ...validatedData] })
-          toast('Your bookmarks have been successfully imported', {
-            className: 'rounded-[10px] bg-card-bg px-5 py-2.5 text-text-primary',
+          showToast('Your bookmarks have been successfully imported', {
+            variant: 'success',
           })
         } catch {
-          toast('Could not import this bookmarks file', {
-            className: 'rounded-[10px] bg-card-bg px-5 py-2.5 text-text-primary',
+          showToast('Could not import this bookmarks file', {
+            variant: 'error',
           })
         } finally {
           event.target.value = ''

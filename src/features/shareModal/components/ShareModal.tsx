@@ -16,7 +16,7 @@ import {
   WhatsappIcon,
   WhatsappShareButton,
 } from 'react-share'
-import toast from 'react-simple-toasts'
+import { showToast } from 'src/components/Elements/Toast'
 import { Button, MODAL_OVERLAY_CLASS, MODAL_SCREEN_CONTENT_CLASS } from 'src/components/Elements'
 import { twitterHandle } from 'src/config'
 import { trackLinkCopy, trackLinkShare } from 'src/lib/analytics'
@@ -61,8 +61,8 @@ export const ShareModal = ({ showModal, closeModal, shareData }: ShareModalProps
     trackLinkCopy({
       ...shareData,
     })
-    toast('Link copied to clipboard', {
-      className: 'rounded-[10px] bg-card-bg px-5 py-2.5 text-text-primary',
+    showToast('Link copied to clipboard', {
+      variant: 'success',
     })
   }
 

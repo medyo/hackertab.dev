@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import toast from 'react-simple-toasts'
+import { showToast } from 'src/components/Elements/Toast'
 import { Button, ConfirmModal } from 'src/components/Elements'
 import { useAuth } from 'src/features/auth'
 import { useDeleteAccount } from 'src/features/auth/api/deleteAccount'
@@ -23,13 +23,13 @@ export const DeleteAccount = () => {
       .then(() => {
         logout()
         trackUserDelete()
-        toast('Account deleted successfully', {
-          className: 'rounded-[10px] bg-[#52c41a] px-5 py-2.5 text-white',
+        showToast('Account deleted successfully', {
+          variant: 'success',
         })
       })
       .catch(() => {
-        toast('Failed to delete account', {
-          className: 'rounded-[10px] bg-card-bg px-5 py-2.5 text-text-primary',
+        showToast('Failed to delete account', {
+          variant: 'error',
         })
       })
   }

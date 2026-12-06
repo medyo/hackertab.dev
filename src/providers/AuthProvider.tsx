@@ -6,7 +6,7 @@ import {
 } from 'firebase/auth/web-extension'
 import { useCallback, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import toast from 'react-simple-toasts'
+import { showToast } from 'src/components/Elements/Toast'
 import { useAuth } from 'src/features/auth'
 import { OAUTH_ERRORS } from 'src/features/auth/constants'
 import { firebaseAuth } from 'src/lib/firebase'
@@ -60,8 +60,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
           providerId: authProvider.providerId,
         })
         if (user.displayName) {
-          toast(`Welcome, ${user.displayName}`, {
-            className: 'rounded-[10px] bg-[#52c41a] px-5 py-2.5 text-white',
+          showToast(`Welcome, ${user.displayName}`, {
+            variant: 'success',
           })
         }
         closeAuthModal()
@@ -165,8 +165,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const unsubscribe = firebaseAuth.onAuthStateChanged(async (fbUser) => {
       if (!fbUser) {
         if (isConnected) {
-          toast('Session expired, please reconnect', {
-            className: 'rounded-[10px] bg-[#ff4d4f] px-5 py-2.5 text-white',
+          showToast('Session expired, please reconnect', {
+            variant: 'warning',
           })
 
           Sentry.withScope((scope) => {
