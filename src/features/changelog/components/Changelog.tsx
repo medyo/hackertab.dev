@@ -12,7 +12,7 @@ import { useGetVersions } from '../api/getVersions'
 import { useChangelogStore } from '../stores/changelog'
 import { isVersionLowerOrEqual } from '../utils/semver'
 
-const ReactMarkdown = lazy(() => import('react-markdown'))
+const ChangelogMarkdown = lazy(() => import('./ChangelogMarkdown'))
 
 export const Changelog = () => {
   const tooltipId = 'tl-1'
@@ -55,13 +55,10 @@ export const Changelog = () => {
         <div key={item.name}>
           <div className="flex items-center justify-between !px-4 !pb-1 !pt-4">
             <a
-              href="/#"
-              className="cursor-pointer rounded-full bg-tooltip-accent px-2 py-0.5 text-sm font-bold text-white no-underline"
-              onClick={(event) => {
-                event.preventDefault()
-                const url = getSafeHttpUrl(item.html_url)
-                if (url) window.open(url, '_blank', 'noopener,noreferrer')
-              }}
+              href={getSafeHttpUrl(item.html_url) || undefined}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cursor-pointer rounded-full bg-[var(--tooltip-accent-color)] px-2 py-0.5 text-sm font-bold text-white no-underline"
             >
               {item.name}
             </a>
@@ -69,7 +66,7 @@ export const Changelog = () => {
           </div>
           <div className="!px-4 text-[110%] leading-[26px] border-b border-[var(--tooltip-divider-color)]">
             <Suspense fallback={null}>
-              <ReactMarkdown>{item.body}</ReactMarkdown>
+              <ChangelogMarkdown>{item.body}</ChangelogMarkdown>
             </Suspense>
           </div>
         </div>
@@ -93,7 +90,10 @@ export const Changelog = () => {
           className="!pointer-events-auto !w-[360px] !bg-[var(--tooltip-background-color)] !p-0 !text-[var(--tooltip-text-color)] !opacity-100 shadow-[0_4px_10px_var(--tooltip-shadow-color)]"
           globalEventOff="click"
         >
-          <div className="app-scrollbar max-h-[400px] min-h-60 overflow-x-hidden overflow-y-auto overscroll-contain bg-[var(--tooltip-background-color)]">
+          <div
+            className="app-scrollbar max-h-[400px] min-h-60 overflow-x-hidden overflow-y-auto overscroll-contain bg-[var(--tooltip-background-color)]"
+            onClick={(event) => event.stopPropagation()}
+          >
             {isLoading ? (
               <div className="flex min-h-60 items-center justify-center">
                 <BeatLoader color={'#A9B2BD'} loading={isLoading} size={15} />
@@ -112,7 +112,7 @@ export const Changelog = () => {
         aria-label="Open changelog"
         className={clsx(
           'relative -left-1.5 -top-2.5 hidden h-5 w-auto cursor-pointer items-center justify-center rounded-full bg-gray-500 px-1 text-center text-xs lowercase text-white md:inline-flex',
-          !isChangelogRead() && 'bg-tooltip-accent'
+          !isChangelogRead() && 'bg-[var(--tooltip-accent-color)]'
         )}
         data-for={tooltipId}
         data-tip

@@ -1,0 +1,53 @@
+.changelog-markdown {
+  color: var(--tooltip-text-color);
+  overflow-wrap: anywhere;
+}
+
+.changelog-markdown p {
+  margin: 0.75rem 0;
+  white-space: pre-line;
+}
+
+.changelog-markdown ul,
+.changelog-markdown ol {
+  margin: 0.75rem 0;
+  padding-left: 1.25rem;
+}
+
+.changelog-markdown ul {
+  list-style-type: disc;
+}
+
+.changelog-markdown ol {
+  list-style-type: decimal;
+}
+
+.changelog-markdown li {
+  margin: 0.375rem 0;
+  white-space: pre-line;
+}
+
+.changelog-markdown a {
+  color: var(--tooltip-accent-color);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.changelog-markdown a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.changelog-markdown h1,
+.changelog-markdown h2,
+.changelog-markdown h3,
+.changelog-markdown h4,
+.changelog-markdown h5,
+.changelog-markdown h6 {
+  margin: 1rem 0 0.5rem;
+  font-weight: 700;
+}
+
+.changelog-markdown pre {
+  overflow-x: auto;
+  white-space: pre;
+}
