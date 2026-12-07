@@ -91,16 +91,16 @@ export const UserInfo = () => {
           </span>
         </p>
         <div>
-          <ul className="relative flex list-none flex-row overflow-hidden before:absolute before:top-2 before:block before:h-px before:w-full before:bg-card-divider before:content-['']">
+          <ul className="flex w-fit list-none flex-row">
             {Array.from({ length: 5 }, (_, i) => {
               const streak = user.streak || 1
               if (i < streak) {
                 return (
                   <li
                     key={`day-${i}`}
-                    className="relative z-10 flex w-12 items-center justify-start text-white last:w-auto before:absolute before:-z-10 before:block before:h-0.5 before:w-full before:bg-success before:content-['']">
-                    <span className="relative z-20 h-4 w-4 rounded-full border-2 border-success bg-success">
-                      <IoCheckmarkOutline />
+                    className="relative flex w-12 shrink-0 items-center text-white last:w-4 before:absolute before:left-2 before:top-1/2 before:h-0.5 before:w-full before:-translate-y-1/2 before:bg-success before:content-[''] last:before:hidden">
+                    <span className="relative flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-success">
+                      <IoCheckmarkOutline className="h-3 w-3" />
                     </span>
                   </li>
                 )
@@ -108,8 +108,8 @@ export const UserInfo = () => {
                 return (
                   <li
                     key={`day-${i}`}
-                    className="relative z-10 flex w-12 items-center justify-start text-white last:w-auto before:absolute before:-z-10 before:block before:h-0.5 before:w-full before:bg-card-divider before:content-['']">
-                    <span className="relative z-20 h-4 w-4 rounded-full border border-card-divider bg-card-divider"></span>
+                    className="relative flex w-12 shrink-0 items-center last:w-4 before:absolute before:left-2 before:top-1/2 before:h-0.5 before:w-full before:-translate-y-1/2 before:bg-card-divider before:content-[''] last:before:hidden">
+                    <span className="relative h-4 w-4 shrink-0 rounded-full bg-card-divider"></span>
                   </li>
                 )
               }
