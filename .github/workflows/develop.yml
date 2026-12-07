@@ -7,7 +7,8 @@ env:
   VITE_BUILD_TARGET: 'web'
   VITE_AMPLITUDE_KEY: ${{ secrets.REACT_APP_AMPLITUDE_KEY }}
   VITE_AMPLITUDE_URL: ${{ secrets.REACT_APP_AMPLITUDE_URL }}
-  VITE_API_URL: ${{ secrets.API_URL }}
+  # The production API rejects the now-dev OAuth return origin.
+  VITE_API_URL: 'https://api-dev.hackertab.dev/'
   VITE_FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
   VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
   SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
