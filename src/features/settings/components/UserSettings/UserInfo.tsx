@@ -54,8 +54,9 @@ export const UserInfo = () => {
         <div className="flex flex-row gap-2">
           {user?.imageURL && <img src={user.imageURL} className="h-12 w-12 self-start rounded-full" />}
           <div className="flex flex-col gap-2">
-            <div className="font-semibold">
-              {user.name} {user.isSupporter && <MdWorkspacePremium />}
+            <div className="flex items-center gap-1 font-semibold">
+              <span>{user.name}</span>
+              {user.isSupporter && <MdWorkspacePremium className="shrink-0" />}
             </div>
             <div className="flex flex-row items-center gap-1 text-sm opacity-90">
               {providerId == 'github.com' ? (
