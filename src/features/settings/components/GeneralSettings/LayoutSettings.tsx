@@ -96,10 +96,6 @@ export const LayoutSettings = () => {
     trackDisplayTypeChange(selectedOption.value)
   }
 
-  const getDefaultValue = (): LayoutOption | undefined => {
-    return Layouts.find((e) => e.value === layout)
-  }
-
   return (
     <SettingsField title="Layout Style">
       <SettingsFormRow>
@@ -110,7 +106,7 @@ export const LayoutSettings = () => {
             isMulti={false}
             isClearable={false}
             isSearchable={false}
-            defaultValue={getDefaultValue()}
+            value={Layouts.find((option) => option.value === layout) ?? null}
             styles={selectStyles}
             onChange={onPeriodSelect}
           />
