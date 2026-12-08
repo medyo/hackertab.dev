@@ -35,8 +35,7 @@ export const Card = React.forwardRef<HTMLDivElement, RootCardProps>(
         className={clsx(
           'card-shell flex snap-start flex-col overflow-hidden rounded-lg border border-card-border bg-card-bg',
           className
-        )}
-      >
+        )}>
         <MobileBreakpoint>
           {settingsComponent && (
             <button className="fixed right-4 bottom-4 z-[2] flex size-12 items-center justify-center rounded-full border border-transparent bg-primary text-white shadow-[0_2px_8px_var(--card-actions-shadow)] md:hidden [&_svg]:text-2xl">

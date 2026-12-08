@@ -64,9 +64,8 @@ export const StickyBanner = () => {
 
   return (
     <div
-      className="relative isolate flex h-[68px] shrink-0 items-center justify-center gap-2 px-3 text-white md:h-[39px] md:gap-3"
-      style={{ background: ad.style.bg_color, color: ad.style.text_color }}
-    >
+      className="relative isolate flex h-11 shrink-0 items-center justify-center gap-2 px-2 text-white md:h-[39px] md:gap-3 md:px-3"
+      style={{ background: ad.style.bg_color, color: ad.style.text_color }}>
       <a
         className="absolute inset-0 z-10"
         href={getSafeHttpUrl(ad.link) || undefined}
@@ -77,13 +76,18 @@ export const StickyBanner = () => {
         aria-label={ad.title}
       />
       <div className="flex min-w-0 flex-row items-center gap-2 md:gap-[22px]">
-        <img src={ad.imageUrl} alt="" className="m-0 block h-4 w-auto shrink-0" />
-        <span className="m-0 min-w-0 p-0 text-[15px] font-bold leading-tight">{ad.title}</span>
+        <img
+          src={ad.imageUrl}
+          alt=""
+          className="m-0 block h-3.5 w-auto max-w-16 shrink-0 object-contain md:h-4 md:max-w-none"
+        />
+        <span className="m-0 line-clamp-2 min-w-0 p-0 text-xs font-bold leading-tight md:line-clamp-none md:text-[15px]">
+          {ad.title}
+        </span>
       </div>
       <span
-        className="shrink-0 whitespace-nowrap rounded bg-white px-2 py-1 text-[13px] font-semibold text-black"
-        style={{ background: ad.style.cta_bg_color, color: ad.style.cta_text_color }}
-      >
+        className="max-w-[40%] shrink-0 truncate rounded bg-white px-2 py-1 text-[11px] font-semibold text-black md:max-w-none md:text-[13px]"
+        style={{ background: ad.style.cta_bg_color, color: ad.style.cta_text_color }}>
         {ad.cta_text}
       </span>
       {ad.sponsored_by && (

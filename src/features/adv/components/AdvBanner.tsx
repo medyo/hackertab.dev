@@ -37,14 +37,14 @@ export const AdvBanner = ({ feedDisplay = false, loadingState }: AdvBannerProps)
         target="_blank"
         rel="noopener sponsored noreferrer"
         title={ad.title}
-        className={clsx('block w-full hover:opacity-80', feedDisplay && 'h-full')}
+        className={clsx('block w-full hover:opacity-80', feedDisplay && 'md:h-full')}
       >
         <img
           src={ad.imageUrl}
           alt={ad.title}
           className={clsx(
-            'mx-auto block max-w-full rounded-lg object-contain',
-            feedDisplay && 'h-full w-full object-cover'
+            'mx-auto block max-h-32 max-w-full rounded-lg object-contain md:max-h-none',
+            feedDisplay && 'w-full md:h-full md:object-cover'
           )}
         />
       </a>
@@ -55,8 +55,8 @@ export const AdvBanner = ({ feedDisplay = false, loadingState }: AdvBannerProps)
     return (
       <div
         className={clsx(
-          'relative flex w-full overflow-hidden rounded-lg p-3 transition-opacity hover:opacity-90',
-          feedDisplay ? 'min-h-48 flex-col' : 'min-h-28 flex-row'
+          'relative flex w-full flex-row items-center overflow-hidden rounded-lg p-2 transition-opacity hover:opacity-90 md:items-stretch md:p-3',
+          feedDisplay ? 'md:min-h-48 md:flex-col' : 'md:min-h-28'
         )}
         style={{ background: ad.style.bg_color, color: ad.style.text_color }}
       >
@@ -73,18 +73,23 @@ export const AdvBanner = ({ feedDisplay = false, loadingState }: AdvBannerProps)
           src={ad.imageUrl}
           alt={ad.title}
           className={clsx(
-            'shrink-0 rounded-lg object-contain',
-            feedDisplay ? 'h-28 w-full' : 'h-24 w-28'
+            'h-16 w-16 shrink-0 rounded-lg object-contain',
+            feedDisplay ? 'md:h-28 md:w-full' : 'md:h-24 md:w-28'
           )}
         />
-        <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 p-2">
-          {ad.logoUrl && <img src={ad.logoUrl} alt="" className="h-5 max-w-24 object-contain" />}
-          <p className="m-0 text-sm font-bold leading-snug">{ad.description}</p>
+        <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 py-1 pl-2 pb-3 md:gap-2 md:p-2">
+          {ad.logoUrl && (
+            <img src={ad.logoUrl} alt="" className="h-4 max-w-24 object-contain md:h-5" />
+          )}
+          <p className="m-0 line-clamp-2 text-xs font-bold leading-snug md:line-clamp-none md:text-sm">
+            {ad.description}
+          </p>
           <span
-            className="inline-flex w-fit items-center gap-1 rounded px-2 py-1 text-xs font-semibold"
+            className="inline-flex max-w-full w-fit items-center gap-1 rounded px-2 py-1 text-xs font-semibold"
             style={{ background: ad.style.cta_bg_color, color: ad.style.cta_text_color }}
           >
-            <LuArrowUpRight /> {ad.cta_text}
+            <LuArrowUpRight className="shrink-0" />
+            <span className="truncate">{ad.cta_text}</span>
           </span>
         </div>
         {ad.sponsored_by && (
