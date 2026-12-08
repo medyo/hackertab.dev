@@ -1,4 +1,4 @@
-export * from './BottomNavigation'
+export * from './MobileSourceNavigation'
 export * from './Button'
 export * from './Card'
 export * from './CardLink'

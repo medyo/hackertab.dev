@@ -7,7 +7,13 @@ export const AppContentLayout = () => {
   const { layout } = useUserPreferences()
   return (
     <>
-      <main className="AppContent relative min-h-full">{layout === 'grid' ? <Feed /> : <CardsLayout />}</main>
+      <main
+        className={`AppContent relative min-h-full ${
+          layout === 'cards' ? 'flex h-full flex-col md:block' : ''
+        }`}
+      >
+        {layout === 'grid' ? <Feed /> : <CardsLayout />}
+      </main>
     </>
   )
 }

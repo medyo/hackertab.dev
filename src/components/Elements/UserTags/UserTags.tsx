@@ -62,7 +62,7 @@ export const UserTags = () => {
 
   return (
     <div
-      className={`order-4 flex w-full flex-wrap gap-2 transition-all duration-300 ease-out md:order-none ${
+      className={`order-4 hidden w-full flex-wrap gap-2 transition-all duration-300 ease-out md:order-none md:flex ${
         dndOverlayVisible ? 'invisible translate-y-[5px] opacity-0' : ''
       }`}>
       {tagsList.map((tag, index) => (

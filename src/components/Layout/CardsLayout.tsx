@@ -2,7 +2,7 @@ import { Suspense, useState } from 'react'
 import { DesktopBreakpoint } from 'src/providers/DesktopBreakpoint'
 import { MobileBreakpoint } from 'src/providers/MobileBreakpoint'
 import { useUserPreferences } from 'src/stores/preferences'
-import { BottomNavigation } from '../Elements'
+import { MobileSourceNavigation } from '../Elements'
 import { MobileCards } from './MobileCards'
 import { ScrollCardsNavigator } from './ScrollCardsNavigator'
 import { lazyImport } from 'src/utils/lazyImport'
@@ -14,6 +14,7 @@ export const CardsLayout = () => {
   const [selectedCard, setSelectedCard] = useState(cards[0])
   return (
     <>
+      <MobileSourceNavigation selectedCard={selectedCard} setSelectedCard={setSelectedCard} />
       <ScrollCardsNavigator />
       <DesktopBreakpoint>
         <Suspense fallback={null}>
@@ -23,14 +24,13 @@ export const CardsLayout = () => {
       <MobileBreakpoint>
         <div
           data-cards-container="true"
-          className="cards-track relative box-border flex h-full flex-1 flex-nowrap gap-[var(--cards-gap)] overflow-y-hidden pt-5 [scroll-snap-type:x_mandatory] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="cards-track relative box-border flex min-h-0 flex-1 flex-nowrap gap-[var(--cards-gap)] overflow-y-hidden pt-2 [scroll-snap-type:x_mandatory] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           <div className="h-full" data-card-wrapper>
             <MobileCards selectedCard={selectedCard} />
           </div>
         </div>
       </MobileBreakpoint>
-      <BottomNavigation selectedCard={selectedCard} setSelectedCard={setSelectedCard} />
     </>
   )
 }

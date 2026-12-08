@@ -52,7 +52,7 @@ export const Header = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-[1] mx-[1%] mt-2.5 flex min-h-24 flex-row flex-wrap items-center gap-2.5 md:min-h-12">
+      <header className="sticky top-0 z-[1] mx-[1%] mt-2.5 flex min-h-12 shrink-0 flex-row flex-wrap items-center gap-2.5">
         {location.pathname.startsWith('/settings') && (
           <div className="order-1 md:hidden">
             <CircleButton onClick={() => setSettingsDrawerOpen(true)}>
@@ -75,7 +75,7 @@ export const Header = () => {
 
         <div
           className={clsx(
-            'order-3 flex h-10 w-full flex-none items-center transition-[opacity,transform,visibility] duration-300 md:order-none md:w-auto md:flex-1',
+            'order-3 hidden h-10 w-full flex-none items-center transition-[opacity,transform,visibility] duration-300 md:order-none md:flex md:w-auto md:flex-1',
             dndOverlayVisible && 'invisible translate-y-[5px] opacity-0'
           )}>
           <SearchEngineBar />
