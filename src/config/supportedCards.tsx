@@ -10,6 +10,7 @@ import {
   SiGithub,
   SiMeta,
   SiNetflix,
+  SiOpenai,
   SiProducthunt,
   SiReact,
   SiSentry,
@@ -37,6 +38,16 @@ const { GenericArticleCard } = lazyImport(() => import('src/features/cards'), 'G
 const { NewsletterCard } = lazyImport(() => import('src/features/cards'), 'NewsletterCard')
 
 export const SUPPORTED_CARDS: SupportedCardType[] = [
+  {
+    value: 'openai',
+    category: 'company-blogs',
+    analyticsTag: 'openai',
+    label: 'OpenAI News',
+    component: GenericArticleCard,
+    icon: <SiOpenai className="text-source-icon" />,
+    link: 'https://openai.com/news/',
+    type: 'supported',
+  },
   {
     value: 'docker',
     category: 'company-blogs',
