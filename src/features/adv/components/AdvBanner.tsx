@@ -37,14 +37,13 @@ export const AdvBanner = ({ feedDisplay = false, loadingState }: AdvBannerProps)
         target="_blank"
         rel="noopener sponsored noreferrer"
         title={ad.title}
-        className={clsx('block w-full hover:opacity-80', feedDisplay && 'md:h-full')}
-      >
+        className={clsx('block w-full hover:opacity-80', feedDisplay && 'md:h-full md:flex-1')}>
         <img
           src={ad.imageUrl}
           alt={ad.title}
           className={clsx(
-            'mx-auto block max-h-32 max-w-full rounded-lg object-contain md:max-h-none',
-            feedDisplay && 'w-full md:h-full md:object-cover'
+            'mx-auto block max-h-32 max-w-full rounded-lg md:max-h-none object-contain',
+            feedDisplay ? 'w-full md:h-full' : ''
           )}
         />
       </a>
@@ -56,10 +55,9 @@ export const AdvBanner = ({ feedDisplay = false, loadingState }: AdvBannerProps)
       <div
         className={clsx(
           'relative flex w-full flex-row items-center overflow-hidden rounded-lg p-2 transition-opacity hover:opacity-90 md:items-stretch md:p-3',
-          feedDisplay ? 'md:min-h-48 md:flex-col' : 'md:min-h-28'
+          feedDisplay ? 'md:min-h-48 md:flex-1 md:flex-col' : 'md:min-h-28'
         )}
-        style={{ background: ad.style.bg_color, color: ad.style.text_color }}
-      >
+        style={{ background: ad.style.bg_color, color: ad.style.text_color }}>
         <a
           href={adLink}
           onClick={onAdClick}
@@ -69,15 +67,23 @@ export const AdvBanner = ({ feedDisplay = false, loadingState }: AdvBannerProps)
           className="absolute inset-0 z-10"
           aria-label={ad.title}
         />
-        <img
-          src={ad.imageUrl}
-          alt={ad.title}
+        <div className={clsx('shrink-0', feedDisplay && 'md:relative md:min-h-48 md:flex-1')}>
+          <img
+            src={ad.imageUrl}
+            alt={ad.title}
+            className={clsx(
+              'h-16 w-16 rounded-lg',
+              feedDisplay
+                ? 'object-contain md:absolute md:inset-0 md:h-full md:w-full'
+                : 'object-contain md:h-24 md:w-28'
+            )}
+          />
+        </div>
+        <div
           className={clsx(
-            'h-16 w-16 shrink-0 rounded-lg object-contain',
-            feedDisplay ? 'md:h-28 md:w-full' : 'md:h-24 md:w-28'
-          )}
-        />
-        <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 py-1 pl-2 pb-3 md:gap-2 md:p-2">
+            'flex min-w-0 flex-1 flex-col justify-center gap-1 py-1 pl-2 pb-3 md:gap-2 md:p-2',
+            feedDisplay && 'md:flex-none'
+          )}>
           {ad.logoUrl && (
             <img src={ad.logoUrl} alt="" className="h-4 max-w-24 object-contain md:h-5" />
           )}
@@ -86,8 +92,7 @@ export const AdvBanner = ({ feedDisplay = false, loadingState }: AdvBannerProps)
           </p>
           <span
             className="inline-flex max-w-full w-fit items-center gap-1 rounded px-2 py-1 text-xs font-semibold"
-            style={{ background: ad.style.cta_bg_color, color: ad.style.cta_text_color }}
-          >
+            style={{ background: ad.style.cta_bg_color, color: ad.style.cta_text_color }}>
             <LuArrowUpRight className="shrink-0" />
             <span className="truncate">{ad.cta_text}</span>
           </span>
