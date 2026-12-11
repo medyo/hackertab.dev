@@ -12,13 +12,18 @@ const { DesktopCards } = lazyImport(() => import('./DesktopCards'), 'DesktopCard
 export const CardsLayout = () => {
   const { cards, userCustomCards } = useUserPreferences()
   const [selectedCard, setSelectedCard] = useState(cards[0])
+  const [cardsContainer, setCardsContainer] = useState<HTMLDivElement | null>(null)
   return (
     <>
       <MobileSourceNavigation selectedCard={selectedCard} setSelectedCard={setSelectedCard} />
-      <ScrollCardsNavigator />
+      <ScrollCardsNavigator container={cardsContainer} />
       <DesktopBreakpoint>
         <Suspense fallback={null}>
-          <DesktopCards cards={cards} userCustomCards={userCustomCards} />
+          <DesktopCards
+            cards={cards}
+            userCustomCards={userCustomCards}
+            onContainerChange={setCardsContainer}
+          />
         </Suspense>
       </DesktopBreakpoint>
       <MobileBreakpoint>

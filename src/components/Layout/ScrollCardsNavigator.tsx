@@ -1,13 +1,12 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 import { trackPageScroll } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 
-export const ScrollCardsNavigator = () => {
+export const ScrollCardsNavigator = ({ container }: { container: HTMLDivElement | null }) => {
   const { cards, maxVisibleCards } = useUserPreferences()
   const [leftButtonVisible, setLeftButtonVisible] = useState(false)
   const [rightButtonVisible, setRightButtonVisible] = useState(false)
-  const scrollBarContainer = useRef<HTMLElement | null>(null)
 
   const updateNavigationVisibility = useCallback((target: HTMLElement | null) => {
     if (!target) {
@@ -22,36 +21,25 @@ export const ScrollCardsNavigator = () => {
     setRightButtonVisible(maxScrollLeft - scrollLeft > 1)
   }, [])
 
-  const handleScroll = useCallback(
-    (e: Event) => {
-      const target = e.target as HTMLElement
-
-      if (target.getAttribute('data-cards-container') !== 'true') {
+  const scrollTo = useCallback(
+    (direction: 'left' | 'right') => {
+      const firstCard = container?.querySelector<HTMLElement>(':scope > [data-card-wrapper]')
+      if (!container || !firstCard) {
         return
       }
 
-      updateNavigationVisibility(target)
+      trackPageScroll(direction)
+      const styles = window.getComputedStyle(container)
+      const gap = Number.parseFloat(styles.columnGap || styles.gap) || 0
+      const distance = firstCard.offsetWidth + gap
+
+      container.scrollBy({
+        left: direction === 'left' ? -distance : distance,
+        behavior: 'smooth',
+      })
     },
-    [updateNavigationVisibility]
+    [container]
   )
-
-  const scrollTo = useCallback((direction: 'left' | 'right') => {
-    const container = scrollBarContainer.current
-    const firstCard = container?.querySelector<HTMLElement>(':scope > [data-card-wrapper]')
-    if (!container || !firstCard) {
-      return
-    }
-
-    trackPageScroll(direction)
-    const styles = window.getComputedStyle(container)
-    const gap = Number.parseFloat(styles.columnGap || styles.gap) || 0
-    const distance = firstCard.offsetWidth + gap
-
-    container.scrollBy({
-      left: direction === 'left' ? -distance : distance,
-      behavior: 'smooth',
-    })
-  }, [])
 
   const handleKeyboardKeys = useCallback(
     (e: KeyboardEvent) => {
@@ -65,47 +53,36 @@ export const ScrollCardsNavigator = () => {
   )
 
   useLayoutEffect(() => {
-    const resizeObserver = new ResizeObserver(() => {
-      updateNavigationVisibility(scrollBarContainer.current)
-    })
-
-    const connectToCardsContainer = () => {
-      const nextContainer = document.querySelector<HTMLElement>('[data-cards-container="true"]')
-      if (nextContainer === scrollBarContainer.current) {
-        updateNavigationVisibility(nextContainer)
-        return
-      }
-
-      if (scrollBarContainer.current) {
-        resizeObserver.unobserve(scrollBarContainer.current)
-      }
-      scrollBarContainer.current = nextContainer
-      if (nextContainer) {
-        resizeObserver.observe(nextContainer)
-      }
-      updateNavigationVisibility(nextContainer)
+    const updateVisibility = () => updateNavigationVisibility(container)
+    updateVisibility()
+    if (!container) {
+      return
     }
 
-    connectToCardsContainer()
-    window.addEventListener('resize', connectToCardsContainer)
+    const resizeObserver = new ResizeObserver(updateVisibility)
+    resizeObserver.observe(container)
+    // Card widths can change without the track itself changing size.
+    const firstCard = container.querySelector<HTMLElement>(':scope > [data-card-wrapper]')
+    if (firstCard) {
+      resizeObserver.observe(firstCard)
+    }
+    container.addEventListener('scroll', updateVisibility)
     return () => {
-      window.removeEventListener('resize', connectToCardsContainer)
+      container.removeEventListener('scroll', updateVisibility)
       resizeObserver.disconnect()
     }
-  }, [cards.length, updateNavigationVisibility])
+  }, [container, cards.length, updateNavigationVisibility])
 
   useEffect(() => {
-    document.addEventListener('scroll', handleScroll, true)
     window.addEventListener('keydown', handleKeyboardKeys)
     return () => {
       window.removeEventListener('keydown', handleKeyboardKeys)
-      document.removeEventListener('scroll', handleScroll, true)
     }
-  }, [handleKeyboardKeys, handleScroll])
+  }, [handleKeyboardKeys])
 
   useEffect(() => {
-    updateNavigationVisibility(scrollBarContainer.current)
-  }, [cards, maxVisibleCards, updateNavigationVisibility])
+    updateNavigationVisibility(container)
+  }, [container, cards, maxVisibleCards, updateNavigationVisibility])
 
   return (
     <div>

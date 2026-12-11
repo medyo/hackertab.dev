@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useRef, useState } from 'react'
+import { Suspense, useCallback, useMemo, useRef, useState } from 'react'
 //import SortableList, { SortableItem } from 'react-easy-sort'
 import {
   DndContext,
@@ -70,14 +70,23 @@ const SortableItem = ({ id, card, withAds }: SortableItemProps) => {
 export const DesktopCards = ({
   cards,
   userCustomCards,
+  onContainerChange,
 }: {
   cards: SelectedCard[]
   userCustomCards: SupportedCardType[]
+  onContainerChange: (node: HTMLDivElement | null) => void
 }) => {
   const AVAILABLE_CARDS = [...SUPPORTED_CARDS, ...userCustomCards]
   const { updateCardOrder } = useUserPreferences()
   const cardsContainerRef = useRef<HTMLDivElement>(null)
   const [isDragging, setIsDragging] = useState(false)
+  const setCardsContainer = useCallback(
+    (node: HTMLDivElement | null) => {
+      cardsContainerRef.current = node
+      onContainerChange(node)
+    },
+    [onContainerChange]
+  )
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -127,7 +136,7 @@ export const DesktopCards = ({
 
   return (
     <div
-      ref={cardsContainerRef}
+      ref={setCardsContainer}
       data-cards-container="true"
       className={clsx(
         'cards-track relative box-border flex h-full flex-1 flex-nowrap gap-[var(--cards-gap)] overflow-x-auto overflow-y-hidden pt-5 md:pb-5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
