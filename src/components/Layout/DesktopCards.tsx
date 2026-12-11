@@ -17,7 +17,7 @@ import {
 import { CSS } from '@dnd-kit/utilities'
 import { clsx } from 'clsx'
 import { MdOutlineDragIndicator } from 'react-icons/md'
-import { Placeholder } from 'src/components/placeholders'
+import { CardPlaceholder } from 'src/components/placeholders'
 import { SUPPORTED_CARDS } from 'src/config/supportedCards'
 import { CustomRssCard } from 'src/features/cards'
 import { trackPageDrag } from 'src/lib/analytics'
@@ -45,13 +45,7 @@ const SortableItem = ({ id, card, withAds }: SortableItemProps) => {
 
   return (
     <div ref={setNodeRef} style={style} data-card-wrapper>
-      <Suspense
-        fallback={
-          <div className="card-shell overflow-hidden rounded-lg border border-card-border bg-card-bg">
-            <Placeholder />
-          </div>
-        }
-      >
+      <Suspense fallback={<CardPlaceholder />}>
         <Component
           meta={card}
           className={clsx(isDragging && 'rotate-3 opacity-50')}
