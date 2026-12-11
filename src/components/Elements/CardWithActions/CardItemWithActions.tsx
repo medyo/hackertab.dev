@@ -1,7 +1,7 @@
 import clsx from 'clsx'
+import { twMerge } from 'tailwind-merge'
 import React, { useCallback, useEffect, useState } from 'react'
 import { BiBookmarkMinus, BiBookmarkPlus, BiCheckDouble, BiShareAlt } from 'react-icons/bi'
-import { ShareModal } from 'src/features/shareModal'
 import { ShareModalData } from 'src/features/shareModal/types'
 import {
   Attributes,
@@ -11,7 +11,10 @@ import {
 } from 'src/lib/analytics'
 import { useBookmarks } from 'src/stores/bookmarks'
 import { useReadPosts } from 'src/stores/readPosts'
+import { lazyImport } from 'src/utils/lazyImport'
 import { useShallow } from 'zustand/shallow'
+
+const { ShareModal } = lazyImport(() => import('src/features/shareModal'), 'ShareModal')
 
 type CardItemWithActionsProps = {
   item: {
@@ -27,6 +30,7 @@ type CardItemWithActionsProps = {
     Component: React.ReactNode
   }>
   sourceType?: 'rss' | 'supported'
+  containerClassName?: string
 }
 
 export const CardItemWithActions = ({
@@ -36,6 +40,7 @@ export const CardItemWithActions = ({
   showBookmarkAction = true,
   customActions,
   sourceType = 'supported',
+  containerClassName,
 }: CardItemWithActionsProps) => {
   const [shareModalData, setShareModalData] = useState<ShareModalData>()
 
@@ -58,7 +63,7 @@ export const CardItemWithActions = ({
       markAsRead(item.id)
     }
 
-    if (isRead) {
+    if (!isRead) {
       const analyticsAttrs = {
         [Attributes.TRIGERED_FROM]: 'card',
         [Attributes.TITLE]: item.title,
@@ -67,7 +72,7 @@ export const CardItemWithActions = ({
       }
       trackMarkAsRead(analyticsAttrs)
     }
-  }, [isRead, item.id])
+  }, [isRead, item, markAsRead, markAsUnread, source])
 
   const onBookmarkClicked = useCallback(() => {
     const itemToBookmark = {
@@ -103,18 +108,38 @@ export const CardItemWithActions = ({
     setShareModalData({ title: item.title, link: item.url, source: source })
   }, [item.title, item.url, source])
   return (
-    <div key={item.id} className={clsx('blockRow', { isRead })}>
-      <ShareModal
-        showModal={setShareModalData !== undefined}
-        closeModal={() => setShareModalData(undefined)}
-        shareData={shareModalData}
-      />
+    <div
+      key={item.id}
+      className={twMerge(
+        'group/card-row relative snap-start border-b border-card-divider px-4 py-2 last:border-b-0 hover:bg-card-focus',
+        isRead && 'opacity-30',
+        containerClassName ? clsx(containerClassName) : ''
+      )}
+    >
+      {shareModalData && (
+        <React.Suspense fallback={null}>
+          <ShareModal
+            showModal={true}
+            closeModal={() => setShareModalData(undefined)}
+            shareData={shareModalData}
+          />
+        </React.Suspense>
+      )}
       {cardItem}
-      <div className={`blockActions ${isBookmarked ? 'active' : ''} `}>
+      <div
+        className={clsx(
+          'pointer-events-none absolute right-0 top-0 flex h-full w-1/3 items-end justify-end',
+          isBookmarked && 'bg-gradient-to-l from-card-actions-shadow to-transparent'
+        )}
+      >
         <button
-          className={`blockActionButton `}
+          className={clsx(
+            'pointer-events-auto mb-1.5 mr-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full border-0 bg-card-action-bg p-0 text-lg leading-3 text-card-action-fg shadow-md transition-opacity duration-300',
+            'opacity-100 md:opacity-0 md:group-hover/card-row:opacity-100 focus-visible:opacity-100'
+          )}
           onClick={onShareModalClicked}
-          aria-label="Open share modal">
+          aria-label="Open share modal"
+        >
           <BiShareAlt />
         </button>
 
@@ -127,17 +152,31 @@ export const CardItemWithActions = ({
 
         {showBookmarkAction && (
           <button
-            className={`blockActionButton ${isBookmarked ? 'active' : ''}`}
+            className={clsx(
+              'pointer-events-auto mb-1.5 mr-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full border-0 p-0 text-lg leading-3 shadow-md transition-[opacity,transform,background-color,color] duration-300 active:scale-95',
+              isBookmarked
+                ? 'bg-card-action-active-bg text-card-action-active-fg opacity-100'
+                : 'bg-card-action-bg text-card-action-fg opacity-100 md:opacity-0 md:group-hover/card-row:opacity-100',
+              'focus-visible:opacity-100'
+            )}
             onClick={onBookmarkClicked}
-            aria-label="Bookmark item">
+            aria-label="Bookmark item"
+          >
             {!isBookmarked ? <BiBookmarkPlus /> : <BiBookmarkMinus />}
           </button>
         )}
 
         <button
-          className={`blockActionButton ${isRead ? 'active' : ''}`}
+          className={clsx(
+            'pointer-events-auto mb-1.5 mr-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full border-0 p-0 text-lg leading-3 shadow-md transition-[opacity,transform,background-color,color] duration-300 active:scale-95',
+            isRead
+              ? 'bg-card-action-active-bg text-card-action-active-fg opacity-100'
+              : 'bg-card-action-bg text-card-action-fg opacity-100 md:opacity-0 md:group-hover/card-row:opacity-100',
+            'focus-visible:opacity-100'
+          )}
           onClick={onMarkAsReadClicked}
-          aria-label={isRead ? 'Mark as unread' : 'Mark as read'}>
+          aria-label={isRead ? 'Mark as unread' : 'Mark as read'}
+        >
           <BiCheckDouble />
         </button>
       </div>

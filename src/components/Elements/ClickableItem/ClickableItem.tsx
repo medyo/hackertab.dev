@@ -3,6 +3,7 @@ import { ref } from 'src/config'
 import { trackLinkOpen } from 'src/lib/analytics'
 
 import { useUserPreferences } from 'src/stores/preferences'
+import { getSafeHttpUrl } from 'src/utils/UrlUtils'
 
 type ClickableItemProps = {
   link: string
@@ -21,35 +22,31 @@ export const ClickableItem = ({
   appendRef = false,
 }: ClickableItemProps) => {
   const { openLinksNewTab } = useUserPreferences()
+  const safeLink = getSafeHttpUrl(link)
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
 
     trackLinkOpen(analyticsAttributes)
 
-    if (!link) {
+    if (!safeLink) {
       return
     }
 
+    let destination = safeLink
     if (appendRef) {
-      const url = new URL(link)
-      let utmUrl = link
-
-      // Url has some query params
-      if (url.search) {
-        utmUrl += `&${ref}`
-      } else {
-        utmUrl += `?${ref}`
-      }
-
-      window.open(utmUrl, openLinksNewTab ? '_blank' : '_self')
-    } else {
-      window.open(link, openLinksNewTab ? '_blank' : '_self')
+      const url = new URL(safeLink)
+      const [name, value] = ref.split('=')
+      url.searchParams.set(name, value)
+      destination = url.toString()
     }
+
+    const target = openLinksNewTab ? '_blank' : '_self'
+    window.open(destination, target, target === '_blank' ? 'noopener,noreferrer' : undefined)
   }
 
   return (
-    <a href={link} className={className} onClick={handleClick}>
+    <a href={safeLink || undefined} className={className} onClick={handleClick}>
       {children}
     </a>
   )

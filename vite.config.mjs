@@ -1,4 +1,5 @@
 import { sentryVitePlugin } from '@sentry/vite-plugin'
+import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import fs from 'fs'
 import path from 'path'
@@ -12,9 +13,9 @@ export default defineConfig(({ mode }) => {
   const isDev = mode === 'development'
   const buildTarget = env.VITE_BUILD_TARGET || 'web'
   const buildPlatform = env.VITE_BUILD_PLATFORM
-  const manifestPath = path.resolve(__dirname, 'public', 'base.manifest.json')
-  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'))
-  const appVersion = manifest.version || '0.0.0'
+  const packagePath = path.resolve(__dirname, 'package.json')
+  const { version: appVersion } = JSON.parse(fs.readFileSync(packagePath, 'utf-8'))
+  const canUploadSourceMaps = !isDev && Boolean(env.SENTRY_AUTH_TOKEN)
   if (!env.VITE_API_URL) {
     throw new Error('VITE_API_URL is not defined, create an .env file with this variable')
   }
@@ -25,85 +26,53 @@ export default defineConfig(({ mode }) => {
     )
   }
 
+  const outputTarget = buildTarget === 'web' ? 'web' : buildPlatform
+  const outDir = path.resolve(__dirname, 'dist', outputTarget)
+  const sentryRelease = `${appVersion}-${outputTarget}`
+
   return {
     plugins: [
-      ViteEjsPlugin((viteConfig) => {
+      ViteEjsPlugin(() => {
         return {
-          isWebBuild: viteConfig.env.VITE_BUILD_TARGET === 'web',
+          isWebBuild: buildTarget === 'web',
         }
       }),
+      tailwindcss(),
       react(),
       viteTsconfigPaths(),
       svgrPlugin(),
       sentryVitePlugin({
         org: 'hackertabdev',
         project: 'hackertab',
-        authToken: env.VITE_SENTRY_TOKEN,
-        disable: isDev,
+        authToken: env.SENTRY_AUTH_TOKEN,
+        disable: !canUploadSourceMaps,
         release: {
-          name: `${appVersion}-${buildTarget == 'extension' ? buildPlatform : buildTarget}`,
+          name: sentryRelease,
         },
-        sourcemaps: !isDev
+        sourcemaps: canUploadSourceMaps
           ? {
-              filesToDeleteAfterUpload: ['./dist/assets/*.map', './assets/*.map'],
+              filesToDeleteAfterUpload: [`./dist/${outputTarget}/**/*.map`],
             }
           : false,
       }),
     ],
     define: {
-      'process.env': {},
+      __SENTRY_RELEASE__: JSON.stringify(sentryRelease),
     },
     build: {
-      sourcemap: true,
+      outDir,
+      sourcemap: canUploadSourceMaps ? 'hidden' : isDev,
       emptyOutDir: true,
-      cssCodeSplit: false,
       rollupOptions: {
         output: {
           entryFileNames: `assets/[name]-[hash].js`,
           chunkFileNames: `assets/[name]-[hash].js`,
           assetFileNames: `assets/[name]-[hash].[ext]`,
-          manualChunks: {
-            core: [
-              'react',
-              'react-dom',
-              'react-router-dom',
-              'zustand',
-              '@tanstack/react-query',
-              '@tanstack/react-query-persist-client',
-              'axios',
-              'react-error-boundary',
-            ],
-            ui: [
-              'react-contexify',
-              'react-select',
-              'react-share',
-              'react-simple-toasts',
-              'react-responsive',
-              'react-toggle',
-              'react-tooltip',
-              'react-icons',
-              'react-markdown',
-              'react-modal',
-              'react-infinite-scroll-hook',
-              '@dnd-kit/core',
-              '@dnd-kit/sortable',
-              '@szhsin/react-menu',
-            ],
-            utils: [
-              '@amplitude/analytics-browser',
-              'axios-cache-adapter',
-              'country-emoji',
-              'htmlparser2',
-              'dompurify',
-              'timeago.js',
-            ],
-          },
         },
       },
     },
     server: {
       open: true,
-      sourcemap: false,
       proxy: {
         '/api': {
           target: env.VITE_API_URL,
@@ -111,11 +80,6 @@ export default defineConfig(({ mode }) => {
           secure: false,
           rewrite: (path) => path.replace(/^\/api/, ''),
         },
-      },
-    },
-    resolve: {
-      alias: {
-        src: path.resolve(__dirname, './src'),
       },
     },
   }

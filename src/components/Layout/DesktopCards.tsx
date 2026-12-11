@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { Suspense, useMemo, useState } from 'react'
 //import SortableList, { SortableItem } from 'react-easy-sort'
 import {
   DndContext,
@@ -17,6 +17,7 @@ import {
 import { CSS } from '@dnd-kit/utilities'
 import { clsx } from 'clsx'
 import { MdOutlineDragIndicator } from 'react-icons/md'
+import { Placeholder } from 'src/components/placeholders'
 import { SUPPORTED_CARDS } from 'src/config/supportedCards'
 import { CustomRssCard } from 'src/features/cards'
 import { trackPageDrag } from 'src/lib/analytics'
@@ -43,19 +44,31 @@ const SortableItem = ({ id, card, withAds }: SortableItemProps) => {
   const Component = card.component || CustomRssCard
 
   return (
-    <div ref={setNodeRef} style={style}>
-      <Component
-        meta={card}
-        className={clsx(isDragging && 'draggedBlock')}
-        withAds={withAds}
-        knob={
-          <DesktopBreakpoint>
-            <button className="blockHeaderDragButton" {...attributes} {...listeners}>
-              <MdOutlineDragIndicator />
-            </button>
-          </DesktopBreakpoint>
+    <div ref={setNodeRef} style={style} data-card-wrapper>
+      <Suspense
+        fallback={
+          <div className="card-shell overflow-hidden rounded-lg border border-card-border bg-card-bg">
+            <Placeholder />
+          </div>
         }
-      />
+      >
+        <Component
+          meta={card}
+          className={clsx(isDragging && 'rotate-3 opacity-50')}
+          withAds={withAds}
+          knob={
+            <DesktopBreakpoint>
+              <button
+                className="absolute left-0 top-0 hidden h-full w-12 cursor-grab items-center justify-center border-0 bg-transparent p-0 text-2xl text-[#96a2ae] opacity-0 transition-opacity duration-200 group-hover/card-header:flex group-hover/card-header:opacity-100 focus-visible:flex focus-visible:opacity-100"
+                {...attributes}
+                {...listeners}
+              >
+                <MdOutlineDragIndicator />
+              </button>
+            </DesktopBreakpoint>
+          }
+        />
+      </Suspense>
     </div>
   )
 }
@@ -69,7 +82,7 @@ export const DesktopCards = ({
 }) => {
   const AVAILABLE_CARDS = [...SUPPORTED_CARDS, ...userCustomCards]
   const { updateCardOrder } = useUserPreferences()
-  const cardsWrapperRef = useRef<HTMLDivElement>(null)
+  const [isDragging, setIsDragging] = useState(false)
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -79,7 +92,7 @@ export const DesktopCards = ({
   )
 
   const handleDragStart = () => {
-    cardsWrapperRef.current?.classList.add('snapDisabled')
+    setIsDragging(true)
   }
 
   const handleDragEnd = (event: DragEndEvent) => {
@@ -92,14 +105,14 @@ export const DesktopCards = ({
         return
       }
 
-      const oldIndex = previousCard.id
-      const newIndex = newCard.id
+      const oldIndex = cards.findIndex((card) => card.name === previousCard.name)
+      const newIndex = cards.findIndex((card) => card.name === newCard.name)
 
       updateCardOrder(oldIndex, newIndex)
       trackPageDrag()
     }
 
-    cardsWrapperRef.current?.classList.remove('snapDisabled')
+    setIsDragging(false)
   }
 
   const memoCards = useMemo(() => {
@@ -119,15 +132,24 @@ export const DesktopCards = ({
   }, [cards])
 
   return (
-    <div ref={cardsWrapperRef} className="Cards HorizontalScroll">
+    <div
+      data-cards-container="true"
+      className={clsx(
+        'cards-track relative box-border flex h-full flex-1 flex-nowrap gap-[var(--cards-gap)] overflow-y-hidden pt-5 md:pb-5 [scroll-snap-type:x_mandatory] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+        isDragging && 'snap-none'
+      )}
+    >
       <DndContext
         sensors={sensors}
         autoScroll={false}
+        onDragCancel={() => setIsDragging(false)}
         onDragEnd={handleDragEnd}
-        onDragStart={handleDragStart}>
+        onDragStart={handleDragStart}
+      >
         <SortableContext
           items={memoCards.map(({ id }) => id)}
-          strategy={horizontalListSortingStrategy}>
+          strategy={horizontalListSortingStrategy}
+        >
           {memoCards.map(({ id, card }, index) => {
             return <SortableItem key={id} id={id} card={card} withAds={index === 0} />
           })}

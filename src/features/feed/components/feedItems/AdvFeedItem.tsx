@@ -1,49 +1,20 @@
 import clsx from 'clsx'
-import { useAdStore } from 'src/features/adv/stores/AdStore'
-import { trackAdvOpen } from 'src/lib/analytics'
-import { BaseItemPropsType } from 'src/types'
-import { FeedItemHeader } from '../FeedItemHeader'
+import { AdvBanner } from 'src/features/adv'
+import { AdFeedItemData, BaseItemPropsType } from 'src/types'
 
-export const AdvFeedItem = ({ className }: BaseItemPropsType<any>) => {
-  const { ads, isLoading } = useAdStore()
-  const ad = ads.length > 0 ? ads.find((ad) => ad.type !== 'sticky-ad') : null
-
-  const onAdClick = () => {
-    if (ad?.id) {
-      trackAdvOpen(ad.id, {
-        source: 'card',
-      })
-    }
-  }
-
-  if (isLoading) {
-    return (
-      <div className="placeholder">
-        <div className="image"></div>
-        <div className="line"></div>
-        <div className="smallLine"></div>
-      </div>
-    )
-  }
-
-  if (!ad) {
-    return null
-  }
-
-  if (ad.type === 'large-img') {
-    return (
-      <div className={clsx(className, 'adv')}>
-        <div className="blockRow">
-          <div onClick={onAdClick}>
-            <FeedItemHeader title={ad.title || ''} image={ad.imageUrl} source="ad" url={ad.link} />
-            <div className="rowDetails">
-              <span className="rowItem feedSource verticalAligned">{ad.description}</span>
-            </div>
-          </div>
+export const AdvFeedItem = ({ className }: BaseItemPropsType<AdFeedItemData>) => (
+  <div
+    className={clsx('relative box-border flex w-full snap-start flex-col p-2 md:p-4', className)}
+  >
+    <AdvBanner
+      feedDisplay
+      loadingState={
+        <div className="flex h-24 w-full animate-pulse flex-row items-center gap-3 p-0 md:h-full md:min-h-48 md:flex-col md:items-stretch md:gap-4">
+          <div className="h-16 w-16 shrink-0 bg-placeholder-bg md:h-[70%] md:w-full" />
+          <div className="m-0 block h-[17px] flex-1 rounded bg-placeholder-bg md:w-full md:flex-none" />
+          <div className="mt-2 hidden h-3 w-full rounded bg-placeholder-bg md:block" />
         </div>
-      </div>
-    )
-  }
-
-  return null
-}
+      }
+    />
+  </div>
+)

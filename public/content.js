@@ -1,12 +1,37 @@
-const script = document.createElement('script')
-script.src = chrome.runtime.getURL('auth.js')
-document.documentElement.appendChild(script)
 const acceptedTypes = ['TOKEN_RECEIVED', 'ERROR_RECEIVED']
+const acceptedProviders = ['google', 'github']
+let oauthResultForwarded = false
 
-// Listen for messages from the injected script
+// Receive the OAuth callback from hackertab.dev and forward it once to the extension.
 window.addEventListener('message', (event) => {
-  if (event.source !== window || !event.data || !acceptedTypes.includes(event.data.type)) {
+  if (
+    event.source !== window ||
+    event.origin !== window.location.origin ||
+    !event.data ||
+    typeof event.data !== 'object' ||
+    !acceptedTypes.includes(event.data.type) ||
+    oauthResultForwarded
+  ) {
     return
   }
-  chrome.runtime.sendMessage({ ...event.data })
+
+  if (
+    event.data.type === 'TOKEN_RECEIVED' &&
+    (typeof event.data.access_token !== 'string' ||
+      !acceptedProviders.includes(event.data.provider))
+  ) {
+    return
+  }
+
+  if (event.data.type === 'ERROR_RECEIVED' && typeof event.data.error !== 'string') {
+    return
+  }
+
+  oauthResultForwarded = true
+  chrome.runtime.sendMessage({
+    type: event.data.type,
+    ...(event.data.type === 'TOKEN_RECEIVED'
+      ? { access_token: event.data.access_token, provider: event.data.provider }
+      : { error: event.data.error }),
+  })
 })

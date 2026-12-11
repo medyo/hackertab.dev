@@ -1,5 +1,5 @@
 import { MdAccessTime } from 'react-icons/md'
-import { CardItemWithActions } from 'src/components/Elements'
+import { CardItemWithActions, CardMetaContainer, CardMetaItem } from 'src/components/Elements'
 import { useUserPreferences } from 'src/stores/preferences'
 import { ArticleFeedItemData, BaseItemPropsType } from 'src/types'
 import { format } from 'timeago.js'
@@ -15,25 +15,26 @@ export const ArticleFeedItem = (props: BaseItemPropsType<ArticleFeedItemData>) =
       <CardItemWithActions
         source={analyticsTag}
         item={item}
+        containerClassName="p-2"
         cardItem={
           <>
             <FeedItemHeader {...item} />
             {listingMode === 'compact' && (
-              <div className="rowDetails">
-                <span className="rowItem feedSource verticalAligned">
+              <CardMetaContainer>
+                <CardMetaItem noWrap className="inline-flex items-center gap-1">
                   <FeedItemSource source={item.source} />
-                </span>
-              </div>
+                </CardMetaItem>
+              </CardMetaContainer>
             )}
             {listingMode === 'normal' && (
-              <div className="rowDetails">
-                <span className="rowItem feedSource verticalAligned">
+              <CardMetaContainer>
+                <CardMetaItem noWrap className="inline-flex items-center gap-1">
                   <FeedItemSource source={item.source} />
-                </span>
-                <span className="rowItem" title={new Date(item.date).toUTCString()}>
-                  <MdAccessTime className="rowItemIcon" /> {format(new Date(item.date))}
-                </span>
-              </div>
+                </CardMetaItem>
+                <CardMetaItem noWrap title={new Date(item.date).toUTCString()} icon={<MdAccessTime />}>
+                  {format(new Date(item.date))}
+                </CardMetaItem>
+              </CardMetaContainer>
             )}
           </>
         }

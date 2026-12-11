@@ -11,11 +11,19 @@ env:
   VITE_API_URL: ${{ secrets.API_URL }}
   VITE_FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
   VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
-  VITE_SENTRY_TOKEN: ${{ secrets.VITE_SENTRY_TOKEN }}
+  SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+
+permissions:
+  contents: read
+  id-token: write
 
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
+    concurrency:
+      group: prod-deployment
+      cancel-in-progress: false
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -34,12 +42,20 @@ jobs:
       - name: Build project
         run: yarn build:web
 
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: tag:github-action
+
       - name: Copy build to remote host
         uses: appleboy/scp-action@v0.1.4
         with:
           host: ${{ secrets.DEPLOY_SSH_HOST }}
           username: ${{ secrets.DEPLOY_SSH_USERNAME }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          source: 'dist/'
+          source: 'dist/web/*'
           target: '~/hackertab.dev'
           rm: true
+          strip_components: 2

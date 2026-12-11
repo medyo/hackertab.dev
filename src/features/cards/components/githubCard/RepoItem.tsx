@@ -1,4 +1,4 @@
-import { CardItemWithActions, CardLink } from 'src/components/Elements'
+import { CardItemWithActions, CardLink, CardMetaContainer, CardMetaItem } from 'src/components/Elements'
 
 import { VscRepoForked, VscStarFull } from 'react-icons/vsc'
 import { ColoredLanguagesBadge } from 'src/components/Elements'
@@ -30,7 +30,7 @@ const RepoItem = ({
       cardItem={
         <>
           <CardLink
-            className="githubTitle"
+            className="items-center text-[#0366d6]"
             link={item.url}
             analyticsAttributes={{
               [Attributes.POINTS]: item.stars_count,
@@ -42,35 +42,35 @@ const RepoItem = ({
             }}>
             <img
               src={`https://github.com/${item.owner}.png?size=64`}
-              className="rowTitleGithubIcon"
+              className="mr-1.5 inline-block size-4 rounded align-middle"
             />
             {item.owner}/{item.name}
           </CardLink>
-          <p className="rowDescription">{item.description}</p>
+          <CardMetaContainer as="p" layout="block">
+            {item.description}
+          </CardMetaContainer>
           {listingMode === 'normal' && (
-            <div className="rowDetails">
+            <CardMetaContainer>
               <ColoredLanguagesBadge languages={[item.technology]} />
               {numberWithCommas(item.stars_count) && (
-                <span className="rowItem">
-                  <VscStarFull className="rowItemIcon" /> {numberWithCommas(item.stars_count)} stars
-                </span>
+                <CardMetaItem noWrap icon={<VscStarFull />}>
+                  {numberWithCommas(item.stars_count)} stars
+                </CardMetaItem>
               )}
               {item.stars_in_range !== undefined && (
-                <span className="rowItem">
-                  <VscStarFull className="rowItemIcon" />{' '}
+                <CardMetaItem noWrap icon={<VscStarFull />}>
                   {numberWithCommas(item.stars_in_range || 0)} stars{' '}
                   {dateRange
                     ? dateRanges.find((d) => d.value === dateRange)?.label.toLowerCase()
                     : 'today'}
-                </span>
+                </CardMetaItem>
               )}
               {item.forks_count !== undefined && (
-                <span className="rowItem">
-                  <VscRepoForked className="rowItemIcon" /> {numberWithCommas(item.forks_count)}{' '}
-                  forks
-                </span>
+                <CardMetaItem noWrap icon={<VscRepoForked />}>
+                  {numberWithCommas(item.forks_count)} forks
+                </CardMetaItem>
               )}
-            </div>
+            </CardMetaContainer>
           )}
         </>
       }

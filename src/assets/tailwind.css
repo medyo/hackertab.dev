@@ -1,0 +1,194 @@
+@import './variables.css';
+@layer theme, base, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme inline {
+  --font-sans: 'Nunito', sans-serif;
+  --color-primary: var(--ht-color-primary);
+  --color-secondary: var(--ht-color-secondary);
+  --color-accent: var(--ht-color-accent);
+  --color-success: var(--ht-color-success);
+  --color-warning: var(--ht-color-warning);
+  --color-danger: var(--ht-color-danger);
+  --color-info: var(--ht-color-info);
+  --color-background: var(--ht-color-background);
+  --color-surface: var(--ht-color-surface);
+  --color-border: var(--ht-color-border);
+  --color-overlay: var(--ht-color-overlay);
+  --color-text-primary: var(--ht-color-text-primary);
+  --color-text-secondary: var(--ht-color-text-secondary);
+  --color-button-bg: var(--button-background-color);
+  --color-button-bg-hover: var(--button-hover-background-color);
+  --color-button-fg: var(--button-text-color);
+  --color-button-fg-hover: var(--button-hover-text-color);
+  --color-button-focus-bg: var(--dark-mode-background-color);
+  --color-button-focus-fg: var(--dark-mode-text-color);
+  --color-chip-bg: var(--chip-background);
+  --color-chip-fg: var(--chip-text);
+  --color-chip-active-bg: var(--chip-active-background);
+  --color-chip-active-fg: var(--chip-active-text);
+  --color-chip-delete-fg: var(--chip-delete-button-color);
+  --color-chip-alt-bg: var(--card-action-button-background);
+  --color-chip-alt-active-bg: var(--card-active-action-button-background);
+  --color-chip-alt-active-fg: var(--card-active-action-button-color);
+  --color-card-bg: var(--card-background-color);
+  --color-card-header-bg: var(--card-header-background-color);
+  --color-card-border: var(--card-border-color);
+  --color-card-header-fg: var(--card-header-text-color);
+  --color-card-divider: var(--card-content-divider);
+  --color-card-focus: var(--card-background-focus-color);
+  --color-card-actions-shadow: var(--card-actions-background-shadow);
+  --color-card-action-bg: var(--card-action-button-background);
+  --color-card-action-fg: var(--card-action-button-color);
+  --color-card-action-active-bg: var(--card-active-action-button-background);
+  --color-card-action-active-fg: var(--card-active-action-button-color);
+  --color-placeholder-bg: var(--placeholder-background-color);
+  --color-tag-bg: var(--tag-background-color);
+  --color-tag-border: var(--tag-border-color);
+  --color-tag-fg: var(--tag-text-color);
+  --color-primary-hover: var(--primary-hover-text-color);
+  --color-step-normal-border: var(--step-normal-border-color);
+  --color-step-normal-bg: var(--step-normal-background-color);
+  --color-step-normal-text: var(--step-normal-text-color);
+  --color-step-active-bg: var(--step-active-background-color);
+  --color-step-active-text: var(--step-active-text-color);
+  --color-step-line: var(--step-normal-border-color);
+  --color-step-line-active: var(--step-active-background-color);
+  --color-tabs-text: var(--horizontal-tabs-layout-text-color);
+  --color-tabs-active: var(--horizontal-tabs-layout-active-color);
+  --color-source-icon: var(--source-icon-color);
+  --color-information-panel-bg: var(--information-panel-background-color);
+  --color-information-panel-fg: var(--information-panel-text-color);
+  --color-tag-outline: var(--tag-outline-color);
+}
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--primary-text-color);
+    font-size: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: var(--primary-text-color);
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--card-content-divider);
+    opacity: 0.9;
+  }
+
+  code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  }
+
+  html {
+    --ht-card-shadow: none;
+    background: var(--background-color);
+    scroll-behavior: smooth;
+    overflow: hidden;
+  }
+
+  @media (max-width: 768px) {
+    ::-webkit-scrollbar {
+      width: 0;
+      background: transparent;
+    }
+  }
+
+  html[data-theme='light'] {
+    --ht-card-shadow: 0 0 20px var(--card-border-color);
+  }
+}
+
+@media (min-width: 768px) {
+  html {
+    --max-layout-cards-count: 2;
+  }
+}
+
+@media (min-width: 1200px) {
+  html {
+    --max-layout-cards-count: 4;
+  }
+}
+
+@media (min-width: 1800px) {
+  html {
+    --max-layout-cards-count: 5;
+  }
+}
+
+@media (min-width: 2048px) {
+  html {
+    --max-layout-cards-count: 6;
+  }
+}
+
+@utility card-shell {
+  width: 100%;
+  height: 100%;
+  box-shadow: var(--ht-card-shadow);
+}
+
+@utility cards-track {
+  & > [data-card-wrapper] {
+    min-width: 0;
+    flex: 0 0 var(--visible-card-width);
+  }
+}
+
+@utility app-scrollbar {
+  scrollbar-color: var(--scrollbar-accent-color) var(--scrollbar-background-color);
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+
+  &::-webkit-scrollbar-track {
+    border-radius: 9999px;
+    background: var(--scrollbar-background-color);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border: 2px solid var(--scrollbar-background-color);
+    border-radius: 9999px;
+    background: var(--scrollbar-accent-color);
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--card-header-text-color);
+  }
+}
+
+@utility card-menu-item {
+  color: var(--ht-color-text-primary) !important;
+
+  &.szh-menu__item--disabled {
+    cursor: not-allowed !important;
+    color: var(--ht-color-text-secondary) !important;
+    opacity: 0.6 !important;
+  }
+
+  &.szh-menu__item--hover {
+    background: var(--app-name-text-color) !important;
+    color: var(--ht-color-background) !important;
+  }
+}
+
+@utility search-input-shadow {
+  box-shadow: 0 0 20px var(--card-border-color);
+}
+
+@utility animate-spin-slow {
+  animation: spin 1.5s linear infinite;
+}

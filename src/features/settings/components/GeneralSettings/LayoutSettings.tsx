@@ -10,6 +10,7 @@ import Select, {
 import { identifyDisplayLayout, trackDisplayTypeChange } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Layout } from 'src/types'
+import { SettingsField, SettingsFormRow, SettingsOptionLabel } from '../ui'
 
 type LayoutOption = {
   label: string
@@ -22,12 +23,55 @@ const Layouts: LayoutOption[] = [
   { value: 'cards', label: 'Cards', icon: <TfiLayoutColumn4Alt /> },
 ]
 
+const selectStyles = {
+  control: (base: any) => ({
+    ...base,
+    backgroundColor: 'var(--card-background-color)',
+    borderColor: 'var(--tag-border-color)',
+  }),
+  indicatorSeparator: (base: any) => ({
+    ...base,
+    backgroundColor: 'var(--tag-secondary-color)',
+  }),
+  dropdownIndicator: (base: any) => ({
+    ...base,
+    color: 'var(--tag-secondary-color)',
+  }),
+  menu: (base: any) => ({
+    ...base,
+    backgroundColor: 'var(--card-background-color)',
+  }),
+  option: (base: any, state: any) => ({
+    ...base,
+    backgroundColor: state.isFocused
+      ? 'var(--tag-background-color)'
+      : 'var(--card-background-color)',
+    color: state.isFocused ? 'var(--tag-text-color)' : 'var(--tag-input-background)',
+  }),
+  singleValue: (base: any) => ({
+    ...base,
+    color: 'var(--primary-text-color)',
+  }),
+  multiValue: (base: any) => ({
+    ...base,
+    backgroundColor: 'var(--tag-background-color)',
+    borderColor: 'var(--tag-background-color)',
+    borderRadius: 20,
+  }),
+  multiValueLabel: (base: any) => ({
+    ...base,
+    color: 'var(--tag-text-color)',
+  }),
+  multiValueRemove: (base: any) => ({
+    ...base,
+    borderRadius: 20,
+    color: 'var(--tag-secondary-color)',
+  }),
+}
+
 const IconOption = (props: OptionProps<LayoutOption, false, GroupBase<LayoutOption>>) => (
   <components.Option {...props}>
-    <div className="optionIcon">
-      {props.data.icon}
-      {props.data.label}
-    </div>
+    <SettingsOptionLabel icon={props.data.icon} label={props.data.label} />
   </components.Option>
 )
 
@@ -35,10 +79,7 @@ const SingleIconOption = (
   props: SingleValueProps<LayoutOption, false, GroupBase<LayoutOption>>
 ) => (
   <components.SingleValue {...props}>
-    <div className="optionIcon">
-      {props.data.icon}
-      {props.data.label}
-    </div>
+    <SettingsOptionLabel icon={props.data.icon} label={props.data.label} />
   </components.SingleValue>
 )
 
@@ -55,29 +96,22 @@ export const LayoutSettings = () => {
     trackDisplayTypeChange(selectedOption.value)
   }
 
-  const getDefaultValue = (): LayoutOption | undefined => {
-    return Layouts.find((e) => e.value === layout)
-  }
-
   return (
-    <div className="settingRow">
-      <p className="settingTitle">Layout Style</p>
-      <div className="settingContent">
-        <div className="form">
-          <div style={{ flex: 1 }}>
-            <Select
-              options={Layouts}
-              components={{ Option: IconOption, SingleValue: SingleIconOption }}
-              isMulti={false}
-              isClearable={false}
-              isSearchable={false}
-              defaultValue={getDefaultValue()}
-              classNamePrefix={'hackertab'}
-              onChange={onPeriodSelect}
-            />
-          </div>
+    <SettingsField title="Layout Style">
+      <SettingsFormRow>
+        <div className="flex-1">
+          <Select
+            options={Layouts}
+            components={{ Option: IconOption, SingleValue: SingleIconOption }}
+            isMulti={false}
+            isClearable={false}
+            isSearchable={false}
+            value={Layouts.find((option) => option.value === layout) ?? null}
+            styles={selectStyles}
+            onChange={onPeriodSelect}
+          />
         </div>
-      </div>
-    </div>
+      </SettingsFormRow>
+    </SettingsField>
   )
 }

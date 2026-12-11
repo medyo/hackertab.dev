@@ -1,5 +1,11 @@
 import { BiCommentDetail } from 'react-icons/bi'
-import { CardItemWithActions, CardLink } from 'src/components/Elements'
+import {
+  CardCompactCounter,
+  CardItemWithActions,
+  CardLink,
+  CardMetaContainer,
+  CardMetaItem,
+} from 'src/components/Elements'
 
 import { MdAccessTime } from 'react-icons/md'
 import { ColoredLanguagesBadge } from 'src/components/Elements'
@@ -31,33 +37,21 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
               [Attributes.LANGUAGE]: selectedTag?.value,
             }}>
             {listingMode === 'compact' && (
-              <div className="counterWrapper">
-                <AiTwotoneHeart />
-                <span className="value">{item.points_count || 0}</span>
-              </div>
+              <CardCompactCounter icon={<AiTwotoneHeart />} value={item.points_count || 0} />
             )}
-            <div className="subTitle">{item.title}</div>
+            <div>{item.title}</div>
           </CardLink>
 
           {listingMode === 'normal' && (
             <>
-              <p className="rowDescription">
-                <span className="rowItem">
-                  <MdAccessTime className={'rowTitleIcon'} />
-                  {format(new Date(item.published_at))}
-                </span>
-                <span className="rowItem">
-                  <BiCommentDetail className={'rowTitleIcon'} />
-                  {item.comments_count || 0} comments
-                </span>
-                <span className="rowItem">
-                  <AiTwotoneHeart className={'rowTitleIcon'} />
-                  {item.points_count || 0} reactions
-                </span>
-              </p>
-              <p className="rowDetails">
+              <CardMetaContainer as="p" layout="block">
+                <CardMetaItem icon={<MdAccessTime />}>{format(new Date(item.published_at))}</CardMetaItem>
+                <CardMetaItem icon={<BiCommentDetail />}>{item.comments_count || 0} comments</CardMetaItem>
+                <CardMetaItem icon={<AiTwotoneHeart />}>{item.points_count || 0} reactions</CardMetaItem>
+              </CardMetaContainer>
+              <CardMetaContainer as="p">
                 <ColoredLanguagesBadge languages={item.tags.slice(0, 3)} />
-              </p>
+              </CardMetaContainer>
             </>
           )}
         </>

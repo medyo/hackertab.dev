@@ -1,14 +1,19 @@
 import useInfiniteScroll from 'react-infinite-scroll-hook'
-import { PropagateLoader } from 'react-spinners'
-import { useGetFeed } from 'src/features/cards'
+import PropagateLoader from 'react-spinners/PropagateLoader'
 import { trackFeedScroll } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { FeedItemData } from 'src/types'
-import './feed.css'
+import { useGetFeed } from '../api/getFeed'
 import { FeedItem } from './feedItems/FeedItem'
 
+const FEED_LAYOUT_CLASS =
+  'grid grid-cols-1 gap-4 ml-[1%] pr-[1%] [scroll-margin-top:12px] md:grid-cols-2 lg:grid-cols-3 [&>*]:box-border [&>*]:max-w-full [&>*]:overflow-hidden'
+const FEED_ITEM_CLASS =
+  'flex w-full flex-col rounded-[10px] border border-card-border bg-card-bg shadow-[var(--feed-card-shadow)] transition-all duration-200 ease-in-out hover:scale-[1.01] hover:opacity-90'
+
 export const Feed = () => {
-  const { userSelectedTags } = useUserPreferences()
+  const { userSelectedTags, activeUserTag } = useUserPreferences()
+  const activeTag = userSelectedTags.find((tag) => tag.value === activeUserTag)
   const {
     data: feed,
     isLoading,
@@ -19,7 +24,7 @@ export const Feed = () => {
     isFetchingNextPage,
     fetchNextPage,
   } = useGetFeed({
-    tags: userSelectedTags.map((tag) => tag.label.toLocaleLowerCase()),
+    tags: (activeTag ? [activeTag] : userSelectedTags).map((tag) => tag.label.toLocaleLowerCase()),
     config: {
       select: (data) => {
         return {
@@ -57,14 +62,16 @@ export const Feed = () => {
 
   if (isInitialLoading) {
     return (
-      <div className="feed feedLoading">
+      <div className={FEED_LAYOUT_CLASS}>
         {Array.from({
           length: 10,
         }).map((_, index) => (
-          <div className="feedItem placeholder" key={`loading-${index}`}>
-            <div className="image"></div>
-            <div className="line"></div>
-            <div className="smallLine"></div>
+          <div className={FEED_ITEM_CLASS} key={`loading-${index}`}>
+            <div className="flex min-h-[360px] w-full animate-pulse flex-col gap-4 p-3">
+              <div className="h-[70%] w-full bg-placeholder-bg" />
+              <div className="m-0 block h-[17px] w-full rounded bg-placeholder-bg" />
+              <div className="mt-2 block h-3 w-full rounded bg-placeholder-bg" />
+            </div>
           </div>
         ))}
       </div>
@@ -72,14 +79,22 @@ export const Feed = () => {
   }
 
   return (
-    <div ref={rootRef} className="feed scrollable" style={{ overflow: 'auto', maxHeight: '100%' }}>
+    <div ref={rootRef} className={`${FEED_LAYOUT_CLASS} app-scrollbar max-h-full overflow-auto`}>
       {(feed?.pages.flatMap((page) => page.data) || []).map((article, index) => {
         return (
-          <FeedItem item={article} key={article.id} analyticsTag={'feed'} className="feedItem" />
+          <FeedItem
+            item={article}
+            key={article.id}
+            analyticsTag={'feed'}
+            className={FEED_ITEM_CLASS}
+          />
         )
       })}
       {hasNextPage && (
-        <div className="feedLoading" ref={infiniteRef}>
+        <div
+          className="col-[1/-1] mb-5 flex flex-col items-center justify-center py-4"
+          ref={infiniteRef}
+        >
           <PropagateLoader color={'#A9B2BD'} loading={true} size={8} />
         </div>
       )}
