@@ -8,9 +8,12 @@ import { AppErrorBoundary } from 'src/providers/AppErrorBoundary'
 import { useUserPreferences } from 'src/stores/preferences'
 import { resolveThemePreference } from 'src/utils/ThemeUtils'
 import { AppRoutes } from './routes/AppRoutes'
+import { installChunkLoadRecovery } from './utils/chunkLoadRecovery'
 
 import { createRoot } from 'react-dom/client'
 import { initSentry } from './lib/sentry'
+
+installChunkLoadRecovery()
 
 const container = document.getElementById('root')
 if (!container) {
