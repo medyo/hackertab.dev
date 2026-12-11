@@ -17,6 +17,7 @@ import {
 
 export type UserPreferencesState = {
   userSelectedTags: Tag[]
+  activeUserTag: string | null
   layout: Layout
   theme: Theme
   openLinksNewTab: boolean
@@ -48,6 +49,7 @@ type UserPreferencesStoreActions = {
   setCards: (selectedCards: SelectedCard[]) => void
   removeCard: (cardName: string) => void
   setTags: (selectedTags: Tag[]) => void
+  setActiveUserTag: (tag: string | null) => void
   followTag: (tag: Tag) => void
   unfollowTag: (tag: Tag) => void
   setMaxVisibleCards: (maxVisibleCards: number) => void
@@ -74,6 +76,7 @@ export const useUserPreferences = create(
         },
       ],
       occupation: null,
+      activeUserTag: null,
       layout: 'cards',
       cardsSettings: {},
       maxVisibleCards: 4,
@@ -100,6 +103,26 @@ export const useUserPreferences = create(
       setOpenLinksNewTab: (openLinksNewTab: boolean) => set({ openLinksNewTab }),
       setCards: (selectedCards: SelectedCard[]) => set({ cards: selectedCards }),
       setTags: (selectedTags: Tag[]) => set({ userSelectedTags: selectedTags }),
+      setActiveUserTag: (tag) =>
+        set((state) => ({
+          activeUserTag: tag,
+          cardsSettings: tag
+            ? {
+                ...state.cardsSettings,
+                ...Object.fromEntries(
+                  state.cards.map((card) => [
+                    card.name,
+                    { ...state.cardsSettings[card.name], language: tag },
+                  ])
+                ),
+              }
+            : Object.fromEntries(
+                Object.entries(state.cardsSettings).map(([card, settings]) => [
+                  card,
+                  { ...settings, language: undefined },
+                ])
+              ),
+        })),
       setMaxVisibleCards: (maxVisibleCards: number) => set({ maxVisibleCards }),
       setCardSettings: (card: string, settings: CardSettingsType) =>
         set((state) => ({

@@ -12,7 +12,8 @@ const FEED_ITEM_CLASS =
   'flex w-full flex-col rounded-[10px] border border-card-border bg-card-bg shadow-[var(--feed-card-shadow)] transition-all duration-200 ease-in-out hover:scale-[1.01] hover:opacity-90'
 
 export const Feed = () => {
-  const { userSelectedTags } = useUserPreferences()
+  const { userSelectedTags, activeUserTag } = useUserPreferences()
+  const activeTag = userSelectedTags.find((tag) => tag.value === activeUserTag)
   const {
     data: feed,
     isLoading,
@@ -23,7 +24,7 @@ export const Feed = () => {
     isFetchingNextPage,
     fetchNextPage,
   } = useGetFeed({
-    tags: userSelectedTags.map((tag) => tag.label.toLocaleLowerCase()),
+    tags: (activeTag ? [activeTag] : userSelectedTags).map((tag) => tag.label.toLocaleLowerCase()),
     config: {
       select: (data) => {
         return {
