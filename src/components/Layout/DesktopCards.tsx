@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useState } from 'react'
+import { Suspense, useMemo, useRef, useState } from 'react'
 //import SortableList, { SortableItem } from 'react-easy-sort'
 import {
   DndContext,
@@ -76,6 +76,7 @@ export const DesktopCards = ({
 }) => {
   const AVAILABLE_CARDS = [...SUPPORTED_CARDS, ...userCustomCards]
   const { updateCardOrder } = useUserPreferences()
+  const cardsContainerRef = useRef<HTMLDivElement>(null)
   const [isDragging, setIsDragging] = useState(false)
 
   const sensors = useSensors(
@@ -91,6 +92,7 @@ export const DesktopCards = ({
 
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event
+    setIsDragging(false)
 
     if (active.id !== over?.id) {
       const previousCard = cards.find((card) => card.name === active.id)
@@ -105,8 +107,6 @@ export const DesktopCards = ({
       updateCardOrder(oldIndex, newIndex)
       trackPageDrag()
     }
-
-    setIsDragging(false)
   }
 
   const memoCards = useMemo(() => {
@@ -127,15 +127,19 @@ export const DesktopCards = ({
 
   return (
     <div
+      ref={cardsContainerRef}
       data-cards-container="true"
       className={clsx(
-        'cards-track relative box-border flex h-full flex-1 flex-nowrap gap-[var(--cards-gap)] overflow-y-hidden pt-5 md:pb-5 [scroll-snap-type:x_mandatory] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
-        isDragging && 'snap-none'
+        'cards-track relative box-border flex h-full flex-1 flex-nowrap gap-[var(--cards-gap)] overflow-x-auto overflow-y-hidden pt-5 md:pb-5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+        isDragging ? '[scroll-snap-type:none]' : '[scroll-snap-type:x_mandatory]'
       )}
     >
       <DndContext
         sensors={sensors}
-        autoScroll={false}
+        autoScroll={{
+          canScroll: (element) => element === cardsContainerRef.current,
+          threshold: { x: 0.15, y: 0 },
+        }}
         onDragCancel={() => setIsDragging(false)}
         onDragEnd={handleDragEnd}
         onDragStart={handleDragStart}
