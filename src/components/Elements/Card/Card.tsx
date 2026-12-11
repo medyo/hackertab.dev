@@ -66,7 +66,7 @@ export const Card = React.forwardRef<HTMLDivElement, RootCardProps>(
           </div>
         )}
 
-        <div className="app-scrollbar flex grow flex-col overflow-x-hidden overflow-y-auto">
+        <div className="app-scrollbar flex grow flex-col overflow-x-hidden overflow-y-auto [scroll-snap-type:y_mandatory]">
           {children}
         </div>
       </div>
