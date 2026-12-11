@@ -23,4 +23,7 @@ cd dist/firefox/ && zip -r ../../firefox_extension.zip * -x "*.DS_Store" "web_ma
 
 #
 echo 'Zip the source code'
-zip -r source_code.zip 'public/' 'script/' 'src' 'LICENSE' 'package.json' 'yarn.lock' 'README.md' 'vite.config.mjs' 'tsconfig.json' -x "*.DS_Store" '.env*'
+zip -r source_code.zip \
+    'public/' 'script/' 'src' 'index.html' 'LICENSE' 'package.json' 'yarn.lock' \
+    'README.md' 'vite.config.mjs' 'tsconfig.json' 'tsconfig.node.json' \
+    -x "*.DS_Store" '.env*' '*/.env*'
