@@ -116,9 +116,9 @@ export const Header = () => {
                   src={user?.imageURL}
                   alt="Profile"
                 />
-                <div className="absolute bottom-[-8px] left-0 right-0 inline-block text-white">
-                  <span className="relative inline-flex items-center justify-center rounded-xl border-2 border-background bg-[#f88e0c] px-1.5 py-px pl-[22px] text-[11px] font-bold text-white">
-                    <StreakIcon className="absolute left-0 top-[-2px] w-[2.2em] drop-shadow-[0_-4px_4px_rgb(0_0_0_/_0.4)]" />{' '}
+                <div className="absolute bottom-[-8px] left-0 right-0 inline-block leading-[1.15] text-white">
+                  <span className="inline-flex items-center justify-center rounded-xl border-2 border-background bg-[#f88e0c] px-1.5 py-px pl-[22px] text-[11px] font-bold text-white">
+                    <StreakIcon className="absolute left-[-1.5px] top-[-1.5px] w-[2em] drop-shadow-[0_-4px_4px_rgb(0_0_0_/_0.4)]" />{' '}
                     {user?.streak || 1}
                   </span>
                 </div>
