@@ -5,7 +5,6 @@ import { Article, CardPropsType } from 'src/types'
 import { useGetSourceArticles } from '../../api/getSourceArticles'
 import { useLazyListLoad } from '../../hooks/useLazyListLoad'
 import { useSelectedTags } from '../../hooks/useSelectedTags'
-import { MemoizedCardHeader } from '../CardHeader'
 import { MemoizedCardSettings } from '../CardSettings'
 import ArticleItem from './ArticleItem'
 
@@ -17,7 +16,7 @@ export function GenericArticleCard(props: CardPropsType) {
   const {
     queryTags,
     selectedTag,
-    cardSettings: { sortBy, language } = {},
+    cardSettings: { sortBy } = {},
   } = useSelectedTags({
     source: meta.value,
     fallbackTag: GLOBAL_TAG,
@@ -46,21 +45,13 @@ export function GenericArticleCard(props: CardPropsType) {
   return (
     <Card
       ref={ref}
-      titleComponent={
-        <MemoizedCardHeader
-          source={meta.value}
-          label={meta.label}
-          fallbackTag={GLOBAL_TAG}
-          selectedTag={selectedTag}
-        />
-      }
+      titleComponent={<>{meta.label}</>}
       settingsComponent={
         <MemoizedCardSettings
           url={meta.link}
           id={meta.value}
-          globalTag={GLOBAL_TAG}
           sortBy={sortBy}
-          language={language || GLOBAL_TAG.value}
+          showLanguageFilter={false}
           showDateRangeFilter={false}
         />
       }

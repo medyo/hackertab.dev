@@ -101,7 +101,26 @@ export const useUserPreferences = create(
       setListingMode: (listingMode: ListingMode) => set({ listingMode }),
       setTheme: (theme: Theme) => set({ theme }),
       setOpenLinksNewTab: (openLinksNewTab: boolean) => set({ openLinksNewTab }),
-      setCards: (selectedCards: SelectedCard[]) => set({ cards: selectedCards }),
+      setCards: (selectedCards: SelectedCard[]) =>
+        set((state) => {
+          const activeUserTag = state.activeUserTag
+          return {
+            cards: selectedCards,
+            cardsSettings: activeUserTag
+              ? {
+                  ...state.cardsSettings,
+                  ...Object.fromEntries(
+                    selectedCards
+                      .filter((card) => !state.cards.some((current) => current.name === card.name))
+                      .map((card) => [
+                        card.name,
+                        { ...state.cardsSettings[card.name], language: activeUserTag },
+                      ])
+                  ),
+                }
+              : state.cardsSettings,
+          }
+        }),
       setTags: (selectedTags: Tag[]) => set({ userSelectedTags: selectedTags }),
       setActiveUserTag: (tag) =>
         set((state) => ({
