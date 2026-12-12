@@ -24,7 +24,7 @@ export const Feed = () => {
     isFetchingNextPage,
     fetchNextPage,
   } = useGetFeed({
-    tags: (activeTag ? [activeTag] : userSelectedTags).map((tag) => tag.label.toLocaleLowerCase()),
+    tags: (activeTag ? [activeTag] : userSelectedTags).map((tag) => tag.value),
     config: {
       select: (data) => {
         return {
