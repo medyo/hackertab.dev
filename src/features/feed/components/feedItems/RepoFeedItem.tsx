@@ -18,7 +18,7 @@ export const RepoFeedItem = (props: BaseItemPropsType<GithubFeedItemData>) => {
       <CardItemWithActions
         source={analyticsTag}
         item={item}
-        containerClassName="p-2"
+        containerClassName="flex-1 p-2"
         cardItem={
           <>
             <FeedItemHeader
