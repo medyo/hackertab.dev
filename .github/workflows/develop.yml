@@ -10,7 +10,7 @@ env:
   VITE_API_URL: 'https://api-dev.hackertab.dev/'
   VITE_FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
   VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
-  SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+  SENTRY_AUTH_TOKEN: ${{ secrets.VITE_SENTRY_TOKEN }}
 
 permissions:
   contents: read
