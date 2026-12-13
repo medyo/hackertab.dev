@@ -4,6 +4,7 @@ import { BsRssFill } from 'react-icons/bs'
 import { SUPPORTED_CARDS } from 'src/config/supportedCards'
 import { useUserPreferences } from 'src/stores/preferences'
 import { SelectedCard } from 'src/types'
+import { centerElementInScrollContainer } from 'src/utils/scroll'
 
 type MobileSourceNavigationProps = {
   selectedCard: SelectedCard
@@ -35,7 +36,10 @@ export const MobileSourceNavigation = ({
             )}
             aria-label={constantCard?.label || card.name}
             aria-pressed={isSelected}
-            onClick={() => setSelectedCard(card)}
+            onClick={(event) => {
+              setSelectedCard(card)
+              centerElementInScrollContainer(event.currentTarget)
+            }}
           >
             {React.isValidElement(constantCard?.icon) ? (
               <span
