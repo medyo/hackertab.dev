@@ -22,7 +22,7 @@ html {
   /* Tailwind compatibility tokens (defaults prevent unset vars before theme class mounts). */
   --ht-color-primary: #0366d6;
   --ht-color-secondary: #253b53;
-  --ht-color-accent: #00aaff;
+  --ht-color-accent: #1474e2;
   --ht-color-success: #18bc2d;
   --ht-color-warning: #ee802f;
   --ht-color-danger: #ff4d4f;
@@ -132,7 +132,6 @@ html[data-theme='dark'] {
   /* Tailwind compatibility tokens for dark mode. */
   --ht-color-primary: var(--tooltip-accent-color);
   --ht-color-secondary: var(--dark-mode-background-color);
-  --ht-color-accent: var(--dark-mode-text-color);
   --ht-color-success: #18bc2d;
   --ht-color-warning: #ee802f;
   --ht-color-danger: #ff4d4f;

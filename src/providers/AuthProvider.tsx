@@ -31,6 +31,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       return Promise.resolve()
     }
 
+    setAuthError(null)
+    closeAuthModal()
     setConnecting(true)
     const authProvider =
       provider === 'google'
@@ -64,7 +66,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             variant: 'success',
           })
         }
-        closeAuthModal()
         navigate(window.location.pathname, { replace: true })
       })
       .finally(() => {
@@ -98,6 +99,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
               message: OAUTH_ERRORS[error] || OAUTH_ERRORS['default'],
             })
           }
+          openAuthModal()
         })
       } else if (message.type === 'ERROR_RECEIVED') {
         const { error } = message

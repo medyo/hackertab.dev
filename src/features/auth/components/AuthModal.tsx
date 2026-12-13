@@ -47,40 +47,54 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
           })
         })
     },
-    [getOauthLink]
+    [getOauthLink, setAuthError]
   )
 
-  const signIn = useCallback(async (provider: AuthProvider) => {
-    setSelectedProvider(provider)
-    setAuthError(null)
+  const signIn = useCallback(
+    async (provider: AuthProvider) => {
+      setSelectedProvider(provider)
+      setAuthError(null)
 
-    if (BUILD_TARGET === 'web') {
-      requestOauthLink(provider)
-    } else {
-      const permissionCheck = await checkHostPermissions()
-
-      if (!permissionCheck) {
-        setAuthError({
-          message: 'Hackertab needs permission to Sign in, Please request it and try again',
-        })
-      } else {
+      if (BUILD_TARGET === 'web') {
         requestOauthLink(provider)
+      } else {
+        const permissionCheck = await checkHostPermissions()
+
+        if (!permissionCheck) {
+          setAuthError({
+            message:
+              'To finish signing in, Hackertab needs signin permission. Click “Allow sign-in”, then approve the Firefox permission prompt.',
+            retry: { label: 'Allow sign-in' },
+          })
+        } else {
+          requestOauthLink(provider)
+        }
       }
-    }
-  }, [])
+    },
+    [requestOauthLink, setAuthError]
+  )
 
   const requestMissingPermission = useCallback(async () => {
-    const permissionRequest = await requestHostPermissions()
-
-    if (!permissionRequest) {
-      setAuthError({
-        message: 'Permission not granted, Request it again',
-      })
-    } else {
+    try {
+      const permissionRequest = await requestHostPermissions()
+      if (!permissionRequest) {
+        setAuthError({
+          message:
+            'Sign-in permission wasn’t granted. Click “Allow sign-in” to try again, then approve the Firefox prompt.',
+          retry: { label: 'Allow sign-in' },
+        })
+        return
+      }
       setAuthError(null)
       requestOauthLink(selectedProvider)
+    } catch {
+      setAuthError({
+        message:
+          'Couldn’t request sign-in permission. Open Firefox’s Add-ons Manager, select Hackertab, and allow access to hackertab.dev under Permissions. Then try signing in again.',
+        retry: { label: 'Try again' },
+      })
     }
-  }, [])
+  }, [requestOauthLink, selectedProvider, setAuthError])
 
   return (
     <Modal
@@ -91,8 +105,7 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
         title: 'Join Hackertab',
         icon: <IoHeartCircle className="text-xl" />,
       }}
-      className="md:max-w-sm"
-    >
+      className="md:max-w-sm">
       <div>
         <p className="p-5 text-center text-base">
           Create an account to sync, save bookmarks, and earn rewards.
@@ -105,8 +118,7 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
               signIn(githubAuthProvider)
             }}
             className="relative"
-            size="medium"
-          >
+            size="medium">
             {providerId === 'github.com' && (
               <span className="absolute -right-1.5 -top-1.5 rounded-xl bg-accent px-1 text-xs text-white">
                 Last used
@@ -119,8 +131,7 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
             startIcon={<FcGoogle className="text-2xl" />}
             onClick={() => signIn(googleAuthProvider)}
             className="relative"
-            size="medium"
-          >
+            size="medium">
             {providerId === 'google.com' && (
               <span className="absolute -right-1.5 -top-1.5 rounded-xl bg-accent px-1 text-xs text-white">
                 Last used
@@ -130,10 +141,10 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
           </Button>
         </div>
         {authError && (
-          <div className="flex flex-row justify-center rounded-md border border-red-300 bg-red-500/10 p-2">
+          <div className="flex flex-col items-center justify-center gap-2 rounded-md border border-red-300 bg-red-500/10 p-2">
             <p className="text-center text-xs text-red-500">{authError.message}</p>
             {authError.retry && (
-              <Button onClick={() => requestMissingPermission()} size="small" className="flex-1">
+              <Button onClick={() => requestMissingPermission()} size="small">
                 {authError.retry.label}
               </Button>
             )}
