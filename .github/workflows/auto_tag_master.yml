@@ -117,7 +117,6 @@ jobs:
           NEW_TAG: ${{ steps.tag_version.outputs.new_tag }}
         run: |
           new_version="${NEW_TAG#v}"
-          # Updates package.json and package-lock.json (if present) together.
           npm version "$new_version" --no-git-tag-version --allow-same-version --ignore-scripts
 
       - name: Commit package changes
@@ -125,7 +124,7 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v6
         with:
           commit_message: 'ci: Bump package version to ${{ steps.tag_version.outputs.new_tag }}'
-          file_pattern: package.json package-lock.json
+          file_pattern: package.json
 
       - name: Tag branch
         if: steps.gate.outputs.release == 'true' && !inputs.dry_run
