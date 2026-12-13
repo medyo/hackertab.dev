@@ -1,9 +1,8 @@
 export type SearchEngineType = {
   url: string
   label: string
-  logo?: string
-  className?: string
   default?: boolean
+  requiresLightLogoBackground?: boolean
 }
 
 export type SelectedCard = {
@@ -15,13 +14,6 @@ export type SelectedCard = {
 export type SelectedTag = {
   label: string
   value: string
-}
-
-export type SearchEngine = {
-  url: string
-  label: string
-  logo: React.FunctionComponent<React.SVGProps<SVGSVGElement>>
-  className?: string
 }
 
 export type Layout = 'grid' | 'cards'
@@ -113,6 +105,7 @@ export type Conference = BaseEntry & {
 
 export type SupportedCardType = {
   value: string
+  category?: 'platforms' | 'company-blogs' | 'newsletters'
   analyticsTag: string
   label: string
   link?: string

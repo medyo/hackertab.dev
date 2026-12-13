@@ -1,6 +1,4 @@
-import React, { useEffect } from 'react'
-import BeatLoader from 'react-spinners/BeatLoader'
-import { useAsyncError } from 'src/hooks/useAsyncError'
+import React, { createContext, useContext, useEffect } from 'react'
 import { useGetRemoteConfig } from '../api/getRemoteConfig'
 import { useRemoteConfigStore } from '../stores/remoteConfig'
 
@@ -8,21 +6,35 @@ type ConfigurationWrapperProps = {
   children: React.ReactNode
 }
 
+type RemoteConfigStatus = {
+  isLoading: boolean
+  isError: boolean
+  retry: () => void
+}
+
+const RemoteConfigStatusContext = createContext<RemoteConfigStatus>({
+  isLoading: true,
+  isError: false,
+  retry: () => undefined,
+})
+
+export const useRemoteConfigStatus = () => useContext(RemoteConfigStatusContext)
+
 export const ConfigurationWrapper = ({ children }: ConfigurationWrapperProps) => {
   const setRemoteConfig = useRemoteConfigStore((s) => s.setRemoteConfig)
+  const hasRemoteConfig = useRemoteConfigStore((s) => s.hasRemoteConfig)
 
   const {
     isLoading,
     isError,
-    error,
     data: remoteConfig,
+    refetch,
   } = useGetRemoteConfig({
     config: {
       staleTime: 3600000, //1 Hour
       cacheTime: 86400000, // 1 Day
     },
   })
-  const throwError = useAsyncError()
 
   useEffect(() => {
     if (remoteConfig) {
@@ -30,19 +42,17 @@ export const ConfigurationWrapper = ({ children }: ConfigurationWrapperProps) =>
     }
   }, [remoteConfig, setRemoteConfig])
 
-  if (isLoading) {
-    return (
-      <div className="appLoading">
-        <BeatLoader color={'#A9B2BD'} loading={true} size={15} />
-      </div>
-    )
-  }
-
-  if (isError || !remoteConfig) {
-    throwError(
-      error ?? 'Could not fetch configuration data, Make sure you are connected to the internet.'
-    )
-  }
-
-  return <>{children}</>
+  return (
+    <RemoteConfigStatusContext.Provider
+      value={{
+        isLoading: !hasRemoteConfig && isLoading,
+        isError: !hasRemoteConfig && isError,
+        retry: () => {
+          void refetch()
+        },
+      }}
+    >
+      {children}
+    </RemoteConfigStatusContext.Provider>
+  )
 }

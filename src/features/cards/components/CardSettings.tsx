@@ -1,5 +1,7 @@
 import { Menu, MenuDivider, MenuItem, SubMenu } from '@szhsin/react-menu'
-import { memo, useCallback, useMemo } from 'react'
+import '@szhsin/react-menu/dist/index.css'
+import '@szhsin/react-menu/dist/transitions/zoom.css'
+import { Fragment, memo, useCallback, useMemo } from 'react'
 import { AiOutlineCode } from 'react-icons/ai'
 import { BsBoxArrowInUpRight } from 'react-icons/bs'
 import { FiFilter } from 'react-icons/fi'
@@ -12,6 +14,7 @@ import { ref } from 'src/config'
 import { useUserPreferences } from 'src/stores/preferences'
 import { useShallow } from 'zustand/shallow'
 import { MY_LANGUAGES_OPTION } from '../config'
+import { useCardLanguageOptions } from '../hooks/useCardLanguageOptions'
 
 type SortOption = { label: string; value: string; icon?: React.ReactNode }
 
@@ -29,6 +32,10 @@ type CardSettingsProps = {
 
 const DEFAULT_SORT_OPTIONS = [{ label: 'Newest', value: 'published_at', icon: <MdDateRange /> }]
 const SPECIAL_LABELS = ['global', MY_LANGUAGES_OPTION.label.toLowerCase()]
+export const CARD_MENU_ITEM_CLASS =
+  'card-menu-item flex w-full flex-row items-center gap-2 font-sans text-base [&_svg]:text-[1.1em]'
+export const CARD_MENU_CLASS =
+  '!rounded-xl !border !border-card-border !bg-card-bg !text-text-primary !shadow-[0_0_20px_var(--card-border-color)]'
 
 const CardSettings = ({
   id,
@@ -41,10 +48,9 @@ const CardSettings = ({
   customStartMenuItems,
   sortOptions,
 }: CardSettingsProps) => {
-  const { userSelectedTags, openLinksNewTab, removeCard, setCardSettings, cardSettings } =
+  const { openLinksNewTab, removeCard, setCardSettings, cardSettings } =
     useUserPreferences(
       useShallow((state) => ({
-        userSelectedTags: state.userSelectedTags,
         openLinksNewTab: state.openLinksNewTab,
         removeCard: state.removeCard,
         setCardSettings: state.setCardSettings,
@@ -52,13 +58,7 @@ const CardSettings = ({
       }))
     )
 
-  const userTagsMemo = useMemo(() => {
-    const tags = [...userSelectedTags]
-      .sort((a, b) => a.label.localeCompare(b.label))
-      .concat(globalTag ? [globalTag] : [])
-      .concat(MY_LANGUAGES_OPTION)
-    return tags
-  }, [userSelectedTags, globalTag])
+  const userTagsMemo = useCardLanguageOptions(globalTag)
 
   const resolvedSortOptions = useMemo(() => {
     return typeof sortOptions === 'function'
@@ -83,71 +83,78 @@ const CardSettings = ({
   return (
     <Menu
       menuButton={menuIcon}
-      theming="dark"
       portal={true}
-      className={`menuItem`}
+      menuClassName={CARD_MENU_CLASS}
       transition
       direction={'bottom'}
-      align="start">
+      align="start"
+    >
       {customStartMenuItems}
       {showLanguageFilter && userTagsMemo.length > 0 && (
         <SubMenu
+          itemProps={{ className: CARD_MENU_ITEM_CLASS }}
+          menuClassName={CARD_MENU_CLASS}
           label={
-            <span className={`menuItem`}>
+            <span className="flex w-full items-center gap-2">
               <AiOutlineCode /> Language
             </span>
-          }>
+          }
+        >
           {userTagsMemo.map((tag, i) => (
-            <>
-              {i === firstSpecialIndex && <MenuDivider />}
+            <Fragment key={tag.value}>
+              {i === firstSpecialIndex && <MenuDivider className="!bg-card-border" />}
               <MenuItem
-                className={`menuItem`}
+                className={CARD_MENU_ITEM_CLASS}
                 type="radio"
                 value={tag.value}
-                key={tag.value}
                 disabled={language === tag.value}
                 onClick={() => {
                   setCardSettings(id, { ...cardSettings, language: tag.value })
-                }}>
+                }}
+              >
                 {tag.label}
               </MenuItem>
-            </>
+            </Fragment>
           ))}
         </SubMenu>
       )}
 
       {showDateRangeFilter && (
         <SubMenu
-          className="subMenuItem"
+          itemProps={{ className: CARD_MENU_ITEM_CLASS }}
+          menuClassName={CARD_MENU_CLASS}
           label={
-            <span className={`menuItem`}>
+            <span className="flex w-full items-center gap-2">
               <LiaSortSolid />
               Sort by
             </span>
-          }>
+          }
+        >
           {resolvedSortOptions.map((option) => (
             <MenuItem
-              className={`menuItem`}
+              className={CARD_MENU_ITEM_CLASS}
               key={option.value}
               disabled={sortBy === option.value}
               onClick={() => {
                 setCardSettings(id, { ...cardSettings, sortBy: option.value })
-              }}>
+              }}
+            >
               {option.icon} {option.label}
             </MenuItem>
           ))}
         </SubMenu>
       )}
-      {(showDateRangeFilter || showLanguageFilter) && <MenuDivider />}
+      {(showDateRangeFilter || showLanguageFilter) && <MenuDivider className="!bg-card-border" />}
       <MenuItem
-        className={`menuItem`}
+        className={CARD_MENU_ITEM_CLASS}
         onClick={() => {
           removeCard(id)
-        }}>
+        }}
+      >
         <IoTrashBinOutline />
         Remove card
       </MenuItem>
-      <MenuItem className={`menuItem`} onClick={onOpenSourceUrlClicked} disabled={!url}>
+      <MenuItem className={CARD_MENU_ITEM_CLASS} onClick={onOpenSourceUrlClicked} disabled={!url}>
         <BsBoxArrowInUpRight />
         Open in new tab
       </MenuItem>

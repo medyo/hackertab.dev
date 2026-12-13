@@ -1,7 +1,13 @@
-import { CardItemWithActions, CardLink } from 'src/components/Elements'
+import {
+  CardItemWithActions,
+  CardLink,
+  CardMetaContainer,
+  CardMetaItem,
+  ColoredLanguagesBadge,
+  PostMetadata,
+} from 'src/components/Elements'
 
 import { VscRepoForked, VscStarFull } from 'react-icons/vsc'
-import { ColoredLanguagesBadge } from 'src/components/Elements'
 import { dateRanges } from 'src/config'
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
@@ -22,6 +28,7 @@ const RepoItem = ({
   return (
     <CardItemWithActions
       source={analyticsTag}
+      hasMetadata={listingMode === 'normal'}
       item={{
         title: `${item.owner}/${item.name}`,
         url: item.url,
@@ -30,7 +37,7 @@ const RepoItem = ({
       cardItem={
         <>
           <CardLink
-            className="githubTitle"
+            className="items-center text-[#0366d6]"
             link={item.url}
             analyticsAttributes={{
               [Attributes.POINTS]: item.stars_count,
@@ -42,35 +49,41 @@ const RepoItem = ({
             }}>
             <img
               src={`https://github.com/${item.owner}.png?size=64`}
-              className="rowTitleGithubIcon"
+              className="mr-1.5 inline-block size-4 rounded align-middle"
             />
             {item.owner}/{item.name}
           </CardLink>
-          <p className="rowDescription">{item.description}</p>
+          <CardMetaContainer as="p" layout="block" className="my-2">
+            {item.description}
+          </CardMetaContainer>
           {listingMode === 'normal' && (
-            <div className="rowDetails">
-              <ColoredLanguagesBadge languages={[item.technology]} />
-              {numberWithCommas(item.stars_count) && (
-                <span className="rowItem">
-                  <VscStarFull className="rowItemIcon" /> {numberWithCommas(item.stars_count)} stars
-                </span>
+            <>
+              <PostMetadata>
+                {numberWithCommas(item.stars_count) && (
+                  <CardMetaItem noWrap icon={<VscStarFull />}>
+                    {numberWithCommas(item.stars_count)} stars
+                  </CardMetaItem>
+                )}
+                {item.stars_in_range !== undefined && (
+                  <CardMetaItem noWrap icon={<VscStarFull />}>
+                    {numberWithCommas(item.stars_in_range || 0)} stars{' '}
+                    {dateRange
+                      ? dateRanges.find((d) => d.value === dateRange)?.label.toLowerCase()
+                      : 'today'}
+                  </CardMetaItem>
+                )}
+                {item.forks_count !== undefined && (
+                  <CardMetaItem noWrap icon={<VscRepoForked />}>
+                    {numberWithCommas(item.forks_count)} forks
+                  </CardMetaItem>
+                )}
+              </PostMetadata>
+              {item.technology && (
+                <CardMetaContainer className="post-tags">
+                  <ColoredLanguagesBadge languages={[item.technology]} />
+                </CardMetaContainer>
               )}
-              {item.stars_in_range !== undefined && (
-                <span className="rowItem">
-                  <VscStarFull className="rowItemIcon" />{' '}
-                  {numberWithCommas(item.stars_in_range || 0)} stars{' '}
-                  {dateRange
-                    ? dateRanges.find((d) => d.value === dateRange)?.label.toLowerCase()
-                    : 'today'}
-                </span>
-              )}
-              {item.forks_count !== undefined && (
-                <span className="rowItem">
-                  <VscRepoForked className="rowItemIcon" /> {numberWithCommas(item.forks_count)}{' '}
-                  forks
-                </span>
-              )}
-            </div>
+            </>
           )}
         </>
       }

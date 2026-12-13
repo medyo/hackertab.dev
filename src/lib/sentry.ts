@@ -5,12 +5,14 @@ import { isDevelopment } from 'src/utils/Environment'
 export const initSentry = () => {
   Sentry.init({
     dsn: SENTRY_DSN,
-    sendDefaultPii: true,
+    release: __SENTRY_RELEASE__,
+    sendDefaultPii: false,
     enabled: !isDevelopment(),
     integrations: [
       Sentry.replayIntegration({
-        maskAllText: false,
-        blockAllMedia: false,
+        maskAllText: true,
+        maskAllInputs: true,
+        blockAllMedia: true,
       }),
     ],
     replaysSessionSampleRate: 0.01,

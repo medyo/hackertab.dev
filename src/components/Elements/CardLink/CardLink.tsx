@@ -20,7 +20,10 @@ export const CardLink = ({
   return (
     <ClickableItem
       link={link}
-      className={'rowLink' + (className ? ` ${className}` : '')}
+      className={
+        'flex text-base text-text-primary no-underline' +
+        (className ? ` ${className}` : '')
+      }
       analyticsAttributes={analyticsAttributes}
       appendRef={appendRef}>
       {children}

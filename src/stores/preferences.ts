@@ -1,3 +1,4 @@
+import { AI_PROMPT_ENGINES } from 'src/config/SearchEngines'
 import { Tag } from 'src/features/remoteConfig'
 import localStateStore from 'src/utils/LocalStateStorage'
 import { capitalize } from 'src/utils/String'
@@ -16,6 +17,7 @@ import {
 
 export type UserPreferencesState = {
   userSelectedTags: Tag[]
+  activeUserTag: string | null
   layout: Layout
   theme: Theme
   openLinksNewTab: boolean
@@ -47,6 +49,7 @@ type UserPreferencesStoreActions = {
   setCards: (selectedCards: SelectedCard[]) => void
   removeCard: (cardName: string) => void
   setTags: (selectedTags: Tag[]) => void
+  setActiveUserTag: (tag: string | null) => void
   followTag: (tag: Tag) => void
   unfollowTag: (tag: Tag) => void
   setMaxVisibleCards: (maxVisibleCards: number) => void
@@ -73,6 +76,7 @@ export const useUserPreferences = create(
         },
       ],
       occupation: null,
+      activeUserTag: null,
       layout: 'cards',
       cardsSettings: {},
       maxVisibleCards: 4,
@@ -97,8 +101,47 @@ export const useUserPreferences = create(
       setListingMode: (listingMode: ListingMode) => set({ listingMode }),
       setTheme: (theme: Theme) => set({ theme }),
       setOpenLinksNewTab: (openLinksNewTab: boolean) => set({ openLinksNewTab }),
-      setCards: (selectedCards: SelectedCard[]) => set({ cards: selectedCards }),
+      setCards: (selectedCards: SelectedCard[]) =>
+        set((state) => {
+          const activeUserTag = state.activeUserTag
+          return {
+            cards: selectedCards,
+            cardsSettings: activeUserTag
+              ? {
+                  ...state.cardsSettings,
+                  ...Object.fromEntries(
+                    selectedCards
+                      .filter((card) => !state.cards.some((current) => current.name === card.name))
+                      .map((card) => [
+                        card.name,
+                        { ...state.cardsSettings[card.name], language: activeUserTag },
+                      ])
+                  ),
+                }
+              : state.cardsSettings,
+          }
+        }),
       setTags: (selectedTags: Tag[]) => set({ userSelectedTags: selectedTags }),
+      setActiveUserTag: (tag) =>
+        set((state) => ({
+          activeUserTag: tag,
+          cardsSettings: tag
+            ? {
+                ...state.cardsSettings,
+                ...Object.fromEntries(
+                  state.cards.map((card) => [
+                    card.name,
+                    { ...state.cardsSettings[card.name], language: tag },
+                  ])
+                ),
+              }
+            : Object.fromEntries(
+                Object.entries(state.cardsSettings).map(([card, settings]) => [
+                  card,
+                  { ...settings, language: undefined },
+                ])
+              ),
+        })),
       setMaxVisibleCards: (maxVisibleCards: number) => set({ maxVisibleCards }),
       setCardSettings: (card: string, settings: CardSettingsType) =>
         set((state) => ({
@@ -127,6 +170,15 @@ export const useUserPreferences = create(
       setUserCustomCards: (cards: SupportedCardType[]) => set({ userCustomCards: cards }),
       updateCardOrder: (prevIndex: number, newIndex: number) =>
         set((state) => {
+          if (
+            prevIndex < 0 ||
+            newIndex < 0 ||
+            prevIndex >= state.cards.length ||
+            newIndex >= state.cards.length
+          ) {
+            return state
+          }
+
           const updated = [...state.cards]
           const [movedItem] = updated.splice(prevIndex, 1)
           updated.splice(newIndex, 0, movedItem)
@@ -161,15 +213,27 @@ export const useUserPreferences = create(
         }),
       removeSearchEngine: (engine: string) =>
         set((state) => {
+          const removedEngine = state.promptEngines.find(
+            (searchEngine) => searchEngine.url === engine
+          )
+          const promptEngines = state.promptEngines.filter(
+            (searchEngine) => searchEngine.url !== engine
+          )
           return {
-            promptEngines: state.promptEngines.filter((se) => se.url !== engine),
+            promptEngines,
+            promptEngine:
+              removedEngine?.label.toLowerCase() === state.promptEngine.toLowerCase()
+                ? AI_PROMPT_ENGINES[0].label
+                : state.promptEngine,
           }
         }),
       setShowReadPosts: (value) => set({ showReadPosts: value }),
       removeCard: (cardName: string) =>
         set((state) => {
           return {
-            cards: state.cards.filter((card) => card.name !== cardName),
+            cards: state.cards
+              .filter((card) => card.name !== cardName)
+              .map((card, index) => ({ ...card, id: index })),
           }
         }),
       followTag: (tag: Tag) =>
@@ -198,7 +262,11 @@ export const useUserPreferences = create(
           UserPreferencesStoreActions
 
         if (version === 0) {
-          const previousTags = state.userSelectedTags as unknown as string[]
+          const previousTags = Array.isArray(state.userSelectedTags)
+            ? (state.userSelectedTags as unknown[]).filter(
+                (tag): tag is string => typeof tag === 'string'
+              )
+            : []
 
           const MAP_OLD_TAGS: Record<string, string> = {
             'artificial-intelligence': 'artificial intelligence',

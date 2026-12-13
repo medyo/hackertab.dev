@@ -4,10 +4,19 @@ import { useMemo } from 'react'
 import { IoIosPin } from 'react-icons/io'
 import { LiaCalendarPlus } from 'react-icons/lia'
 import { MdAccessTime } from 'react-icons/md'
-import { CardItemWithActions, CardLink, ColoredLanguagesBadge } from 'src/components/Elements'
+import {
+  CardItemWithActions,
+  POST_ACTION_BUTTON_CLASS,
+  CardLink,
+  CardMetaContainer,
+  CardMetaItem,
+  PostMetadata,
+  ColoredLanguagesBadge,
+} from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { BaseItemPropsType, Conference } from 'src/types'
+import { CARD_MENU_CLASS, CARD_MENU_ITEM_CLASS } from '../CardSettings'
 import { CALENDAR_PROVIDERS } from '../../config'
 
 const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) => {
@@ -85,7 +94,7 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
       return (
         <MenuItem
           key={key}
-          className={`menuItem`}
+          className={CARD_MENU_ITEM_CLASS}
           onClick={() => {
             addToCalendar({
               title: `${item.title}, ${conferenceLocation?.label || ''}`,
@@ -94,8 +103,9 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
               description: `Find out more at ${item.url}.\nThis event was added via Hackertab.dev`,
               location: location,
             })
-          }}>
-          <Logo className="calendarProviderIcon" /> Add to {name}
+          }}
+        >
+          <Logo className="mr-1.5 inline-block size-4 rounded align-sub" /> Add to {name}
         </MenuItem>
       )
     })
@@ -109,19 +119,20 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
       customActions={[
         {
           label: 'Add to Calendar',
-          Component: (
+          Component: ({ onOpenChange }) => (
             <Menu
               menuButton={
-                <div className={`blockActionButton`}>
+                <button type="button" className={POST_ACTION_BUTTON_CLASS} aria-label="Add to calendar" title="Add to calendar">
                   <LiaCalendarPlus />
-                </div>
+                </button>
               }
-              theming="dark"
               portal={true}
+              onMenuChange={({ open }) => onOpenChange(open)}
               transition
-              className={`menuItem`}
+              menuClassName={CARD_MENU_CLASS}
               direction={'bottom'}
-              align="start">
+              align="start"
+            >
               {calendarProvidersMenu}
             </Menu>
           ),
@@ -136,38 +147,46 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
               [Attributes.TITLE]: item.title,
               [Attributes.LINK]: item.url,
               [Attributes.SOURCE]: analyticsTag,
-            }}>
-            <div className="subTitle">
-              {differenceInDays < 0 && <span className="blockHeaderBadge past">Ended</span>}{' '}
-              <span className="rowTitleIcon">{conferenceLocation?.icon}</span>
+            }}
+          >
+            <div>
+              {differenceInDays < 0 && (
+                <span className="mr-1 inline-flex h-5 items-center justify-center rounded-full bg-[#dd5353] px-1.5 text-xs lowercase text-white">
+                  Ended
+                </span>
+              )}{' '}
+              <span className="mr-1.5 inline-block align-[-0.125em] text-[#99a2ac]">
+                {conferenceLocation?.icon}
+              </span>
               {item.title}
             </div>
           </CardLink>
           {listingMode === 'normal' ? (
             <>
-              <div className="rowDescription">
-                <span className="rowItem">
-                  <IoIosPin className="rowItemIcon" /> {conferenceLocation?.label}
-                </span>
-                <span className="rowItem">
-                  <MdAccessTime className="rowItemIcon" /> {` `}
+              <PostMetadata layout="block">
+                <CardMetaItem noWrap icon={<IoIosPin />}>
+                  {conferenceLocation?.label}
+                </CardMetaItem>
+                <CardMetaItem noWrap icon={<MdAccessTime />}>
                   {differenceInDays > 0
                     ? `In ${differenceInDays} days, ${conferenceDate}`
                     : differenceInDays === 0
                     ? `Ongoing, ${conferenceDate}`
                     : `${conferenceDate}`}
-                </span>
-                <span className="rowItem">
+                </CardMetaItem>
+              </PostMetadata>
+              {item.tags?.length > 0 && (
+                <CardMetaContainer className="post-tags">
                   <ColoredLanguagesBadge languages={item.tags} />
-                </span>
-              </div>
+                </CardMetaContainer>
+              )}
             </>
           ) : (
-            <div className="rowDescription">
-              <span className="rowItem">
-                <MdAccessTime className="rowItemIcon" /> {conferenceDate}
-              </span>
-            </div>
+            <PostMetadata layout="block">
+              <CardMetaItem noWrap icon={<MdAccessTime />}>
+                {conferenceDate}
+              </CardMetaItem>
+            </PostMetadata>
           )}
         </>
       }

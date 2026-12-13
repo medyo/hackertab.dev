@@ -24,7 +24,7 @@ env:
   VITE_API_URL: ${{ secrets.API_URL }}
   VITE_FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
   VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
-  VITE_SENTRY_TOKEN: ${{ secrets.VITE_SENTRY_TOKEN }}
+  SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
 jobs:
   build-and-deploy:

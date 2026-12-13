@@ -24,15 +24,6 @@ export async function DefaultRequestInterceptor(config: InternalAxiosRequestConf
 }
 
 const getUserToken = async () => {
-  return new Promise((resolve, _) => {
-    const unsub = firebaseAuth.onAuthStateChanged(async (user) => {
-      if (user) {
-        const token = await user.getIdToken()
-        resolve(token)
-      } else {
-        resolve(null)
-      }
-      unsub()
-    })
-  })
+  await firebaseAuth.authStateReady()
+  return firebaseAuth.currentUser?.getIdToken() ?? null
 }

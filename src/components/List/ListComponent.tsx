@@ -99,12 +99,12 @@ export function ListComponent<T extends any>(props: ListComponentPropsType<T>) {
     return <Placeholders placeholder={placeholder} />
   }
   if (error) {
-    return <p className="errorMsg">{error?.message || error}</p>
+    return <p className="m-auto p-4 text-center text-base leading-6">{error?.message || error}</p>
   }
 
   if (items && items.length == 0) {
     return (
-      <p className="errorMsg">
+      <p className="m-auto p-4 text-center text-base leading-6">
         No items found, try adjusting your filter or choosing a different tag.
       </p>
     )

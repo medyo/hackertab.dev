@@ -1,6 +1,6 @@
 import { SiProducthunt } from 'react-icons/si'
 import { VscTriangleUp } from 'react-icons/vsc'
-import { CardItemWithActions } from 'src/components/Elements'
+import { CardItemWithActions, CardMetaContainer, CardMetaItem, PostMetadata } from 'src/components/Elements'
 import { useUserPreferences } from 'src/stores/preferences'
 import { BaseItemPropsType, ProductHuntFeedItemData } from 'src/types'
 import { FeedItemHeader } from '../FeedItemHeader'
@@ -15,28 +15,25 @@ export const ProductFeedItem = (props: BaseItemPropsType<ProductHuntFeedItemData
       <CardItemWithActions
         source={analyticsTag}
         item={item}
+        containerClassName="flex-1 p-2"
         cardItem={
           <>
             <FeedItemHeader {...item} source="producthunt" />
-            <div className="rowDetails">
-              <span className="rowItem">{item.tagline}</span>
-            </div>
+            <CardMetaContainer>{item.tagline && <CardMetaItem noWrap>{item.tagline}</CardMetaItem>}</CardMetaContainer>
             {listingMode === 'compact' && (
-              <div className="rowDetails">
-                <span className="rowItem verticalAligned">
-                  <SiProducthunt color="#D65736" /> Product Hunt
-                </span>
-              </div>
+              <PostMetadata>
+                <CardMetaItem noWrap icon={<SiProducthunt color="#D65736" />}>
+                  Product Hunt
+                </CardMetaItem>
+              </PostMetadata>
             )}
             {listingMode === 'normal' && (
-              <div className="rowDetails">
-                <span className="rowItem verticalAligned">
+              <PostMetadata>
+                <CardMetaItem noWrap className="inline-flex items-center gap-1">
                   <FeedItemSource source={'producthunt'} />
-                </span>
-                <span className="rowItem verticalAligned">
-                  <VscTriangleUp className="rowItemIcon" /> {item.votes_count || 0} upvotes
-                </span>
-              </div>
+                </CardMetaItem>
+                <CardMetaItem noWrap icon={<VscTriangleUp />}>{item.votes_count || 0} upvotes</CardMetaItem>
+              </PostMetadata>
             )}
           </>
         }

@@ -1,5 +1,4 @@
 import { createElement, useState } from 'react'
-import './steps.css'
 
 type StepStatus = {
   [stepIndex: number]: 'current' | 'completed' | undefined | null
@@ -88,16 +87,23 @@ export const Steps = <T extends any>({
   return (
     <div>
       <nav className="my-8" aria-label="Progress">
-        <ol role="presentation" className="steps">
+        <ol role="presentation" className="flex list-none flex-row items-center justify-center">
           {steps.map((_, index) => {
             return (
-              <li key={index} className="wrapper">
+              <li key={index} className="relative">
                 {stepsStatuses[index] === 'completed' || stepsStatuses[index] === 'current' ? (
-                  <button onClick={(e) => onStepClicked(e, index)} className="step active">
-                    <span className="stepBadge">{index + 1}</span>
+                  <button
+                    onClick={(e) => onStepClicked(e, index)}
+                    className="relative flex flex-row items-center justify-center border-0 bg-transparent"
+                  >
+                    <span className="flex size-10 items-center justify-center rounded-full border border-transparent bg-step-active-bg text-base font-bold text-step-active-text hover:opacity-90">
+                      {index + 1}
+                    </span>
 
-                    <div className="stepLine">
-                      {index !== steps.length - 1 && <div className="progressLine" />}
+                    <div className="flex flex-row items-center">
+                      {index !== steps.length - 1 && (
+                        <div className="ml-3 mr-0.5 h-0.5 w-20 rounded-full bg-step-line-active" />
+                      )}
                     </div>
                   </button>
                 ) : (
@@ -108,10 +114,15 @@ export const Steps = <T extends any>({
                         onStepClicked(e, index)
                       }
                     }}
-                    className="step">
-                    <span className="stepBadge">{index + 1}</span>
-                    <div className="stepLine">
-                      {index !== steps.length - 1 && <div className="progressLine" />}
+                    className="relative flex flex-row items-center justify-center border-0 bg-transparent"
+                  >
+                    <span className="flex size-10 items-center justify-center rounded-full border border-step-normal-border bg-step-normal-bg text-base font-bold text-step-normal-text hover:opacity-90">
+                      {index + 1}
+                    </span>
+                    <div className="flex flex-row items-center">
+                      {index !== steps.length - 1 && (
+                        <div className="ml-3 mr-0.5 h-0.5 w-20 rounded-full bg-step-line" />
+                      )}
                     </div>
                   </button>
                 )}

@@ -7,6 +7,7 @@ const DEFAULT_ADS_FETCH_DELAY_MS = 1750
 type RemoteConfigStore = {
   tags: Tag[]
   adsFetchDelayMs: number
+  hasRemoteConfig: boolean
   paywall?: {
     id: string
     enabled: boolean
@@ -31,11 +32,13 @@ export const useRemoteConfigStore = create(
         },
       ],
       adsFetchDelayMs: DEFAULT_ADS_FETCH_DELAY_MS,
+      hasRemoteConfig: false,
       paywall: undefined,
       setRemoteConfig: (remoteConfig: RemoteConfig) =>
         set({
           tags: remoteConfig.tags,
           adsFetchDelayMs: remoteConfig.ads_fetch_delay_ms || DEFAULT_ADS_FETCH_DELAY_MS,
+          hasRemoteConfig: true,
           paywall: remoteConfig.paywall
             ? {
                 ...remoteConfig.paywall,
@@ -49,9 +52,13 @@ export const useRemoteConfigStore = create(
     }),
     {
       name: 'remote_config_storage',
-      version: 3,
+      version: 4,
       migrate: (state: unknown) => {
-        return { ...(state as RemoteConfigStore), paywall: undefined } as RemoteConfigStore
+        const persistedState = state as RemoteConfigStore
+        return {
+          ...persistedState,
+          hasRemoteConfig: true,
+        } as RemoteConfigStore
       },
     }
   )

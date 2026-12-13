@@ -15,9 +15,28 @@ html {
   --max-layout-cards-count: 1;
   --visible-cards: min(var(--max-layout-cards-count), var(--user-cards-count, 1));
   --cards-gap: 12px;
+  --visible-card-width: calc(
+    (100% - (var(--visible-cards) * var(--cards-gap))) / var(--visible-cards)
+  );
+
+  /* Tailwind compatibility tokens (defaults prevent unset vars before theme class mounts). */
+  --ht-color-primary: #0366d6;
+  --ht-color-secondary: #253b53;
+  --ht-color-accent: #00aaff;
+  --ht-color-success: #18bc2d;
+  --ht-color-warning: #ee802f;
+  --ht-color-danger: #ff4d4f;
+  --ht-color-info: #798595;
+  --ht-color-background: #0d1116;
+  --ht-color-surface: #1c2026;
+  --ht-color-border: #1f2429;
+  --ht-color-overlay: #0000005c;
+  --ht-color-text-primary: #fff;
+  --ht-color-text-secondary: #a2a7ad;
 }
 
-html.dark {
+html[data-theme='dark'] {
+  color-scheme: dark;
   --app-name-text-color: #fff;
   --background-color: #0d1116;
   --primary-text-color: #fff;
@@ -26,12 +45,17 @@ html.dark {
   --overlay-background-color: #7985958a;
   --language-dot-background-color: #424d5a;
   --icons-accent-color: #ffffff;
+  --source-icon-color: #ffffff;
+  --information-panel-background-color: #1f242a;
+  --information-panel-text-color: #ffffff;
+  --tag-outline-color: var(--tag-border-color);
+  --feed-card-shadow: none;
 
   --dark-mode-background-color: #1c2026;
   --dark-mode-text-color: #f0c73d;
 
-  --scrollbar-background-color: #1d2126;
-  --scrollbar-accent-color: #6c6e71;
+  --scrollbar-background-color: #1c2026;
+  --scrollbar-accent-color: #617386;
 
   /** Buttons **/
   --button-background-color: #1c2026;
@@ -104,9 +128,25 @@ html.dark {
 
   --horizontal-tabs-layout-active-color: white;
   --horizontal-tabs-layout-text-color: #798595;
+
+  /* Tailwind compatibility tokens for dark mode. */
+  --ht-color-primary: var(--tooltip-accent-color);
+  --ht-color-secondary: var(--dark-mode-background-color);
+  --ht-color-accent: var(--dark-mode-text-color);
+  --ht-color-success: #18bc2d;
+  --ht-color-warning: #ee802f;
+  --ht-color-danger: #ff4d4f;
+  --ht-color-info: var(--card-header-text-color);
+  --ht-color-background: var(--background-color);
+  --ht-color-surface: var(--card-header-background-color);
+  --ht-color-border: var(--card-border-color);
+  --ht-color-overlay: var(--overlay-background-color);
+  --ht-color-text-primary: var(--primary-text-color);
+  --ht-color-text-secondary: var(--secondary-text-color);
 }
 
-html.light {
+html[data-theme='light'] {
+  color-scheme: light;
   --app-name-text-color: #253b53;
   --background-color: #eff6fe;
   --primary-text-color: #2d3b4a;
@@ -115,9 +155,14 @@ html.light {
   --primary-hover-text-color: #495a6b;
   --language-dot-background-color: #cfddec;
   --icons-accent-color: #3c5065;
+  --source-icon-color: #000000;
+  --information-panel-background-color: #cce6ff;
+  --information-panel-text-color: #000000;
+  --tag-outline-color: transparent;
+  --feed-card-shadow: 0 0 12px var(--card-border-color);
 
-  --scrollbar-background-color: #eff6ff;
-  --scrollbar-accent-color: #b9cadc;
+  --scrollbar-background-color: #f4faff;
+  --scrollbar-accent-color: #8ea8c2;
 
   --dark-mode-background-color: #243b53;
   --dark-mode-text-color: #f0c73d;
@@ -192,4 +237,19 @@ html.light {
 
   --horizontal-tabs-layout-active-color: #0366d6;
   --horizontal-tabs-layout-text-color: #3c5065;
+
+  /* Tailwind compatibility tokens for light mode. */
+  --ht-color-primary: var(--tooltip-accent-color);
+  --ht-color-secondary: var(--dark-mode-background-color);
+  --ht-color-accent: #0366d6;
+  --ht-color-success: #18bc2d;
+  --ht-color-warning: #ee802f;
+  --ht-color-danger: #ff4d4f;
+  --ht-color-info: var(--card-header-text-color);
+  --ht-color-background: var(--background-color);
+  --ht-color-surface: var(--card-background-color);
+  --ht-color-border: var(--card-content-divider);
+  --ht-color-overlay: var(--overlay-background-color);
+  --ht-color-text-primary: var(--primary-text-color);
+  --ht-color-text-secondary: var(--secondary-text-color);
 }

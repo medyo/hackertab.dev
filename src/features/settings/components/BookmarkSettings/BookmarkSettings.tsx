@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { BiBookmarkMinus } from 'react-icons/bi'
 import { RiFileDownloadFill, RiFileUploadFill } from 'react-icons/ri'
-import toast from 'react-simple-toasts'
+import { showToast } from 'src/components/Elements/Toast'
 import { Button, CardLink, CircleButton } from 'src/components/Elements'
 import { SettingsContentLayout } from 'src/components/Layout/SettingsContentLayout'
 import { SUPPORTED_CARDS } from 'src/config/supportedCards'
@@ -9,7 +9,7 @@ import { BookmarkedPost } from 'src/features/bookmarks'
 import { Attributes, trackLinkUnBookmark } from 'src/lib/analytics'
 import { useBookmarks } from 'src/stores/bookmarks'
 import { useUserPreferences } from 'src/stores/preferences'
-import './bookmarkSettings.css'
+import { getSafeHttpUrl } from 'src/utils/UrlUtils'
 
 type BookmarkItemProps = {
   item: BookmarkedPost
@@ -32,29 +32,38 @@ export const BookmarkItem = ({ item, appendRef = false }: BookmarkItemProps) => 
   const unBookmark = () => {
     unbookmarkPost(item)
     trackLinkUnBookmark(analyticsAttrs)
-    toast('Link removed from the bookmarks', { theme: 'defaultToast' })
+    showToast('Link removed from the bookmarks', {
+      variant: 'info',
+    })
   }
   return (
-    <div className="bookmarkItem">
+    <div className="flex flex-row border-b border-card-divider pb-3 pr-3">
       <CardLink
-        className="body"
+        className="flex flex-col gap-2"
         link={item.url}
         appendRef={appendRef}
-        analyticsAttributes={analyticsAttrs}>
-        <div className="title">{item.title}</div>
+        analyticsAttributes={analyticsAttrs}
+      >
+        <div className="text-base font-bold text-text-primary">{item.title}</div>
         {source && (
-          <div className="source">
+          <div className="flex flex-row items-center gap-1 text-sm text-text-secondary">
             {source.type === 'supported' ? (
-              <span className="icon">{source.icon}</span>
+              <span className="inline-flex size-4 shrink-0 items-center justify-center [&_img]:size-4 [&_img]:object-contain [&_svg]:size-4">
+                {source.icon}
+              </span>
             ) : (
-              <img className="icon" src={source.icon as string} alt="" />
+              <img className="size-4 shrink-0 object-contain" src={source.icon as string} alt="" />
             )}
             <span>{source.label}</span>
           </div>
         )}
       </CardLink>
-      <div className="actions">
-        <button className="btn" aria-label="Remove from bookmarks" onClick={unBookmark}>
+      <div className="ml-auto">
+        <button
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-0 bg-button-bg text-xl text-button-fg"
+          aria-label="Remove from bookmarks"
+          onClick={unBookmark}
+        >
           <BiBookmarkMinus />
         </button>
       </div>
@@ -81,29 +90,45 @@ export const BookmarkSettings = () => {
     link.click()
   }
 
-  const handleFileChange = (event: any) => {
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
     if (file) {
       const reader = new FileReader()
       reader.onload = () => {
-        const importData: BookmarkedPost[] = JSON.parse(reader.result as string)
-        const validatedData = importData
-          .filter(
-            (data: BookmarkedPost) =>
-              data.title &&
-              data.url &&
-              !userBookmarks.some((bm) => bm.title === data.title && bm.url === data.url)
-          )
-          .map((data) => ({
-            title: data.title,
-            url: data.url,
-            source: data.source || '',
-            sourceType: data.sourceType || '',
-          }))
-        initState({
-          userBookmarks: [...userBookmarks, ...validatedData],
-        })
-        toast('Your bookmarks have been successfully imported', { theme: 'defaultToast' })
+        try {
+          const importData: unknown = JSON.parse(String(reader.result))
+          if (!Array.isArray(importData)) {
+            throw new Error('Bookmarks file must contain an array')
+          }
+
+          const knownUrls = new Set(userBookmarks.map((bookmark) => bookmark.url))
+          const validatedData: BookmarkedPost[] = []
+          for (const item of importData) {
+            if (!item || typeof item !== 'object') continue
+            const data = item as Record<string, unknown>
+            const url = getSafeHttpUrl(data.url)
+            if (typeof data.title !== 'string' || !url || knownUrls.has(url)) continue
+
+            knownUrls.add(url)
+            validatedData.push({
+              title: data.title,
+              url,
+              source: typeof data.source === 'string' ? data.source : '',
+              sourceType: data.sourceType === 'rss' ? 'rss' : 'supported',
+            })
+          }
+
+          initState({ userBookmarks: [...userBookmarks, ...validatedData] })
+          showToast('Your bookmarks have been successfully imported', {
+            variant: 'success',
+          })
+        } catch {
+          showToast('Could not import this bookmarks file', {
+            variant: 'error',
+          })
+        } finally {
+          event.target.value = ''
+        }
       }
       reader.readAsText(file)
     }
@@ -115,7 +140,7 @@ export const BookmarkSettings = () => {
         title="Bookmarks"
         description="Find all your bookmarks here. You can remove a bookmark by clicking on the remove icon."
         actions={
-          <div className="buttonsFlex">
+          <div className="flex items-center gap-2">
             <input
               type="file"
               id="file"
@@ -132,8 +157,9 @@ export const BookmarkSettings = () => {
               <RiFileDownloadFill />
             </CircleButton>
           </div>
-        }>
-        <div className="bookmarks">
+        }
+      >
+        <div className="flex flex-col gap-3">
           {userBookmarks.map((bm) => (
             <BookmarkItem item={bm} key={bm.url} />
           ))}

@@ -20,5 +20,6 @@ export const AI_PROMPT_ENGINES: SearchEngineType[] = [
   {
     label: 'Grok',
     url: 'https://grok.com/?q=',
+    requiresLightLogoBackground: true,
   },
 ]

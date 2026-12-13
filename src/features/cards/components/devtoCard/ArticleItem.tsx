@@ -1,7 +1,15 @@
 import { AiOutlineLike } from 'react-icons/ai'
 import { BiCommentDetail } from 'react-icons/bi'
 import { MdAccessTime } from 'react-icons/md'
-import { CardItemWithActions, CardLink, ColoredLanguagesBadge } from 'src/components/Elements'
+import {
+  CardItemWithActions,
+  CardCompactCounter,
+  CardLink,
+  CardMetaContainer,
+  CardMetaItem,
+  PostMetadata,
+  ColoredLanguagesBadge,
+} from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
@@ -15,6 +23,7 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
     <CardItemWithActions
       source={analyticsTag}
       item={item}
+      hasMetadata={listingMode === 'normal'}
       cardItem={
         <>
           <CardLink
@@ -27,33 +36,23 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
               [Attributes.SOURCE]: analyticsTag,
             }}>
             {listingMode === 'compact' && (
-              <div className="counterWrapper">
-                <AiOutlineLike />
-                <span className="value">{item.points_count}</span>
-              </div>
+              <CardCompactCounter icon={<AiOutlineLike />} value={item.points_count} />
             )}
-            <div className="subTitle">{item.title}</div>
+            <div>{item.title}</div>
           </CardLink>
 
           {listingMode === 'normal' && (
             <>
-              <p className="rowDescription">
-                <span className="rowItem">
-                  <MdAccessTime className={'rowTitleIcon'} />
-                  {format(new Date(item.published_at))}
-                </span>
-                <span className="rowItem">
-                  <BiCommentDetail className={'rowTitleIcon'} />
-                  {item.comments_count} comments
-                </span>
-                <span className="rowItem">
-                  <AiOutlineLike className={'rowTitleIcon'} />
-                  {item.points_count} reactions
-                </span>
-              </p>
-              <p className="rowDetails">
-                <ColoredLanguagesBadge languages={item.tags} />
-              </p>
+              <PostMetadata as="p" layout="block">
+                <CardMetaItem icon={<MdAccessTime />}>{format(new Date(item.published_at))}</CardMetaItem>
+                <CardMetaItem icon={<BiCommentDetail />}>{item.comments_count} comments</CardMetaItem>
+                <CardMetaItem icon={<AiOutlineLike />}>{item.points_count} reactions</CardMetaItem>
+              </PostMetadata>
+              {item.tags?.length > 0 && (
+                <CardMetaContainer className="post-tags">
+                  <ColoredLanguagesBadge languages={item.tags} />
+                </CardMetaContainer>
+              )}
             </>
           )}
         </>

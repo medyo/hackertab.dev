@@ -1,0 +1,109 @@
+.ht-toast-shell {
+  width: 380px;
+  max-width: calc(100vw - 32px);
+}
+
+.ht-toast {
+  --toast-accent: var(--ht-color-primary);
+  --toast-icon-ink: color-mix(in srgb, var(--toast-accent) 72%, #172b40);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 12px 12px 16px;
+  border: 1px solid var(--ht-color-border);
+  border-radius: 12px;
+  background: var(--ht-color-surface);
+  color: var(--ht-color-text-primary);
+  box-shadow: 0 8px 28px -8px rgb(37 59 83 / 20%), 0 2px 6px rgb(37 59 83 / 5%);
+  font-family: var(--font-sans, 'Nunito', sans-serif);
+  text-align: left;
+}
+
+.ht-toast[data-variant='success'] {
+  --toast-accent: var(--ht-color-success);
+}
+
+.ht-toast[data-variant='error'] {
+  --toast-accent: var(--ht-color-danger);
+}
+
+.ht-toast[data-variant='warning'] {
+  --toast-accent: var(--ht-color-warning);
+}
+
+html[data-theme='dark'] .ht-toast {
+  --toast-icon-ink: color-mix(in srgb, var(--toast-accent) 80%, white);
+  border-color: color-mix(in srgb, var(--ht-color-text-primary) 12%, transparent);
+  box-shadow: 0 12px 32px -8px rgb(0 0 0 / 45%), 0 2px 8px rgb(0 0 0 / 20%);
+}
+
+.ht-toast__icon {
+  display: inline-flex;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--toast-accent) 12%, transparent);
+  color: var(--toast-icon-ink);
+}
+
+.ht-toast__icon svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+
+.ht-toast__message {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.ht-toast__close {
+  display: inline-flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ht-color-text-secondary);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.ht-toast__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ht-toast__close:hover {
+  background: color-mix(in srgb, var(--ht-color-text-primary) 7%, transparent);
+  color: var(--ht-color-text-primary);
+}
+
+.ht-toast__close:active {
+  transform: scale(0.94);
+}
+
+.ht-toast__close:focus-visible {
+  outline: 2px solid var(--ht-color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ht-toast__close,
+  .toast__message:has(.ht-toast) {
+    transition: none;
+  }
+}

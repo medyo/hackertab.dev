@@ -1,5 +1,12 @@
 import { MdAccessTime } from 'react-icons/md'
-import { CardItemWithActions, CardLink, ColoredLanguagesBadge } from 'src/components/Elements'
+import {
+  CardItemWithActions,
+  CardLink,
+  CardMetaContainer,
+  CardMetaItem,
+  PostMetadata,
+  ColoredLanguagesBadge,
+} from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
@@ -12,6 +19,7 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
     <CardItemWithActions
       source={analyticsTag}
       item={item}
+      hasMetadata={listingMode === 'normal'}
       cardItem={
         <>
           <CardLink
@@ -23,19 +31,18 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
               [Attributes.SOURCE]: analyticsTag,
               [Attributes.LANGUAGE]: selectedTag?.value,
             }}>
-            <div className="subTitle">{item.title}</div>
+            <div>{item.title}</div>
           </CardLink>
           {listingMode === 'normal' && (
             <>
-              <p className="rowDescription">
-                <span className="rowItem">
-                  <MdAccessTime className={'rowTitleIcon'} />
-                  {format(new Date(item.published_at))}
-                </span>
-              </p>
-              <p className="rowDetails">
-                <ColoredLanguagesBadge languages={item.tags.slice(0, 4)} />
-              </p>
+              <PostMetadata as="p" layout="block">
+                <CardMetaItem icon={<MdAccessTime />}>{format(new Date(item.published_at))}</CardMetaItem>
+              </PostMetadata>
+              {item.tags?.length > 0 && (
+                <CardMetaContainer className="post-tags">
+                  <ColoredLanguagesBadge languages={item.tags} />
+                </CardMetaContainer>
+              )}
             </>
           )}
         </>

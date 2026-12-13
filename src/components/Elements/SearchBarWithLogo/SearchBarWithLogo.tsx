@@ -1,8 +1,8 @@
+import clsx from 'clsx'
 import { HiSparkles } from 'react-icons/hi'
 import { AI_PROMPT_ENGINES } from 'src/config/SearchEngines'
 import { useUserPreferences } from 'src/stores/preferences'
 import { SearchEngineBar } from '../SearchBar/SearchEngineBar'
-import './SearchBarWithLogo.css'
 
 export const SearchBarWithLogo = () => {
   const { promptEngine, promptEngines } = useUserPreferences()
@@ -13,19 +13,23 @@ export const SearchBarWithLogo = () => {
     ) || mergedSearchEngines[0]
 
   return (
-    <div className="searchBarWithLogo">
+    <div className="flex w-full grow flex-col items-center content-center gap-6">
       {userSearchEngine.default === false ? (
-        <div className="searchEngineLogo">
-          <HiSparkles />
+        <div className="mx-auto size-32 text-center">
+          <HiSparkles className="h-full w-full" />
         </div>
       ) : (
         <img
-          className={'searchEngineLogo ' + userSearchEngine.className}
+          className={clsx(
+            'mx-auto size-32 object-contain text-center',
+            userSearchEngine.requiresLightLogoBackground && 'rounded-full bg-white p-4'
+          )}
           src={`/searchengine_logos/${userSearchEngine.label.toLowerCase()}_logo.svg`}
+          alt={`${userSearchEngine.label} logo`}
         />
       )}
 
-      <SearchEngineBar />
+      <SearchEngineBar className="md:w-full md:flex-none" />
     </div>
   )
 }

@@ -1,48 +1,13 @@
 import React from 'react'
-import 'react-contexify/dist/ReactContexify.css'
-import { NavLink, Outlet } from 'react-router-dom'
-import './settings.css'
+import { Outlet } from 'react-router-dom'
+import { SettingsNavigation } from './SettingsNavigation'
 
 export const SettingsLayout = () => {
-  const navigation = [
-    {
-      name: 'Topics',
-      path: '/settings/topics',
-    },
-    {
-      name: 'Sources',
-      path: '/settings/sources',
-    },
-    {
-      name: 'Bookmarks',
-      path: '/settings/bookmarks',
-    },
-    {
-      name: 'AI Prompt Engines',
-      path: '/settings/ai-engine',
-    },
-    {
-      name: 'Settings',
-      path: '/settings/general',
-    },
-  ]
   return (
-    <div className="settings">
-      <div className="horizontalTabsLayout">
-        <nav className="navigation">
-          {navigation.map((item) => {
-            return (
-              <NavLink
-                key={item.name}
-                to={item.path}
-                className={({ isActive }) => 'link ' + (isActive ? 'active' : '')}>
-                {item.name}
-              </NavLink>
-            )
-          })}
-        </nav>
-
-        <div className="content">
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="box-border flex min-h-0 flex-1 flex-col md:flex-row md:p-5">
+        <SettingsNavigation />
+        <div className="h-full min-h-0 w-full min-w-0 rounded-xl bg-card-bg shadow-[0_0_12px_var(--card-border-color)] md:flex-1">
           <React.Suspense fallback={<></>}>
             <Outlet />
           </React.Suspense>

@@ -127,28 +127,41 @@ export const HelloTab = () => {
 
   return (
     <div>
-      <div className="tabHeader">
-        <h1 className="tabTitle">👋 Let’s set up your Hackertab</h1>
-        <p className="tabBody">Select your developer role 👨🏻‍💻 to personalize your Hackertab.</p>
+      <div className="flex flex-col justify-center gap-2.5 pb-6 pt-2 md:pb-11 md:pt-8">
+        <h1 className="text-center text-xl font-bold leading-snug text-[var(--tab-title-color)] md:text-2xl">
+          👋 Let’s set up your Hackertab
+        </h1>
+        <p className="text-center text-base text-[var(--tab-description-color)] md:text-lg">
+          Select your developer role 👨🏻‍💻 to personalize your Hackertab.
+        </p>
       </div>
-      <div className="occupations">
+      <div className="grid auto-rows-[minmax(88px,auto)] grid-cols-2 gap-3 md:mx-[72px] md:auto-rows-[minmax(110px,auto)] md:grid-cols-3 md:gap-[18px]">
         {OCCUPATIONS.map((occ) => {
           return (
             <button
+              type="button"
               key={occ.title}
+              aria-pressed={occupation === occ.title}
               onClick={() => setOccupation(occ.title)}
-              className={clsx('occupation', occupation === occ.title && 'active')}>
+              className={clsx(
+                'flex min-w-0 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border border-card-border bg-transparent px-3 py-3 text-chip-fg hover:border-tabs-active hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                occupation === occ.title &&
+                  '!border-chip-active-bg !bg-chip-active-bg !text-chip-active-fg'
+              )}>
               <span>
-                <occ.icon className="occupationIcon" />
+                <occ.icon className="h-6 w-6 text-inherit" />
               </span>
-              <h3 className="occupationTitle">{occ.title}</h3>
+              <span className="text-center text-sm leading-snug text-inherit">{occ.title}</span>
             </button>
           )
         })}
       </div>
-      <div className="tabFooter">
+      <div className="mt-6 flex items-center justify-center md:mt-8">
         {occupation && (
-          <button className="positiveButton" onClick={onStartClicked}>
+          <button
+            type="button"
+            className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-[var(--tab-positive-button-background)] px-4 py-2 text-[var(--tab-positive-button-text)] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:min-h-0 md:w-auto"
+            onClick={onStartClicked}>
             <BsArrowRight /> Start now
           </button>
         )}
