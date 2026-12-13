@@ -64,12 +64,15 @@
   --color-tag-outline: var(--tag-outline-color);
 }
 
+html body {
+  font-family: var(--font-sans, 'Nunito', sans-serif);
+  font-size: 100%;
+}
+
 @layer base {
   body {
     margin: 0;
-    font-family: var(--font-sans);
     color: var(--primary-text-color);
-    font-size: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

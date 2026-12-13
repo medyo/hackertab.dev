@@ -15,7 +15,10 @@ export default defineConfig(({ mode }) => {
   const buildPlatform = env.VITE_BUILD_PLATFORM
   const packagePath = path.resolve(__dirname, 'package.json')
   const { version: appVersion } = JSON.parse(fs.readFileSync(packagePath, 'utf-8'))
-  const canUploadSourceMaps = !isDev && Boolean(env.SENTRY_AUTH_TOKEN)
+  const canUploadSourceMaps =
+    !isDev &&
+    process.env.GITHUB_ACTIONS === 'true' &&
+    Boolean(env.SENTRY_AUTH_TOKEN)
   if (!env.VITE_API_URL) {
     throw new Error('VITE_API_URL is not defined, create an .env file with this variable')
   }
