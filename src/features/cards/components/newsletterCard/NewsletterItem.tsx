@@ -5,6 +5,7 @@ import {
   CardLink,
   CardMetaContainer,
   CardMetaItem,
+  PostMetadata,
 } from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
@@ -47,7 +48,7 @@ export const NewsletterItem = ({ item, analyticsTag }: BaseItemPropsType<Article
               {item.description}
             </CardMetaContainer>
           )}
-          <CardMetaContainer>
+          <PostMetadata>
             <CardMetaItem noWrap icon={contentType.icon}>
               {contentType.label}
             </CardMetaItem>
@@ -65,7 +66,7 @@ export const NewsletterItem = ({ item, analyticsTag }: BaseItemPropsType<Article
                 {format(new Date(item.published_at))}
               </CardMetaItem>
             )}
-          </CardMetaContainer>
+          </PostMetadata>
         </>
       }
     />

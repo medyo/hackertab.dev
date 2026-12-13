@@ -5,7 +5,7 @@ import {
   CardItemWithActions,
   CardCompactCounter,
   CardLink,
-  CardMetaContainer,
+  PostMetadata,
   CardMetaItem,
   ClickableItem,
 } from 'src/components/Elements'
@@ -22,6 +22,7 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
     <CardItemWithActions
       source={analyticsTag}
       item={item}
+      hasMetadata={listingMode === 'normal'}
       cardItem={
         <>
           <p className="m-0 flex flex-row p-0 text-base text-text-primary no-underline">
@@ -46,7 +47,7 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
             </CardLink>
           </p>
           {listingMode === 'normal' && (
-            <CardMetaContainer>
+            <PostMetadata>
               <CardMetaItem
                 noWrap
                 className="!text-[#f6682f]"
@@ -72,7 +73,7 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
                 <BiCommentDetail className="mr-1.5 inline-block align-[-0.125em]" /> {item.comments_count}{' '}
                 comments
               </ClickableItem>
-            </CardMetaContainer>
+            </PostMetadata>
           )}
         </>
       }

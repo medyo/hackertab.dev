@@ -1,6 +1,6 @@
 import { SiProducthunt } from 'react-icons/si'
 import { VscTriangleUp } from 'react-icons/vsc'
-import { CardItemWithActions, CardMetaContainer, CardMetaItem } from 'src/components/Elements'
+import { CardItemWithActions, CardMetaContainer, CardMetaItem, PostMetadata } from 'src/components/Elements'
 import { useUserPreferences } from 'src/stores/preferences'
 import { BaseItemPropsType, ProductHuntFeedItemData } from 'src/types'
 import { FeedItemHeader } from '../FeedItemHeader'
@@ -21,19 +21,19 @@ export const ProductFeedItem = (props: BaseItemPropsType<ProductHuntFeedItemData
             <FeedItemHeader {...item} source="producthunt" />
             <CardMetaContainer>{item.tagline && <CardMetaItem noWrap>{item.tagline}</CardMetaItem>}</CardMetaContainer>
             {listingMode === 'compact' && (
-              <CardMetaContainer>
+              <PostMetadata>
                 <CardMetaItem noWrap icon={<SiProducthunt color="#D65736" />}>
                   Product Hunt
                 </CardMetaItem>
-              </CardMetaContainer>
+              </PostMetadata>
             )}
             {listingMode === 'normal' && (
-              <CardMetaContainer>
+              <PostMetadata>
                 <CardMetaItem noWrap className="inline-flex items-center gap-1">
                   <FeedItemSource source={'producthunt'} />
                 </CardMetaItem>
                 <CardMetaItem noWrap icon={<VscTriangleUp />}>{item.votes_count || 0} upvotes</CardMetaItem>
-              </CardMetaContainer>
+              </PostMetadata>
             )}
           </>
         }

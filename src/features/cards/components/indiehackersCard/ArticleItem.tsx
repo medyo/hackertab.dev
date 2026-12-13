@@ -6,7 +6,7 @@ import {
   CardCompactCounter,
   CardItemWithActions,
   CardLink,
-  CardMetaContainer,
+  PostMetadata,
   CardMetaItem,
 } from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
@@ -22,6 +22,7 @@ export const ArticleItem = (props: BaseItemPropsType<Article>) => {
     <CardItemWithActions
       source={analyticsTag}
       item={item}
+      hasMetadata={listingMode === 'normal'}
       key={item.id}
       cardItem={
         <>
@@ -47,7 +48,7 @@ export const ArticleItem = (props: BaseItemPropsType<Article>) => {
             </CardLink>
           </p>
           {listingMode === 'normal' && (
-            <CardMetaContainer>
+            <PostMetadata>
               <CardMetaItem
                 noWrap
                 className="!text-[#4799eb]"
@@ -60,7 +61,7 @@ export const ArticleItem = (props: BaseItemPropsType<Article>) => {
               <CardMetaItem noWrap icon={<BiCommentDetail />}>
                 {item.comments_count} comments
               </CardMetaItem>
-            </CardMetaContainer>
+            </PostMetadata>
           )}
         </>
       }

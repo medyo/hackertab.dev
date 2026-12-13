@@ -27,11 +27,7 @@ const languageContainsColors: Array<{ match: string; color: string }> = [
 ]
 
 const normalizeLanguage = (language: string) =>
-  language
-    .toLowerCase()
-    .trim()
-    .replace(/\+\+/g, 'plusplus')
-    .replace(/\s+/g, '-')
+  language.toLowerCase().trim().replace(/\+\+/g, 'plusplus').replace(/\s+/g, '-')
 
 const getLanguageDotColor = (language: string) => {
   const normalized = normalizeLanguage(language)
@@ -45,9 +41,9 @@ const getLanguageDotColor = (language: string) => {
 
 export const ColoredLanguageItem = ({ language }: { language: string }) => {
   return (
-    <span className="mb-1 mr-4 inline-flex items-center whitespace-nowrap text-xs capitalize text-text-secondary">
+    <span className="inline-flex min-w-0 items-center whitespace-nowrap text-xs capitalize text-text-secondary">
       <span
-        className="mr-1 inline-block size-2 rounded-full"
+        className="mr-1 inline-block size-2 shrink-0 rounded-full"
         style={{ backgroundColor: getLanguageDotColor(language) }}
       />
       {language}
@@ -55,13 +51,36 @@ export const ColoredLanguageItem = ({ language }: { language: string }) => {
   )
 }
 export const ColoredLanguagesBadge = ({ languages }: { languages: string[] }) => {
+  const tags = (languages || []).filter(Boolean)
+
+  if (!tags.length) return null
+  const remaining = tags.length - 3
+  const renderTag = (language: string, index: number, hidden = false) => (
+    <span
+      key={`${language}-${index}`}
+      className={`${
+        hidden ? 'hidden group-open/tags:inline-flex' : 'inline-flex'
+      } min-w-0 max-w-full [&>span]:whitespace-normal [&>span]:[overflow-wrap:anywhere]`}>
+      <ColoredLanguageItem language={language} />
+    </span>
+  )
+
   return (
-    <>
-      {languages &&
-        languages.map(
-          (language, index) =>
-            language && <ColoredLanguageItem language={language} key={`cl-${language}-${index}`} />
-        )}
-    </>
+    <div className="tag-list flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-4">
+      {tags.slice(0, 3).map((language, index) => renderTag(language, index))}
+      {remaining > 0 && (
+        <details
+          key={JSON.stringify(tags)}
+          className="group/tags contents [&::details-content]:contents">
+          <summary
+            aria-label={`Show or hide ${remaining} more ${remaining === 1 ? 'tag' : 'tags'}`}
+            className="order-1 inline-flex cursor-pointer list-none rounded text-text-secondary hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 group-open/tags:order-2 [&::-webkit-details-marker]:hidden">
+            <span className="group-open/tags:hidden">+{remaining}</span>
+            <span className="hidden group-open/tags:inline">Show less</span>
+          </summary>
+          {tags.slice(3).map((language, index) => renderTag(language, index, true))}
+        </details>
+      )}
+    </div>
   )
 }

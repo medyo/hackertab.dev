@@ -4,7 +4,7 @@ import {
   CardCompactCounter,
   CardItemWithActions,
   CardLink,
-  CardMetaContainer,
+  PostMetadata,
   CardMetaItem,
 } from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
@@ -19,6 +19,7 @@ const ArticleItem = ({ item, selectedTag, analyticsTag }: BaseItemPropsType<Arti
     <CardItemWithActions
       source={analyticsTag}
       item={item}
+      hasMetadata={listingMode === 'normal'}
       cardItem={
         <>
           <CardLink
@@ -38,7 +39,7 @@ const ArticleItem = ({ item, selectedTag, analyticsTag }: BaseItemPropsType<Arti
           </CardLink>
 
           {listingMode === 'normal' && (
-            <CardMetaContainer as="p">
+            <PostMetadata as="p">
               <CardMetaItem
                 noWrap
                 className="text-source-icon"
@@ -52,7 +53,7 @@ const ArticleItem = ({ item, selectedTag, analyticsTag }: BaseItemPropsType<Arti
               <CardMetaItem noWrap icon={<MdAccessTime />}>
                 {format(new Date(item.published_at))}
               </CardMetaItem>
-            </CardMetaContainer>
+            </PostMetadata>
           )}
         </>
       }

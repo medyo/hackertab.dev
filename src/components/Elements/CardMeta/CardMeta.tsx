@@ -1,7 +1,7 @@
 import clsx from 'clsx'
 
-type CardMetaContainerProps = {
-  children: React.ReactNode
+export type CardMetaContainerProps = {
+  children?: React.ReactNode
   className?: string
   as?: 'p' | 'div'
   layout?: 'block' | 'row'

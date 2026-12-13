@@ -7,6 +7,7 @@ import {
   CardLink,
   CardMetaContainer,
   CardMetaItem,
+  PostMetadata,
   ColoredLanguagesBadge,
 } from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
@@ -22,6 +23,7 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
     <CardItemWithActions
       source={analyticsTag}
       item={item}
+      hasMetadata={listingMode === 'normal'}
       cardItem={
         <>
           <CardLink
@@ -41,14 +43,16 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
 
           {listingMode === 'normal' && (
             <>
-              <CardMetaContainer as="p" layout="block">
+              <PostMetadata as="p" layout="block">
                 <CardMetaItem icon={<MdAccessTime />}>{format(new Date(item.published_at))}</CardMetaItem>
                 <CardMetaItem icon={<BiCommentDetail />}>{item.comments_count} comments</CardMetaItem>
                 <CardMetaItem icon={<AiOutlineLike />}>{item.points_count} reactions</CardMetaItem>
-              </CardMetaContainer>
-              <CardMetaContainer as="p">
-                <ColoredLanguagesBadge languages={item.tags} />
-              </CardMetaContainer>
+              </PostMetadata>
+              {item.tags?.length > 0 && (
+                <CardMetaContainer className="post-tags">
+                  <ColoredLanguagesBadge languages={item.tags} />
+                </CardMetaContainer>
+              )}
             </>
           )}
         </>

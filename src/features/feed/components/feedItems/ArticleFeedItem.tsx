@@ -1,5 +1,5 @@
 import { MdAccessTime } from 'react-icons/md'
-import { CardItemWithActions, CardMetaContainer, CardMetaItem } from 'src/components/Elements'
+import { CardItemWithActions, PostMetadata, CardMetaItem } from 'src/components/Elements'
 import { useUserPreferences } from 'src/stores/preferences'
 import { ArticleFeedItemData, BaseItemPropsType } from 'src/types'
 import { format } from 'timeago.js'
@@ -20,21 +20,21 @@ export const ArticleFeedItem = (props: BaseItemPropsType<ArticleFeedItemData>) =
           <>
             <FeedItemHeader {...item} />
             {listingMode === 'compact' && (
-              <CardMetaContainer>
+              <PostMetadata>
                 <CardMetaItem noWrap className="inline-flex items-center gap-1">
                   <FeedItemSource source={item.source} />
                 </CardMetaItem>
-              </CardMetaContainer>
+              </PostMetadata>
             )}
             {listingMode === 'normal' && (
-              <CardMetaContainer>
+              <PostMetadata>
                 <CardMetaItem noWrap className="inline-flex items-center gap-1">
                   <FeedItemSource source={item.source} />
                 </CardMetaItem>
                 <CardMetaItem noWrap title={new Date(item.date).toUTCString()} icon={<MdAccessTime />}>
                   {format(new Date(item.date))}
                 </CardMetaItem>
-              </CardMetaContainer>
+              </PostMetadata>
             )}
           </>
         }

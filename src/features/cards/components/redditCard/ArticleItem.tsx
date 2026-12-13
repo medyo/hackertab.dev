@@ -7,7 +7,7 @@ import {
   CardItemWithActions,
   CardCompactCounter,
   CardLink,
-  CardMetaContainer,
+  PostMetadata,
   CardMetaItem,
   ClickableItem,
 } from 'src/components/Elements'
@@ -54,7 +54,7 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
             <div>{item.title}</div>
           </CardLink>
 
-          <CardMetaContainer>
+          <PostMetadata>
             {listingMode === 'normal' && (
               <>
                 <CardMetaItem
@@ -84,7 +84,7 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
                 )}
               </>
             )}
-          </CardMetaContainer>
+          </PostMetadata>
         </>
       }
     />

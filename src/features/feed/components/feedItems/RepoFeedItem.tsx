@@ -1,5 +1,11 @@
 import { VscRepoForked, VscStarFull } from 'react-icons/vsc'
-import { CardItemWithActions, CardMetaContainer, CardMetaItem, ColoredLanguagesBadge } from 'src/components/Elements'
+import {
+  CardItemWithActions,
+  CardMetaContainer,
+  CardMetaItem,
+  PostMetadata,
+  ColoredLanguagesBadge,
+} from 'src/components/Elements'
 import { useUserPreferences } from 'src/stores/preferences'
 import { BaseItemPropsType, GithubFeedItemData } from 'src/types'
 import { FeedItemHeader } from '../FeedItemHeader'
@@ -18,6 +24,7 @@ export const RepoFeedItem = (props: BaseItemPropsType<GithubFeedItemData>) => {
       <CardItemWithActions
         source={analyticsTag}
         item={item}
+        hasMetadata={listingMode === 'normal'}
         containerClassName="flex-1 p-2"
         cardItem={
           <>
@@ -46,27 +53,31 @@ export const RepoFeedItem = (props: BaseItemPropsType<GithubFeedItemData>) => {
             />
 
             {listingMode === 'normal' && (
-              <CardMetaContainer>
-                <CardMetaItem noWrap className="inline-flex items-center gap-1">
-                  <FeedItemSource source={'github'} />
-                </CardMetaItem>
-                {item.stars && (
-                  <CardMetaItem noWrap icon={<VscStarFull />}>
-                    {numberWithCommas(item.stars || 0)} stars
+              <>
+                <PostMetadata>
+                  <CardMetaItem noWrap className="inline-flex items-center gap-1">
+                    <FeedItemSource source={'github'} />
                   </CardMetaItem>
-                )}
-                {item.stars_in_range && (
-                  <CardMetaItem noWrap icon={<VscStarFull />}>
-                    {numberWithCommas(item.stars_in_range || 0)} stars today
+                  {item.stars && (
+                    <CardMetaItem noWrap icon={<VscStarFull />}>
+                      {numberWithCommas(item.stars || 0)} stars
+                    </CardMetaItem>
+                  )}
+                  {item.stars_in_range && (
+                    <CardMetaItem noWrap icon={<VscStarFull />}>
+                      {numberWithCommas(item.stars_in_range || 0)} stars today
+                    </CardMetaItem>
+                  )}
+                  <CardMetaItem noWrap icon={<VscRepoForked />}>
+                    {numberWithCommas(item?.forks || 0)} forks
                   </CardMetaItem>
+                </PostMetadata>
+                {item.tags?.length > 0 && (
+                  <CardMetaContainer className="post-tags">
+                    <ColoredLanguagesBadge languages={item.tags} />
+                  </CardMetaContainer>
                 )}
-                <CardMetaItem noWrap icon={<VscRepoForked />}>
-                  {numberWithCommas(item?.forks || 0)} forks
-                </CardMetaItem>
-                <CardMetaItem noWrap>
-                  <ColoredLanguagesBadge languages={item.tags} />
-                </CardMetaItem>
-              </CardMetaContainer>
+              </>
             )}
           </>
         }

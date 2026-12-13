@@ -5,10 +5,11 @@ import {
   CardLink,
   CardMetaContainer,
   CardMetaItem,
+  PostMetadata,
+  ColoredLanguagesBadge,
 } from 'src/components/Elements'
 
 import { MdAccessTime } from 'react-icons/md'
-import { ColoredLanguagesBadge } from 'src/components/Elements'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
 import { format } from 'timeago.js'
@@ -24,6 +25,7 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
     <CardItemWithActions
       source={analyticsTag}
       item={item}
+      hasMetadata={listingMode === 'normal'}
       cardItem={
         <>
           <CardLink
@@ -44,14 +46,16 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
 
           {listingMode === 'normal' && (
             <>
-              <CardMetaContainer as="p" layout="block">
+              <PostMetadata as="p" layout="block">
                 <CardMetaItem icon={<MdAccessTime />}>{format(new Date(item.published_at))}</CardMetaItem>
                 <CardMetaItem icon={<BiCommentDetail />}>{item.comments_count || 0} comments</CardMetaItem>
                 <CardMetaItem icon={<AiTwotoneHeart />}>{item.points_count || 0} reactions</CardMetaItem>
-              </CardMetaContainer>
-              <CardMetaContainer as="p">
-                <ColoredLanguagesBadge languages={item.tags.slice(0, 3)} />
-              </CardMetaContainer>
+              </PostMetadata>
+              {item.tags?.length > 0 && (
+                <CardMetaContainer className="post-tags">
+                  <ColoredLanguagesBadge languages={item.tags} />
+                </CardMetaContainer>
+              )}
             </>
           )}
         </>

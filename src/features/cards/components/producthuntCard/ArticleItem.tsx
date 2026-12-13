@@ -1,6 +1,6 @@
 import { BiCommentDetail } from 'react-icons/bi'
 import { VscTriangleUp } from 'react-icons/vsc'
-import { CardItemWithActions, CardLink, CardMetaContainer, CardMetaItem } from 'src/components/Elements'
+import { CardItemWithActions, CardLink, CardMetaContainer, CardMetaItem, PostMetadata } from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { BaseItemPropsType, Product } from 'src/types'
@@ -12,6 +12,7 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Product>) => {
     <CardItemWithActions
       source={analyticsTag}
       item={{ ...item, title: item.title }}
+      hasMetadata={listingMode === 'normal'}
       cardItem={
         <div className="flex flex-row">
           <img className="mr-3 size-[52px]" loading="lazy" src={item.image_url} alt={item.title} />
@@ -32,7 +33,7 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Product>) => {
             </CardMetaContainer>
 
             {listingMode === 'normal' && (
-              <CardMetaContainer as="p">
+              <PostMetadata as="p">
                 <CardMetaItem noWrap icon={<BiCommentDetail />}>
                   {item.comments_count || 0} comments
                 </CardMetaItem>
@@ -41,7 +42,7 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Product>) => {
                     {item.tags[0]}
                   </CardMetaItem>
                 ) : null}
-              </CardMetaContainer>
+              </PostMetadata>
             )}
           </div>
           <div className="ml-1 flex h-[52px] w-[45px] shrink-0 flex-col items-center justify-center rounded-[2px] border border-card-border px-2 text-center">

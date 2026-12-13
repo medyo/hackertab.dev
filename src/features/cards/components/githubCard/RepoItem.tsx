@@ -1,7 +1,13 @@
-import { CardItemWithActions, CardLink, CardMetaContainer, CardMetaItem } from 'src/components/Elements'
+import {
+  CardItemWithActions,
+  CardLink,
+  CardMetaContainer,
+  CardMetaItem,
+  PostMetadata,
+  ColoredLanguagesBadge,
+} from 'src/components/Elements'
 
 import { VscRepoForked, VscStarFull } from 'react-icons/vsc'
-import { ColoredLanguagesBadge } from 'src/components/Elements'
 import { dateRanges } from 'src/config'
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
@@ -22,6 +28,7 @@ const RepoItem = ({
   return (
     <CardItemWithActions
       source={analyticsTag}
+      hasMetadata={listingMode === 'normal'}
       item={{
         title: `${item.owner}/${item.name}`,
         url: item.url,
@@ -50,27 +57,33 @@ const RepoItem = ({
             {item.description}
           </CardMetaContainer>
           {listingMode === 'normal' && (
-            <CardMetaContainer>
-              <ColoredLanguagesBadge languages={[item.technology]} />
-              {numberWithCommas(item.stars_count) && (
-                <CardMetaItem noWrap icon={<VscStarFull />}>
-                  {numberWithCommas(item.stars_count)} stars
-                </CardMetaItem>
+            <>
+              <PostMetadata>
+                {numberWithCommas(item.stars_count) && (
+                  <CardMetaItem noWrap icon={<VscStarFull />}>
+                    {numberWithCommas(item.stars_count)} stars
+                  </CardMetaItem>
+                )}
+                {item.stars_in_range !== undefined && (
+                  <CardMetaItem noWrap icon={<VscStarFull />}>
+                    {numberWithCommas(item.stars_in_range || 0)} stars{' '}
+                    {dateRange
+                      ? dateRanges.find((d) => d.value === dateRange)?.label.toLowerCase()
+                      : 'today'}
+                  </CardMetaItem>
+                )}
+                {item.forks_count !== undefined && (
+                  <CardMetaItem noWrap icon={<VscRepoForked />}>
+                    {numberWithCommas(item.forks_count)} forks
+                  </CardMetaItem>
+                )}
+              </PostMetadata>
+              {item.technology && (
+                <CardMetaContainer className="post-tags">
+                  <ColoredLanguagesBadge languages={[item.technology]} />
+                </CardMetaContainer>
               )}
-              {item.stars_in_range !== undefined && (
-                <CardMetaItem noWrap icon={<VscStarFull />}>
-                  {numberWithCommas(item.stars_in_range || 0)} stars{' '}
-                  {dateRange
-                    ? dateRanges.find((d) => d.value === dateRange)?.label.toLowerCase()
-                    : 'today'}
-                </CardMetaItem>
-              )}
-              {item.forks_count !== undefined && (
-                <CardMetaItem noWrap icon={<VscRepoForked />}>
-                  {numberWithCommas(item.forks_count)} forks
-                </CardMetaItem>
-              )}
-            </CardMetaContainer>
+            </>
           )}
         </>
       }

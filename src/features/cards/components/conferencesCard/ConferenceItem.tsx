@@ -6,9 +6,11 @@ import { LiaCalendarPlus } from 'react-icons/lia'
 import { MdAccessTime } from 'react-icons/md'
 import {
   CardItemWithActions,
+  POST_ACTION_BUTTON_CLASS,
   CardLink,
   CardMetaContainer,
   CardMetaItem,
+  PostMetadata,
   ColoredLanguagesBadge,
 } from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
@@ -117,14 +119,15 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
       customActions={[
         {
           label: 'Add to Calendar',
-          Component: (
+          Component: ({ onOpenChange }) => (
             <Menu
               menuButton={
-                <div className="pointer-events-auto mb-1.5 mr-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full border-0 bg-card-action-bg p-0 text-lg leading-3 text-card-action-fg opacity-100 shadow-md transition-opacity duration-300 focus-visible:opacity-100 md:opacity-0 md:group-hover/card-row:opacity-100">
+                <button type="button" className={POST_ACTION_BUTTON_CLASS} aria-label="Add to calendar" title="Add to calendar">
                   <LiaCalendarPlus />
-                </div>
+                </button>
               }
               portal={true}
+              onMenuChange={({ open }) => onOpenChange(open)}
               transition
               menuClassName={CARD_MENU_CLASS}
               direction={'bottom'}
@@ -160,7 +163,7 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
           </CardLink>
           {listingMode === 'normal' ? (
             <>
-              <CardMetaContainer layout="block">
+              <PostMetadata layout="block">
                 <CardMetaItem noWrap icon={<IoIosPin />}>
                   {conferenceLocation?.label}
                 </CardMetaItem>
@@ -171,17 +174,19 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
                     ? `Ongoing, ${conferenceDate}`
                     : `${conferenceDate}`}
                 </CardMetaItem>
-                <CardMetaItem noWrap>
+              </PostMetadata>
+              {item.tags?.length > 0 && (
+                <CardMetaContainer className="post-tags">
                   <ColoredLanguagesBadge languages={item.tags} />
-                </CardMetaItem>
-              </CardMetaContainer>
+                </CardMetaContainer>
+              )}
             </>
           ) : (
-            <CardMetaContainer layout="block">
+            <PostMetadata layout="block">
               <CardMetaItem noWrap icon={<MdAccessTime />}>
                 {conferenceDate}
               </CardMetaItem>
-            </CardMetaContainer>
+            </PostMetadata>
           )}
         </>
       }
