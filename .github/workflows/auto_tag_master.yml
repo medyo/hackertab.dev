@@ -12,6 +12,11 @@ on:
       - '*.md'
       - '.vscode/**'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview the next tag without updating files, committing, or pushing a tag'
+        type: boolean
+        default: true
 
 concurrency:
   group: auto-tag-${{ github.ref }}
@@ -79,14 +84,29 @@ jobs:
         run: |
           if [ -n "$NEW_TAG" ] && [ -n "$OLD_TAG" ] && [ "$NEW_TAG" != "$OLD_TAG" ]; then
             echo "release=true" >> "$GITHUB_OUTPUT"
-            echo "Releasing $NEW_TAG (previous: ${OLD_TAG:-none})"
+            echo "Proposed tag: $NEW_TAG (previous: ${OLD_TAG:-none})"
           else
             echo "release=false" >> "$GITHUB_OUTPUT"
             echo "No new tag needed; skipping."
           fi
 
+      - name: Report dry run
+        if: inputs.dry_run
+        env:
+          NEW_TAG: ${{ steps.tag_version.outputs.new_tag }}
+          OLD_TAG: ${{ steps.tag_version.outputs.old_tag }}
+          RELEASE_NEEDED: ${{ steps.gate.outputs.release }}
+        run: |
+          {
+            echo "## Auto tag dry run"
+            echo "- Previous tag: ${OLD_TAG:-none}"
+            echo "- Proposed tag: ${NEW_TAG:-none}"
+            echo "- New tag needed: $RELEASE_NEEDED"
+            echo "No files, commits, or tags were changed."
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Update package version
-        if: steps.gate.outputs.release == 'true'
+        if: steps.gate.outputs.release == 'true' && !inputs.dry_run
         env:
           NEW_TAG: ${{ steps.tag_version.outputs.new_tag }}
         run: |
@@ -95,14 +115,14 @@ jobs:
           npm version "$new_version" --no-git-tag-version --allow-same-version --ignore-scripts
 
       - name: Commit package changes
-        if: steps.gate.outputs.release == 'true'
+        if: steps.gate.outputs.release == 'true' && !inputs.dry_run
         uses: stefanzweifel/git-auto-commit-action@v6
         with:
           commit_message: 'ci: Bump package version to ${{ steps.tag_version.outputs.new_tag }}'
           file_pattern: package.json package-lock.json
 
       - name: Tag branch
-        if: steps.gate.outputs.release == 'true'
+        if: steps.gate.outputs.release == 'true' && !inputs.dry_run
         env:
           NEW_TAG: ${{ steps.tag_version.outputs.new_tag }}
         run: |
