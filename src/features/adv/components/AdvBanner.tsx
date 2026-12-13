@@ -54,7 +54,7 @@ export const AdvBanner = ({ feedDisplay = false, loadingState }: AdvBannerProps)
     return (
       <div
         className={clsx(
-          'relative flex w-full flex-row items-center overflow-hidden rounded-lg p-2 transition-opacity hover:opacity-90 md:items-stretch md:p-3',
+          'relative isolate flex w-full flex-row items-center overflow-hidden rounded-lg p-2 transition-opacity hover:opacity-90 md:items-stretch md:p-3',
           feedDisplay ? 'md:min-h-48 md:flex-1 md:flex-col' : 'md:min-h-28'
         )}
         style={{ background: ad.style.bg_color, color: ad.style.text_color }}>
