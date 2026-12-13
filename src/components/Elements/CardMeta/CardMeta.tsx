@@ -18,8 +18,8 @@ export const CardMetaContainer = ({
     <Component
       className={clsx(
         layout === 'block'
-          ? 'mt-2 m-0 block p-0 text-sm text-text-secondary'
-          : 'mt-2 m-0 flex flex-row flex-wrap items-center',
+          ? 'm-0 block p-0 text-sm text-text-secondary'
+          : 'm-0 flex flex-row flex-wrap items-center',
         className
       )}>
       {children}

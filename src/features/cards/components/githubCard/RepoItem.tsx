@@ -3,8 +3,8 @@ import {
   CardLink,
   CardMetaContainer,
   CardMetaItem,
-  PostMetadata,
   ColoredLanguagesBadge,
+  PostMetadata,
 } from 'src/components/Elements'
 
 import { VscRepoForked, VscStarFull } from 'react-icons/vsc'
@@ -53,7 +53,7 @@ const RepoItem = ({
             />
             {item.owner}/{item.name}
           </CardLink>
-          <CardMetaContainer as="p" layout="block">
+          <CardMetaContainer as="p" layout="block" className="my-2">
             {item.description}
           </CardMetaContainer>
           {listingMode === 'normal' && (

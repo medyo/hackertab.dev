@@ -26,7 +26,7 @@ export const PostMetadata = ({
       tabIndex={0}
       role="group"
       aria-label="Post metadata and actions"
-      className="post-metadata relative mt-2 grid min-w-0 rounded focus-visible:outline-2 focus-visible:outline-offset-2">
+      className="post-metadata relative grid min-w-0 rounded focus-visible:outline-2 focus-visible:outline-offset-2">
       <div className="flex min-h-11 min-w-0 items-center [grid-area:1/1] [@media(hover:hover)_and_(pointer:fine)]:min-h-7">
         <Component
           className={clsx(
