@@ -1,4 +1,4 @@
-name: '📌 Auto Tag on Master'
+name: '📌 Auto Tag'
 
 on:
   push:
@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   auto-tag:
-    if: github.ref == 'refs/heads/master'
+    if: github.ref_type == 'branch'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -32,6 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - name: Get package version
@@ -43,6 +44,8 @@ jobs:
       - name: Get version bump from merged PR title
         id: pr_bump
         uses: actions/github-script@v7
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
         with:
           retries: 3
           script: |
@@ -53,7 +56,7 @@ jobs:
             const pull = pulls.find(pr =>
               pr.merged_at &&
               pr.merge_commit_sha === context.sha &&
-              pr.base.ref === 'master' &&
+              pr.base.ref === process.env.TARGET_BRANCH &&
               pr.base.repo.full_name === `${context.repo.owner}/${context.repo.repo}`
             )
             // Keep the same token precedence as github-tag-action.
@@ -73,7 +76,8 @@ jobs:
           TAG_PREFIX: v
           DRY_RUN: true
           INITIAL_VERSION: ${{ steps.package_version.outputs.version }}
-          RELEASE_BRANCHES: master
+          DEFAULT_BRANCH: ${{ github.ref_name }}
+          RELEASE_BRANCHES: '.*'
           DEFAULT_BUMP: ${{ steps.pr_bump.outputs.bump }}
 
       - name: Check a new tag is needed
@@ -93,12 +97,14 @@ jobs:
       - name: Report dry run
         if: inputs.dry_run
         env:
+          TARGET_BRANCH: ${{ github.ref_name }}
           NEW_TAG: ${{ steps.tag_version.outputs.new_tag }}
           OLD_TAG: ${{ steps.tag_version.outputs.old_tag }}
           RELEASE_NEEDED: ${{ steps.gate.outputs.release }}
         run: |
           {
             echo "## Auto tag dry run"
+            echo "- Branch: $TARGET_BRANCH"
             echo "- Previous tag: ${OLD_TAG:-none}"
             echo "- Proposed tag: ${NEW_TAG:-none}"
             echo "- New tag needed: $RELEASE_NEEDED"
