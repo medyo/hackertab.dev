@@ -1,16 +1,17 @@
 import clsx from 'clsx'
-import React, { useCallback, useEffect, useState } from 'react'
-import { BiBookmarkMinus, BiBookmarkPlus, BiCheckDouble, BiShareAlt, BiX } from 'react-icons/bi'
-import { ShareModalData } from 'src/features/shareModal/types'
+import { useCallback, useEffect, useState } from 'react'
+import { BiBookmarkMinus, BiBookmarkPlus, BiCheckDouble, BiCopy, BiX } from 'react-icons/bi'
 import {
   Attributes,
   trackLinkBookmark,
   trackLinkUnBookmark,
+  trackLinkCopy,
   trackMarkAsRead,
 } from 'src/lib/analytics'
 import { useBookmarks } from 'src/stores/bookmarks'
 import { useReadPosts } from 'src/stores/readPosts'
-import { lazyImport } from 'src/utils/lazyImport'
+import { getSafeHttpUrl } from 'src/utils/UrlUtils'
+import { showToast } from '../Toast'
 import { twMerge } from 'tailwind-merge'
 import { useShallow } from 'zustand/shallow'
 import { PostMetadata } from '../CardMeta'
@@ -18,8 +19,6 @@ import { PostActionsContext } from './PostActionsContext'
 
 export const POST_ACTION_BUTTON_CLASS =
   'inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-lg text-card-action-fg transition-colors duration-150 hover:bg-card-focus hover:text-text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:size-9'
-
-const { ShareModal } = lazyImport(() => import('src/features/shareModal'), 'ShareModal')
 
 type CardItemWithActionsProps = {
   item: {
@@ -53,7 +52,6 @@ export const CardItemWithActions = ({
   containerClassName,
   hasMetadata = true,
 }: CardItemWithActionsProps) => {
-  const [shareModalData, setShareModalData] = useState<ShareModalData>()
   const [touchOpen, setTouchOpen] = useState(false)
   // Portaled menus are not descendants for CSS hover/focus selectors.
   const [actionMenuOpen, setActionMenuOpen] = useState(false)
@@ -118,8 +116,22 @@ export const CardItemWithActions = ({
     setIsBookmarked(userBookmarks.some((bm) => bm.source === source && bm.url === item.url))
   }, [userBookmarks, source, item])
 
-  const onShareModalClicked = useCallback(() => {
-    setShareModalData({ title: item.title, link: item.url, source: source })
+  const onCopyClicked = useCallback(async () => {
+    const link = getSafeHttpUrl(item.url)
+    if (!link) {
+      showToast('Unable to copy this link', { variant: 'error' })
+      return
+    }
+
+    try {
+      await navigator.clipboard.writeText(link)
+    } catch {
+      showToast('Could not copy the link. Please try again.', { variant: 'error' })
+      return
+    }
+
+    trackLinkCopy({ title: item.title, link, source })
+    showToast('Link copied to clipboard', { variant: 'success' })
   }, [item.title, item.url, source])
   const toolbar = (
     <div
@@ -163,10 +175,10 @@ export const CardItemWithActions = ({
         <button
           type="button"
           className={POST_ACTION_BUTTON_CLASS}
-          onClick={onShareModalClicked}
-          title="Share post"
-          aria-label="Share post">
-          <BiShareAlt />
+          onClick={onCopyClicked}
+          title="Copy link"
+          aria-label="Copy link">
+          <BiCopy />
         </button>
       </div>
       <button
@@ -185,21 +197,12 @@ export const CardItemWithActions = ({
   return (
     <div
       key={item.id}
-      data-actions-open={touchOpen || actionMenuOpen || !!shareModalData || undefined}
+      data-actions-open={touchOpen || actionMenuOpen || undefined}
       className={twMerge(
         'group/card-row relative cursor-pointer snap-start border-b border-card-divider px-4 py-2 last:border-b-0 hover:bg-card-focus',
         isRead && 'opacity-30',
         containerClassName ? clsx(containerClassName) : ''
       )}>
-      {shareModalData && (
-        <React.Suspense fallback={null}>
-          <ShareModal
-            showModal={true}
-            closeModal={() => setShareModalData(undefined)}
-            shareData={shareModalData}
-          />
-        </React.Suspense>
-      )}
       <PostActionsContext.Provider value={{ toolbar, setTouchOpen }}>
         {cardItem}
         {!hasMetadata && (
