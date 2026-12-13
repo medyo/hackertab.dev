@@ -137,7 +137,7 @@ export const CardItemWithActions = ({
     <div
       role="group"
       aria-label="Post actions"
-      className="relative z-10 inline-flex w-max max-w-full min-w-0 items-center overflow-hidden rounded-full border border-card-action-fg/20 bg-card-action-bg/40 shadow-md">
+      className="pointer-events-auto relative z-10 inline-flex w-max max-w-full min-w-0 items-center overflow-hidden rounded-full border border-card-action-fg/20 bg-card-action-bg/25 shadow-md inset-ring inset-ring-white/10 backdrop-blur-md backdrop-saturate-150">
       <div className="app-scrollbar flex min-w-0 flex-1 items-center overflow-x-auto">
         {customActions?.map((action) => (
           <div key={action.label} className="shrink-0" title={action.label}>
@@ -206,7 +206,7 @@ export const CardItemWithActions = ({
       <PostActionsContext.Provider value={{ toolbar, setTouchOpen }}>
         {cardItem}
         {!hasMetadata && (
-          <div className="[@media(hover:hover)_and_(pointer:fine)]:invisible [@media(hover:hover)_and_(pointer:fine)]:absolute [@media(hover:hover)_and_(pointer:fine)]:right-4 [@media(hover:hover)_and_(pointer:fine)]:bottom-2 [@media(hover:hover)_and_(pointer:fine)]:max-w-[calc(100%_-_2rem)] [@media(hover:hover)_and_(pointer:fine)]:rounded [@media(hover:hover)_and_(pointer:fine)]:bg-card-bg [@media(hover:hover)_and_(pointer:fine)]:group-hover/card-row:visible [@media(hover:hover)_and_(pointer:fine)]:group-hover/card-row:bg-card-focus [@media(hover:hover)_and_(pointer:fine)]:group-focus-within/card-row:visible [@media(hover:hover)_and_(pointer:fine)]:group-data-[actions-open=true]/card-row:visible [@media(hover:hover)_and_(pointer:fine)]:[&>.post-metadata]:mt-0">
+          <div className="[@media(hover:hover)_and_(pointer:fine)]:invisible [@media(hover:hover)_and_(pointer:fine)]:absolute [@media(hover:hover)_and_(pointer:fine)]:right-4 [@media(hover:hover)_and_(pointer:fine)]:bottom-2 [@media(hover:hover)_and_(pointer:fine)]:max-w-[calc(100%_-_2rem)] [@media(hover:hover)_and_(pointer:fine)]:rounded [@media(hover:hover)_and_(pointer:fine)]:group-hover/card-row:visible [@media(hover:hover)_and_(pointer:fine)]:group-focus-within/card-row:visible [@media(hover:hover)_and_(pointer:fine)]:group-data-[actions-open=true]/card-row:visible [@media(hover:hover)_and_(pointer:fine)]:[&>.post-metadata]:mt-0">
             <PostMetadata />
           </div>
         )}
