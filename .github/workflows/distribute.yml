@@ -36,6 +36,59 @@ jobs:
         browser: [chrome, firefox]
 
     steps:
+      - name: Validate required build environment variables
+        if: ${{ github.event.inputs.target == 'all' || github.event.inputs.target == matrix.browser }}
+        run: |
+          required=(
+            VITE_BUILD_TARGET VITE_AMPLITUDE_KEY VITE_AMPLITUDE_URL
+            VITE_API_URL VITE_FIREBASE_API_KEY VITE_SENTRY_DSN SENTRY_AUTH_TOKEN
+          )
+          missing=0
+          for name in "${required[@]}"; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Required environment variable $name is missing or empty. Check its workflow value or mapped GitHub Actions secret."
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Validate Chrome publishing secrets
+        if: ${{ (github.event.inputs.target == 'all' || github.event.inputs.target == 'chrome') && matrix.browser == 'chrome' && github.event.inputs.dryrun == 'false' }}
+        env:
+          CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
+          CHROME_EXTENSION_CLIENT_ID: ${{ secrets.CHROME_EXTENSION_CLIENT_ID }}
+          CHROME_EXTENSION_CLIENT_SECRET: ${{ secrets.CHROME_EXTENSION_CLIENT_SECRET }}
+          CHROME_EXTENSION_REFRESH_TOKEN: ${{ secrets.CHROME_EXTENSION_REFRESH_TOKEN }}
+        run: |
+          required=(
+            CHROME_EXTENSION_ID CHROME_EXTENSION_CLIENT_ID
+            CHROME_EXTENSION_CLIENT_SECRET CHROME_EXTENSION_REFRESH_TOKEN
+          )
+          missing=0
+          for name in "${required[@]}"; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Required GitHub Actions secret $name is missing or empty."
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Validate Firefox publishing secrets
+        if: ${{ (github.event.inputs.target == 'all' || github.event.inputs.target == 'firefox') && matrix.browser == 'firefox' && github.event.inputs.dryrun == 'false' }}
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.WEB_EXT_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.WEB_EXT_API_SECRET }}
+        run: |
+          required=(WEB_EXT_API_KEY WEB_EXT_API_SECRET)
+          missing=0
+          for name in "${required[@]}"; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Required GitHub Actions secret $name is missing or empty."
+              missing=1
+            fi
+          done
+          exit "$missing"
+
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0

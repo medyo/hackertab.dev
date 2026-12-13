@@ -25,6 +25,29 @@ jobs:
       cancel-in-progress: false
 
     steps:
+      - name: Validate required environment variables
+        env:
+          TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          TS_AUDIENCE: ${{ secrets.TS_AUDIENCE }}
+          DEPLOY_SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+          DEPLOY_SSH_USERNAME: ${{ secrets.DEPLOY_SSH_USERNAME }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          required=(
+            VITE_BUILD_TARGET VITE_AMPLITUDE_KEY VITE_AMPLITUDE_URL
+            VITE_API_URL VITE_FIREBASE_API_KEY VITE_SENTRY_DSN SENTRY_AUTH_TOKEN
+            TS_OAUTH_CLIENT_ID TS_AUDIENCE
+            DEPLOY_SSH_HOST DEPLOY_SSH_USERNAME DEPLOY_SSH_KEY
+          )
+          missing=0
+          for name in "${required[@]}"; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Required environment variable $name is missing or empty. Check its workflow value or mapped GitHub Actions secret."
+              missing=1
+            fi
+          done
+          exit "$missing"
+
       - name: Checkout code
         uses: actions/checkout@v6
         with:
