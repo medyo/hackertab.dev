@@ -53,13 +53,15 @@ export const Header = () => {
   return (
     <>
       <header className="sticky top-0 z-[1] mx-[1%] mt-2.5 flex min-h-12 shrink-0 flex-row flex-wrap items-center gap-2.5">
-        {location.pathname.startsWith('/settings') && (
-          <div className="order-1 md:hidden">
-            <CircleButton onClick={() => setSettingsDrawerOpen(true)}>
-              <HiMenuAlt2 />
-            </CircleButton>
-          </div>
-        )}
+        <div className="order-1 md:hidden">
+          <button
+            type="button"
+            aria-label="Open navigation menu"
+            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border-0 bg-button-bg p-0 text-lg text-button-fg hover:bg-button-bg-hover hover:text-button-fg-hover"
+            onClick={() => setSettingsDrawerOpen(true)}>
+            <HiMenuAlt2 />
+          </button>
+        </div>
         <span className="order-1 mr-auto inline-flex h-10 items-center gap-1 !rounded-none !bg-transparent !p-0 text-[var(--app-name-text-color)] md:order-none md:mr-0">
           <span className="inline-flex items-center text-2xl">
             <CgTab />
@@ -80,14 +82,6 @@ export const Header = () => {
           )}>
           <SearchEngineBar />
         </div>
-
-        {!location.pathname.startsWith('/settings') && (
-          <div className="order-2 ml-auto inline-flex flex-row content-center gap-2 md:hidden">
-            <CircleButton onClick={onSettingsClick}>
-              <BsFillGearFill />
-            </CircleButton>
-          </div>
-        )}
 
         <div className="order-2 ml-auto hidden flex-row content-center gap-2 md:order-none md:inline-flex">
           {isDNDModeActive() && (

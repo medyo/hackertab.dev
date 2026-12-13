@@ -24,6 +24,8 @@ export const MobileSourceNavigation = ({
     >
       {cards.map((card) => {
         const constantCard = AVAILABLE_CARDS.find((c) => c.value === card.name)
+        if (!constantCard) return null
+
         const isSelected = selectedCard?.name === card.name
 
         return (
