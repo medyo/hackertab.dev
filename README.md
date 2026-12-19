@@ -1,108 +1,161 @@
-[![Website hackertab.dev](https://img.shields.io/website-up-down-green-red/https/hackertab.dev.svg)](https://hackertab.dev/)
-[![Apache 2 license](https://img.shields.io/badge/license-Apache%202-blue.svg)](https://github.com/medyo/hackertab.dev/blob/master/LICENSE)
-[![Mozilla Add-on](https://img.shields.io/amo/v/hackertab-dev?style=plastic)](https://bit.ly/hackertab-ff)
-[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/ocoipcahhaedjhnpoanfflhbdcpmalmp?style=plastic)](https://bit.ly/hackertab-ch)
-[![Chrome Web Store Rating](https://img.shields.io/chrome-web-store/stars/ocoipcahhaedjhnpoanfflhbdcpmalmp.svg?colorB=%234FC828&label=rating&style=flat)](https://chrome.google.com/webstore/detail/hackertabdev/ocoipcahhaedjhnpoanfflhbdcpmalmp/reviews)
+# Hackertab
 
-# Hackertab.dev — All Developer news in one tab!
+### Your developer world, one new tab.
 
-**Hackertab makes it easy for you to stay up-to-date with the latest developer news, tools, jobs and events.**
+Bring developer news, trending repositories, engineering blogs, and newsletters into one customizable dashboard. Follow your stack, choose your sources, and make your new tab a useful starting point.
 
-<img src="/demo/demo_hackertab.dev.jpeg" width="100%" alt="Hackertab.dev"/>
+**[Install for Chrome](https://bit.ly/hackertab-ch)** · **[Install for Firefox](https://bit.ly/hackertab-ff)** · **[Open the web app](https://now.hackertab.dev)**
 
-As a developer, it can be difficult to stay on top of everything happening in the field. Hackertab makes it easy by allowing you to customize your default tab page to include news, tools and events from top sources such as GitHub Trendings, Hacker News, DevTo, Medium, and Product Hunt. No matter what type of developer you are, you'll find valuable and relevant information with Hackertab. Don't miss out - give it a try today!
+![Hackertab dashboard with developer news and trending repositories](demo/demo_hackertab.dev.jpeg)
 
-#### Demo
+## Keep up with what you care about
 
-👉 [now.hackertab.dev](https://now.hackertab.dev)
+Your interests span more than one website. Hackertab brings your developer reading together, without asking you to change where you find it.
 
-## 👩‍💻 How to use it
+- 💻 **Follow your stack.** Personalize your dashboard around programming languages, frameworks, and topics.
+- 🗂️ **Choose your sources.** Follow developer communities, engineering blogs, and upcoming events.
+- 📨 **Keep up with newsletters.** Read Android Weekly, This Week in React, and weekly.tf alongside your other sources.
+- ✨ **Discover relevant articles.** Explore an AI-powered feed based on your selected interests.
+- 📡 **Bring your own feeds.** Add custom RSS feeds beyond the built-in catalog.
+- ⚙️ **Make room for your workflow.** Reorder sources, switch layouts, and control how many cards appear.
+- 🔖 **Save it for later.** Bookmark articles to revisit.
+- 🌙 **Read comfortably.** Choose a light or dark theme, and pause the feed with Do Not Disturb when it’s time to focus.
 
-- Install the extension from the [Chrome store](https://bit.ly/hackertab-ch), or [Mozilla add-ons](https://bit.ly/hackertab-ff)
-- Open a new tab
-- The extension should now be running and visible
-- Select your preferred programming languages and sources.
-- Enjoy
+## Your sources, together
 
-## 🔥 Features
+### Developer communities
 
-- 🆕 Daily updated content
-- 💻 Customizable by programming language, framework and topic.
-- 👍 Curated content from the best sources.
-- 🔖 Bookmark and read it later.
-- 🌙 Dark mode for when it gets late.
-- ✨ AI-powered recommendations exclusively tailored to your preferences.
+GitHub · Hacker News · DEV Community · Hashnode · Reddit · Lobsters · Product Hunt · freeCodeCamp · Medium · Indie Hackers · HackerNoon
 
-Even more features are going to come in the future!
+[Suggest a developer community](https://github.com/medyo/hackertab.dev/issues/new?title=Source%20suggestion%3A%20Developer%20community)
 
-## Data sources
+### Engineering blogs
 
-- Github Trendings
-- Hackernews
-- DevTo
-- Hashnode
-- Lobsters
-- Confs.tech
-- Product Hunt
-- Reddit
-- Freecodecamp
-- Medium
-- Indiehackers
-- Hackernoon
-- Custom RSS Feed
-- **or create an issue to ask for a new data source**
+Cloudflare · Docker · Netflix · Meta Engineering · OpenAI · Sentry · Datadog · Apple Developer · LogRocket
 
-## Support
+[Suggest an engineering blog](https://github.com/medyo/hackertab.dev/issues/new?title=Source%20suggestion%3A%20Engineering%20blog)
 
-Please do not hesitate to ask a question, report a bug or add a suggestion. or send an email to hello@hackertab.dev
+### Newsletters
+
+Android Weekly · This Week in React · weekly.tf
+
+[Suggest a newsletter](https://github.com/medyo/hackertab.dev/issues/new?title=Source%20suggestion%3A%20Newsletter)
+
+### Events and custom feeds
+
+Discover upcoming developer events through Confs.tech, or add your own RSS feeds.
+
+[Suggest an event source or RSS feed](https://github.com/medyo/hackertab.dev/issues/new?title=Source%20suggestion%3A%20Events%20or%20RSS)
+
+## Get started
+
+1. Install Hackertab for [Chrome](https://bit.ly/hackertab-ch) or [Firefox](https://bit.ly/hackertab-ff).
+2. Open a new tab.
+3. Choose your interests and sources.
+
+No extension needed to try it: [open Hackertab in your browser](https://now.hackertab.dev).
 
 ## Development
 
-Please use the develop branch. Create an `.env` file in the root directory with the following variables:
+This repository contains the Hackertab web frontend and browser extension builds. The local setup below connects to the hosted Hackertab API; it does not run the backend locally.
+
+### Requirements
+
+- Node.js 18, matching the current project configuration
+- Yarn 1.22.22
+- Bash, `jq`, and `zip` for browser extension builds
+
+### Run locally
+
+Clone the repository and switch to the development branch:
 
 ```bash
+git clone https://github.com/medyo/hackertab.dev.git
+cd hackertab.dev
+git switch develop
+yarn
+```
+
+Create an `.env` file in the project root:
+
+```dotenv
 VITE_API_URL=https://api.hackertab.dev/
-VITE_BUILD_TARGET=web # or extension
-VITE_BUILD_PLATFORM=chrome # optional, used for extension builds (chrome or firefox)
-VITE_FIREBASE_API_KEY= # optional for local dev, required for auth features
-VITE_AMPLITUDE_URL= # optional
-VITE_AMPLITUDE_KEY= # optional
-VITE_SENTRY_DSN= # optional
+VITE_BUILD_TARGET=web
 ```
 
-### Setup
-
-Make sure you are using Node.js version 18.
+Start the development server:
 
 ```bash
-$ git clone https://github.com/medyo/hackertab.dev.git
-$ cd hackertab.dev
-$ yarn
-$ yarn start
+yarn start
 ```
 
-Then visit [http://localhost:5173](http://localhost:5173) (or the port shown in your terminal).
+Open the URL printed in your terminal, typically `http://localhost:5173`.
 
-## 🚀 Build
+### Optional integrations
 
-To build the project for different targets:
+These environment variables configure authentication, analytics, and error reporting:
+
+```dotenv
+VITE_FIREBASE_API_KEY=
+VITE_AMPLITUDE_URL=
+VITE_AMPLITUDE_KEY=
+VITE_SENTRY_DSN=
+```
+
+Authentication features are unavailable without the authentication configuration.
+
+### Build
+
+**Web app**
 
 ```bash
-# Web build
-$ yarn build:web
-
-# Chrome extension
-$ yarn build:chrome
-
-# Firefox extension
-$ yarn build:firefox
+yarn build:web
 ```
 
-## Maintainers
+Output: `dist/web/`
 
-- [medyo](https://github.com/medyo)
+**Chrome extension**
 
-## Licencing
+```bash
+yarn build:chrome
+```
 
-Hackertab is licensed under the Apache License, Version 2.0.
-See [LICENSE](/LICENSE) for the full license text.
+Output: `dist/chrome/` and `chrome_extension.zip`
+
+**Firefox extension**
+
+```bash
+yarn build:firefox
+```
+
+Output: `dist/firefox/`, `firefox_extension.zip`, and `source_code.zip`
+
+The browser-specific commands set the build target and platform automatically. For a generic extension build, set `VITE_BUILD_TARGET=extension` and `VITE_BUILD_PLATFORM` to `chrome` or `firefox`.
+
+## Contributing
+
+Help make Hackertab a better starting point for developers.
+
+Bug fixes, interface improvements, documentation updates, and source suggestions are welcome.
+
+- Start from the `develop` branch.
+- Keep changes focused and explain what they solve.
+- Run the relevant build and describe how you verified your changes.
+- Include before-and-after screenshots for interface changes.
+- Open an issue before starting a larger change.
+
+[Report a bug or suggest an improvement](https://github.com/medyo/hackertab.dev/issues). For bug reports, include your browser, reproduction steps, and expected behavior.
+
+## Support
+
+Questions or feedback? [Open an issue](https://github.com/medyo/hackertab.dev/issues) or email [hello@hackertab.dev](mailto:hello@hackertab.dev).
+
+[Privacy policy](https://www.hackertab.dev/privacy-policy) · [Terms and conditions](https://www.hackertab.dev/terms-and-conditions)
+
+## Maintainer
+
+Created and maintained by [@medyo](https://github.com/medyo).
+
+## License
+
+Licensed under [Apache 2.0](LICENSE).
