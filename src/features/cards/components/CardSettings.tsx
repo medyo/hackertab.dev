@@ -48,10 +48,11 @@ const CardSettings = ({
   customStartMenuItems,
   sortOptions,
 }: CardSettingsProps) => {
-  const { openLinksNewTab, removeCard, setCardSettings, cardSettings } =
+  const { openLinksNewTab, appendRefToLinks, removeCard, setCardSettings, cardSettings } =
     useUserPreferences(
       useShallow((state) => ({
         openLinksNewTab: state.openLinksNewTab,
+        appendRefToLinks: state.appendRefToLinks,
         removeCard: state.removeCard,
         setCardSettings: state.setCardSettings,
         cardSettings: state.cardsSettings?.[id],
@@ -68,9 +69,9 @@ const CardSettings = ({
 
   const onOpenSourceUrlClicked = useCallback(() => {
     if (!url) return
-    const link = `${url}?${ref}`
+    const link = appendRefToLinks ? `${url}?${ref}` : url
     window.open(link, openLinksNewTab ? '_blank' : '_self')
-  }, [url, openLinksNewTab])
+  }, [url, openLinksNewTab, appendRefToLinks])
 
   const firstSpecialIndex = useMemo(
     () => userTagsMemo.findIndex((tag) => SPECIAL_LABELS.includes(tag.label.toLowerCase())),

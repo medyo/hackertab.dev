@@ -21,7 +21,7 @@ export const ClickableItem = ({
   analyticsAttributes,
   appendRef = false,
 }: ClickableItemProps) => {
-  const { openLinksNewTab } = useUserPreferences()
+  const { openLinksNewTab, appendRefToLinks } = useUserPreferences()
   const safeLink = getSafeHttpUrl(link)
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -34,7 +34,7 @@ export const ClickableItem = ({
     }
 
     let destination = safeLink
-    if (appendRef) {
+    if (appendRef && appendRefToLinks) {
       const url = new URL(safeLink)
       const [name, value] = ref.split('=')
       url.searchParams.set(name, value)
