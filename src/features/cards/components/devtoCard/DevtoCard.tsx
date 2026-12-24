@@ -20,6 +20,7 @@ export function DevtoCard(props: CardPropsType) {
   const {
     queryTags,
     selectedTag,
+    emptyStateProps,
     cardSettings: { sortBy, language } = {},
   } = useSelectedTags({
     source: meta.value,
@@ -78,6 +79,7 @@ export function DevtoCard(props: CardPropsType) {
       }
       {...props}>
       <ListPostComponent
+        {...emptyStateProps}
         sortBy={sortBy as keyof Article}
         items={results}
         error={error}

@@ -17,6 +17,7 @@ export function FreecodecampCard(props: CardPropsType) {
   const {
     queryTags,
     selectedTag,
+    emptyStateProps,
     cardSettings: { sortBy, language } = {},
   } = useSelectedTags({
     source: meta.value,
@@ -59,6 +60,7 @@ export function FreecodecampCard(props: CardPropsType) {
       }
       {...props}>
       <ListPostComponent
+        {...emptyStateProps}
         sortBy={sortBy as keyof Article}
         items={data}
         error={error}

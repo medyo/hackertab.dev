@@ -16,6 +16,7 @@ export function GenericArticleCard(props: CardPropsType) {
   const {
     queryTags,
     selectedTag,
+    emptyStateProps,
     cardSettings: { sortBy } = {},
   } = useSelectedTags({
     source: meta.value,
@@ -58,6 +59,7 @@ export function GenericArticleCard(props: CardPropsType) {
       {...props}
     >
       <ListPostComponent
+        {...emptyStateProps}
         sortBy={sortBy as keyof Article}
         error={error}
         items={data}

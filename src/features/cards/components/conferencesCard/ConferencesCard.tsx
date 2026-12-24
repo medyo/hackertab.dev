@@ -16,6 +16,7 @@ export function ConferencesCard(props: CardPropsType) {
   const {
     queryTags,
     selectedTag,
+    emptyStateProps,
     cardSettings: { sortBy, language } = {},
   } = useSelectedTags({
     source: meta.value,
@@ -66,6 +67,7 @@ export function ConferencesCard(props: CardPropsType) {
         />
       }>
       <ListConferenceComponent
+        {...emptyStateProps}
         sortBy={sortBy as keyof Conference}
         items={results}
         error={error}
