@@ -20,6 +20,7 @@ export const useSelectedTags = ({ source, fallbackTag }: useSelectedTagsProps) =
     })
   )
   const { language } = cardSettings || {}
+  const setCardSettings = useUserPreferences((state) => state.setCardSettings)
   const selectedTags = useMemo(() => {
     if (!language || (language === MY_LANGUAGES_OPTION.value && userSelectedTags.length === 0)) {
       return [fallbackTag]
@@ -42,7 +43,20 @@ export const useSelectedTags = ({ source, fallbackTag }: useSelectedTagsProps) =
     return selectedTags.map((tag) => tag.value)
   }, [selectedTags])
 
+  const clearLanguageFilter = () => {
+    setCardSettings(source, { ...cardSettings, language: fallbackTag.value })
+  }
+  const emptyStateProps = {
+    emptyStateFilters:
+      selectedTag.value !== fallbackTag.value &&
+      selectedTags.some((tag) => tag.value !== fallbackTag.value)
+        ? [{ key: 'language', label: selectedTag.label, onRemove: clearLanguageFilter }]
+        : [],
+    onClearFilters: clearLanguageFilter,
+  }
+
   return {
+    emptyStateProps,
     selectedTags,
     queryTags,
     selectedTag,

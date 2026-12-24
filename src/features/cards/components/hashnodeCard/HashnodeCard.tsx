@@ -19,6 +19,7 @@ export function HashnodeCard(props: CardPropsType) {
   const {
     queryTags,
     selectedTag,
+    emptyStateProps,
     cardSettings: { sortBy, language } = {},
   } = useSelectedTags({
     source: meta.value,
@@ -72,6 +73,7 @@ export function HashnodeCard(props: CardPropsType) {
       }
       {...props}>
       <ListComponent<Article>
+        {...emptyStateProps}
         sortBy={sortBy as keyof Article}
         error={error}
         items={data}

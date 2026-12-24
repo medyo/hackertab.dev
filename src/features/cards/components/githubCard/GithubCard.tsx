@@ -21,7 +21,7 @@ export function GithubCard(props: CardPropsType) {
 
   const { ref, isVisible } = useLazyListLoad()
   const setCardSettings = useUserPreferences((state) => state.setCardSettings)
-  const { queryTags, selectedTag, cardSettings } = useSelectedTags({
+  const { queryTags, selectedTag, cardSettings, emptyStateProps } = useSelectedTags({
     source: meta.value,
     fallbackTag: GLOBAL_TAG,
   })
@@ -56,7 +56,8 @@ export function GithubCard(props: CardPropsType) {
   const headerTitle = useMemo(() => {
     return (
       <>
-        Github <CardLanguagePill source={meta.value} fallbackTag={GLOBAL_TAG} selectedTag={selectedTag} />{' '}
+        Github{' '}
+        <CardLanguagePill source={meta.value} fallbackTag={GLOBAL_TAG} selectedTag={selectedTag} />{' '}
         <CardHeaderPill
           label="Change GitHub date range"
           options={dateRanges}
@@ -119,6 +120,29 @@ export function GithubCard(props: CardPropsType) {
       {...props}
     >
       <ListRepoComponent
+        emptyStateFilters={[
+          ...emptyStateProps.emptyStateFilters,
+          ...(selectedDateRange.value !== dateRanges[0].value
+            ? [
+                {
+                  key: 'dateRange',
+                  label: selectedDateRange.label,
+                  onRemove: () =>
+                    setCardSettings(meta.value, {
+                      ...cardSettings,
+                      dateRange: dateRanges[0].value,
+                    }),
+                },
+              ]
+            : []),
+        ]}
+        onClearFilters={() =>
+          setCardSettings(meta.value, {
+            ...cardSettings,
+            language: GLOBAL_TAG.value,
+            dateRange: dateRanges[0].value,
+          })
+        }
         sortBy={sortBy as keyof Repository}
         items={data}
         error={error}
