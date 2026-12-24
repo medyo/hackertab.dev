@@ -4,7 +4,7 @@ import { ExtractFnReturnType, QueryConfig } from 'src/lib/react-query'
 import { Ad } from '../types'
 
 const getAd = async (keywords: string[]): Promise<Ad[]> => {
-  let params = { keywords: keywords.join(',') }
+  let params = { keywords: keywords.join(','), supported_types: 'prompt' }
   return axios.get('/engine/ads/adaptive_v2', { params })
 }
 
@@ -17,7 +17,7 @@ type UseGetAdOptions = {
 export const useGetAd = ({ keywords, config }: UseGetAdOptions) => {
   return useQuery<ExtractFnReturnType<QueryFnType>>({
     ...config,
-    queryKey: ['ad', 'v3', keywords.join(',')],
+    queryKey: ['ad', 'v4', keywords.join(',')],
     queryFn: () => getAd(keywords),
   })
 }
