@@ -39,4 +39,14 @@ export type StickyAd = CommonAdFields & {
   dismissible?: boolean
 }
 
-export type Ad = SmallImageAd | LargeImageAd | StickyAd
+export type PromptAd = {
+  type: 'prompt'
+  id: string
+  title: string
+  enabled: boolean
+  condition?: string
+  priority?: number
+  htmlContent: string
+}
+
+export type Ad = SmallImageAd | LargeImageAd | StickyAd | PromptAd
