@@ -43,7 +43,7 @@ jobs:
 
       - name: Get version bump from merged PR title
         id: pr_bump
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         env:
           TARGET_BRANCH: ${{ github.ref_name }}
         with:
