@@ -1,7 +1,15 @@
-import { Menu, MenuDivider, MenuItem, SubMenu } from '@szhsin/react-menu'
+import {
+  ControlledMenu,
+  MenuDivider,
+  MenuItem,
+  SubMenu,
+  useHover,
+  useMenuState,
+} from '@szhsin/react-menu'
 import '@szhsin/react-menu/dist/index.css'
 import '@szhsin/react-menu/dist/transitions/zoom.css'
-import { Fragment, memo, useCallback, useMemo } from 'react'
+import clsx from 'clsx'
+import { Fragment, memo, useCallback, useMemo, useRef } from 'react'
 import { AiOutlineCode } from 'react-icons/ai'
 import { BsBoxArrowInUpRight } from 'react-icons/bs'
 import { FiFilter } from 'react-icons/fi'
@@ -79,86 +87,117 @@ const CardSettings = ({
 
   const isMobile = useMediaQuery({ maxWidth: 767 })
   const menuIcon = isMobile ? <FiFilter /> : <GoGear />
+  const anchorRef = useRef<HTMLButtonElement>(null!)
+  const [menuProps, toggleMenu] = useMenuState({ transition: true })
+  const { anchorProps, hoverProps } = useHover(menuProps.state, toggleMenu)
 
   return (
-    <Menu
-      menuButton={menuIcon}
-      portal={true}
-      menuClassName={CARD_MENU_CLASS}
-      transition
-      direction={'bottom'}
-      align="start"
-    >
-      {customStartMenuItems}
-      {showLanguageFilter && userTagsMemo.length > 0 && (
-        <SubMenu
-          itemProps={{ className: CARD_MENU_ITEM_CLASS }}
-          menuClassName={CARD_MENU_CLASS}
-          label={
-            <span className="flex w-full items-center gap-2">
-              <AiOutlineCode /> Language
-            </span>
+    <>
+      <button
+        {...anchorProps}
+        ref={anchorRef}
+        type="button"
+        aria-label={`Open ${id} card settings`}
+        aria-haspopup="menu"
+        aria-expanded={menuProps.state === 'open' || menuProps.state === 'opening'}
+        className={clsx(
+          'flex cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+          isMobile && 'size-full'
+        )}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault()
+            toggleMenu(true)
           }
-        >
-          {userTagsMemo.map((tag, i) => (
-            <Fragment key={tag.value}>
-              {i === firstSpecialIndex && <MenuDivider className="!bg-card-border" />}
-              <MenuItem
-                className={CARD_MENU_ITEM_CLASS}
-                type="radio"
-                value={tag.value}
-                disabled={language === tag.value}
-                onClick={() => {
-                  setCardSettings(id, { ...cardSettings, language: tag.value })
-                }}
-              >
-                {tag.label}
-              </MenuItem>
-            </Fragment>
-          ))}
-        </SubMenu>
-      )}
-
-      {showDateRangeFilter && (
-        <SubMenu
-          itemProps={{ className: CARD_MENU_ITEM_CLASS }}
-          menuClassName={CARD_MENU_CLASS}
-          label={
-            <span className="flex w-full items-center gap-2">
-              <LiaSortSolid />
-              Sort by
-            </span>
-          }
-        >
-          {resolvedSortOptions.map((option) => (
-            <MenuItem
-              className={CARD_MENU_ITEM_CLASS}
-              key={option.value}
-              disabled={sortBy === option.value}
-              onClick={() => {
-                setCardSettings(id, { ...cardSettings, sortBy: option.value })
-              }}
-            >
-              {option.icon} {option.label}
-            </MenuItem>
-          ))}
-        </SubMenu>
-      )}
-      {(showDateRangeFilter || showLanguageFilter) && <MenuDivider className="!bg-card-border" />}
-      <MenuItem
-        className={CARD_MENU_ITEM_CLASS}
-        onClick={() => {
-          removeCard(id)
         }}
       >
-        <IoTrashBinOutline />
-        Remove card
-      </MenuItem>
-      <MenuItem className={CARD_MENU_ITEM_CLASS} onClick={onOpenSourceUrlClicked} disabled={!url}>
-        <BsBoxArrowInUpRight />
-        Open in new tab
-      </MenuItem>
-    </Menu>
+        {menuIcon}
+      </button>
+      <ControlledMenu
+        {...menuProps}
+        {...hoverProps}
+        anchorRef={anchorRef}
+        aria-label={`${id} card settings`}
+        portal={true}
+        menuClassName={CARD_MENU_CLASS}
+        direction={'bottom'}
+        align="start"
+        onClose={(event) => {
+          toggleMenu(false)
+          if (event.key) anchorRef.current?.focus()
+        }}
+      >
+        {customStartMenuItems}
+        {showLanguageFilter && userTagsMemo.length > 0 && (
+          <SubMenu
+            itemProps={{ className: CARD_MENU_ITEM_CLASS }}
+            menuClassName={CARD_MENU_CLASS}
+            label={
+              <span className="flex w-full items-center gap-2">
+                <AiOutlineCode /> Language
+              </span>
+            }
+          >
+            {userTagsMemo.map((tag, i) => (
+              <Fragment key={tag.value}>
+                {i === firstSpecialIndex && <MenuDivider className="!bg-card-border" />}
+                <MenuItem
+                  className={CARD_MENU_ITEM_CLASS}
+                  type="radio"
+                  value={tag.value}
+                  disabled={language === tag.value}
+                  onClick={() => {
+                    setCardSettings(id, { ...cardSettings, language: tag.value })
+                  }}
+                >
+                  {tag.label}
+                </MenuItem>
+              </Fragment>
+            ))}
+          </SubMenu>
+        )}
+
+        {showDateRangeFilter && (
+          <SubMenu
+            itemProps={{ className: CARD_MENU_ITEM_CLASS }}
+            menuClassName={CARD_MENU_CLASS}
+            label={
+              <span className="flex w-full items-center gap-2">
+                <LiaSortSolid />
+                Sort by
+              </span>
+            }
+          >
+            {resolvedSortOptions.map((option) => (
+              <MenuItem
+                className={CARD_MENU_ITEM_CLASS}
+                key={option.value}
+                disabled={sortBy === option.value}
+                onClick={() => {
+                  setCardSettings(id, { ...cardSettings, sortBy: option.value })
+                }}
+              >
+                {option.icon} {option.label}
+              </MenuItem>
+            ))}
+          </SubMenu>
+        )}
+        {(showDateRangeFilter || showLanguageFilter) && <MenuDivider className="!bg-card-border" />}
+        <MenuItem
+          className={CARD_MENU_ITEM_CLASS}
+          onClick={() => {
+            removeCard(id)
+          }}
+        >
+          <IoTrashBinOutline />
+          Remove card
+        </MenuItem>
+        <MenuItem className={CARD_MENU_ITEM_CLASS} onClick={onOpenSourceUrlClicked} disabled={!url}>
+          <BsBoxArrowInUpRight />
+          Open in new tab
+        </MenuItem>
+      </ControlledMenu>
+    </>
   )
 }
 
