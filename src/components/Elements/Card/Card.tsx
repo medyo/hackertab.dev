@@ -38,9 +38,9 @@ export const Card = React.forwardRef<HTMLDivElement, RootCardProps>(
         )}>
         <MobileBreakpoint>
           {settingsComponent && (
-            <button className="fixed right-4 bottom-4 z-[2] flex size-12 items-center justify-center rounded-full border border-transparent bg-primary text-white shadow-[0_2px_8px_var(--card-actions-shadow)] md:hidden [&_svg]:text-2xl">
+            <div className="fixed right-4 bottom-4 z-[2] flex size-12 items-center justify-center rounded-full border border-transparent bg-primary text-white shadow-[0_2px_8px_var(--card-actions-shadow)] md:hidden [&_svg]:text-2xl">
               {settingsComponent}
-            </button>
+            </div>
           )}
         </MobileBreakpoint>
         <div className="group/card-header relative hidden h-14 items-center justify-center gap-1.5 py-3 text-base font-normal text-card-header-fg hover:bg-[linear-gradient(90deg,var(--card-actions-shadow)_0%,transparent_34%)] md:flex">
