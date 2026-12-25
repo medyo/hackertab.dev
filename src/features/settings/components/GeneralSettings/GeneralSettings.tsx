@@ -32,10 +32,12 @@ export const GeneralSettings = () => {
     listingMode,
     theme,
     showReadPosts,
+    appendRefToLinks,
     setTheme,
     setListingMode,
     setOpenLinksNewTab,
     setShowReadPosts,
+    setAppendRefToLinks,
   } = useUserPreferences()
 
   const onOpenLinksNewTabChange = (checked: boolean) => {
@@ -98,6 +100,14 @@ export const GeneralSettings = () => {
             checked={openLinksNewTab}
             onChange={onOpenLinksNewTabChange}
             ariaLabel="Toggle open links in new tab"
+          />
+        </SettingsField>
+
+        <SettingsField title="Add ref=hackertab.dev to opened links">
+          <SettingsToggle
+            checked={appendRefToLinks}
+            onChange={setAppendRefToLinks}
+            ariaLabel="Toggle adding ref=hackertab.dev to opened links"
           />
         </SettingsField>
 

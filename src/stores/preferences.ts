@@ -38,6 +38,7 @@ export type UserPreferencesState = {
   userCustomCards: SupportedCardType[]
   DNDDuration: DNDDuration
   showReadPosts: boolean
+  appendRefToLinks: boolean
 }
 
 type UserPreferencesStoreActions = {
@@ -64,6 +65,7 @@ type UserPreferencesStoreActions = {
   addSearchEngine: (searchEngine: SearchEngineType) => void
   removeSearchEngine: (searchEngineUrl: string) => void
   setShowReadPosts: (value: boolean) => void
+  setAppendRefToLinks: (value: boolean) => void
 }
 
 export const useUserPreferences = create(
@@ -96,6 +98,7 @@ export const useUserPreferences = create(
       userCustomCards: [],
       DNDDuration: 'never',
       showReadPosts: true,
+      appendRefToLinks: true,
       setLayout: (layout) => set({ layout }),
       setPromptEngine: (promptEngine: string) => set({ promptEngine }),
       setListingMode: (listingMode: ListingMode) => set({ listingMode }),
@@ -228,6 +231,7 @@ export const useUserPreferences = create(
           }
         }),
       setShowReadPosts: (value) => set({ showReadPosts: value }),
+      setAppendRefToLinks: (value) => set({ appendRefToLinks: value }),
       removeCard: (cardName: string) =>
         set((state) => {
           return {
