@@ -105,15 +105,14 @@ export function ListComponent<T extends any>(props: ListComponentPropsType<T>) {
     return <p className="m-auto p-4 text-center text-base leading-6">{error?.message || error}</p>
   }
 
-  if (items && items.length == 0) {
+  if (items && items.length === 0 && emptyStateFilters?.length) {
     return <ListEmptyState emptyStateFilters={emptyStateFilters} onClearFilters={onClearFilters} />
   }
 
-  if (items && items.length > 0 && filteredItems.length === 0) {
+  if (items && filteredItems.length === 0) {
     return (
-      <div className="errorMsg">
-        <span>✨</span>
-        <b>You're all caught up!</b>
+      <div className="m-auto flex w-full flex-col items-center gap-2 p-4 text-center text-base leading-6">
+        <b>✨ You're all caught up!</b>
         <p>Check back later for fresh content.</p>
       </div>
     )
