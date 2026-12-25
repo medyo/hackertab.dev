@@ -1,8 +1,14 @@
+import { useState } from 'react'
 import { BsRssFill } from 'react-icons/bs'
 
-const CardIcon = (props: { url?: string }) => {
-  const { url } = props
-  return url ? <img src={url} alt="" /> : <BsRssFill className="rss" />
+const CardIcon = ({ url, alt = '' }: { url?: string; alt?: string }) => {
+  const [failedUrl, setFailedUrl] = useState<string>()
+
+  if (!url || url === failedUrl) {
+    return <BsRssFill className="rss" aria-hidden="true" />
+  }
+
+  return <img src={url} alt={alt} onError={() => setFailedUrl(url)} />
 }
 
 export default CardIcon

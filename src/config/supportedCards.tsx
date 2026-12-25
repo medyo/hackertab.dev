@@ -21,6 +21,7 @@ import HackernoonIcon from 'src/assets/icon_hackernoon.jpeg'
 import HashNodeIcon from 'src/assets/icon_hashnode.png'
 import LobstersIcon from 'src/assets/icon_lobsters.png'
 import { AICard } from 'src/features/cards/components/aiCard'
+import CardIcon from 'src/features/cards/components/rssCard/CardIcon'
 import { SupportedCardType } from 'src/types'
 import { lazyImport } from 'src/utils/lazyImport'
 const { MediumCard } = lazyImport(() => import('src/features/cards'), 'MediumCard')
@@ -94,7 +95,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
     analyticsTag: 'logrocket',
     label: 'LogRocket Blog',
     component: GenericArticleCard,
-    icon: <img alt="LogRocket" src="https://logrocket.com/favicon.ico" />,
+    icon: <CardIcon alt="LogRocket" url="https://logrocket.com/favicon.ico" />,
     link: 'https://blog.logrocket.com/',
     type: 'supported',
   },
@@ -146,6 +147,66 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
     component: NewsletterCard,
     icon: <SiReact color="#61DAFB" />,
     link: 'https://thisweekinreact.com/',
+    type: 'supported',
+  },
+  {
+    value: 'embracerisk',
+    category: 'newsletters',
+    analyticsTag: 'embracerisk',
+    label: 'Embrace Risk',
+    component: NewsletterCard,
+    icon: <CardIcon alt="Embrace Risk" url="https://embracerisk.substack.com/favicon.ico" />,
+    link: 'https://embracerisk.substack.com/',
+    type: 'supported',
+  },
+  {
+    value: 'sreweekly',
+    category: 'newsletters',
+    analyticsTag: 'sreweekly',
+    label: 'SRE Weekly',
+    component: NewsletterCard,
+    icon: <CardIcon alt="SRE Weekly" url="https://sreweekly.com/favicon.ico" />,
+    link: 'https://sreweekly.com/',
+    type: 'supported',
+  },
+  {
+    value: 'devopsbulletin',
+    category: 'newsletters',
+    analyticsTag: 'devopsbulletin',
+    label: 'DevOps Bulletin',
+    component: NewsletterCard,
+    icon: <CardIcon alt="DevOps Bulletin" url="https://www.devopsbulletin.com/favicon.ico" />,
+    link: 'https://www.devopsbulletin.com/',
+    type: 'supported',
+  },
+  {
+    value: 'golangweekly',
+    category: 'newsletters',
+    analyticsTag: 'golangweekly',
+    label: 'Golang Weekly',
+    component: NewsletterCard,
+    icon: <CardIcon alt="Golang Weekly" url="https://golangweekly.com/favicon.ico" />,
+    link: 'https://golangweekly.com/',
+    type: 'supported',
+  },
+  {
+    value: 'cssweekly',
+    category: 'newsletters',
+    analyticsTag: 'cssweekly',
+    label: 'CSS Weekly',
+    component: NewsletterCard,
+    icon: <CardIcon alt="CSS Weekly" url="https://css-weekly.com/favicon/favicon.ico" />,
+    link: 'https://css-weekly.com/',
+    type: 'supported',
+  },
+  {
+    value: 'tailwindweekly',
+    category: 'newsletters',
+    analyticsTag: 'tailwindweekly',
+    label: 'Tailwind Weekly',
+    component: NewsletterCard,
+    icon: <CardIcon alt="Tailwind Weekly" url="https://tailwindweekly.com/favicon.ico" />,
+    link: 'https://tailwindweekly.com/',
     type: 'supported',
   },
   {
