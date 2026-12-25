@@ -4,6 +4,9 @@ import { AdPlaceholder } from 'src/components/placeholders'
 import { trackAdvOpen } from 'src/lib/analytics'
 import { getSafeHttpUrl } from 'src/utils/UrlUtils'
 import { useAdStore } from '../stores/AdStore'
+import type { Ad } from '../types'
+
+type BannerAd = Extract<Ad, { type: 'small-img' | 'large-img' }>
 
 type AdvBannerProps = {
   feedDisplay?: boolean
@@ -12,7 +15,7 @@ type AdvBannerProps = {
 
 export const AdvBanner = ({ feedDisplay = false, loadingState }: AdvBannerProps) => {
   const { ads, isLoading } = useAdStore()
-  const ad = ads.find((item) => item.type === 'small-img' || item.type === 'large-img')
+  const ad = ads.find((item): item is BannerAd => item.type === 'small-img' || item.type === 'large-img')
   const adLink = ad?.link ? getSafeHttpUrl(ad.link) : null
 
   const onAdClick = () => {
