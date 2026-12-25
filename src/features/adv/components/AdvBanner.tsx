@@ -13,7 +13,7 @@ type AdvBannerProps = {
 export const AdvBanner = ({ feedDisplay = false, loadingState }: AdvBannerProps) => {
   const { ads, isLoading } = useAdStore()
   const ad = ads.find((item) => item.type === 'small-img' || item.type === 'large-img')
-  const adLink = getSafeHttpUrl(ad?.link)
+  const adLink = ad?.link ? getSafeHttpUrl(ad.link) : null
 
   const onAdClick = () => {
     if (ad?.id) {
