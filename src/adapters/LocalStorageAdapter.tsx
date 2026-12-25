@@ -1,4 +1,6 @@
-import { AsyncStorage } from '@tanstack/react-query-persist-client'
+import type { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
+
+type AsyncStorage = NonNullable<Parameters<typeof createAsyncStoragePersister>[0]['storage']>
 
 export const localStorageAdapter: AsyncStorage = {
   getItem: (key: string) => Promise.resolve(window.localStorage.getItem(key)),
