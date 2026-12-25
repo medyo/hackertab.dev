@@ -61,7 +61,7 @@ This repository contains the Hackertab web frontend and browser extension builds
 
 ### Requirements
 
-- Node.js 18, matching the current project configuration
+- Node.js 22 (22.12 or newer)
 - Yarn 1.22.22
 - Bash, `jq`, and `zip` for browser extension builds
 

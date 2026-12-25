@@ -19,6 +19,7 @@ export function RedditCard(props: CardPropsType) {
   const {
     queryTags,
     selectedTag,
+    emptyStateProps,
     cardSettings: { sortBy, language } = {},
   } = useSelectedTags({
     source: meta.value,
@@ -74,6 +75,7 @@ export function RedditCard(props: CardPropsType) {
         />
       }>
       <ListPostComponent
+        {...emptyStateProps}
         sortBy={sortBy as keyof Article}
         items={results}
         isLoading={isLoading}

@@ -3,6 +3,7 @@ import { Placeholder } from 'src/components/placeholders'
 import { MAX_ITEMS_PER_CARD } from 'src/config'
 import { useUserPreferences } from 'src/stores/preferences'
 import { useReadPosts } from 'src/stores/readPosts'
+import { ListEmptyState, ListEmptyStateProps } from './ListEmptyState'
 
 type PlaceholdersProps = {
   placeholder: ReactNode
@@ -18,7 +19,7 @@ const Placeholders = memo<PlaceholdersProps>(({ placeholder }) => {
   )
 })
 
-export type ListComponentPropsType<T extends unknown> = {
+export type ListComponentPropsType<T extends unknown> = ListEmptyStateProps & {
   items?: T[]
   sortBy?: keyof T
   sortFn?: (a: T, b: T) => number
@@ -42,6 +43,8 @@ export function ListComponent<T extends any>(props: ListComponentPropsType<T>) {
     header,
     placeholder = <Placeholder />,
     limit = MAX_ITEMS_PER_CARD,
+    emptyStateFilters,
+    onClearFilters,
   } = props
 
   const { showReadPosts } = useUserPreferences()
@@ -102,19 +105,14 @@ export function ListComponent<T extends any>(props: ListComponentPropsType<T>) {
     return <p className="m-auto p-4 text-center text-base leading-6">{error?.message || error}</p>
   }
 
-  if (items && items.length == 0) {
-    return (
-      <p className="m-auto p-4 text-center text-base leading-6">
-        No items found, try adjusting your filter or choosing a different tag.
-      </p>
-    )
+  if (items && items.length === 0 && emptyStateFilters?.length) {
+    return <ListEmptyState emptyStateFilters={emptyStateFilters} onClearFilters={onClearFilters} />
   }
 
-  if (items && items.length > 0 && filteredItems.length === 0) {
+  if (items && filteredItems.length === 0) {
     return (
-      <div className="errorMsg">
-        <span>✨</span>
-        <b>You're all caught up!</b>
+      <div className="m-auto flex w-full flex-col items-center gap-2 p-4 text-center text-base leading-6">
+        <b>✨ You're all caught up!</b>
         <p>Check back later for fresh content.</p>
       </div>
     )

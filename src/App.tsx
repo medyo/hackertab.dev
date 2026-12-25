@@ -4,6 +4,7 @@ import { DNDLayout } from 'src/components/Layout'
 import { setupAnalytics, setupIdentification, trackPageView } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { useUiStore } from 'src/stores/ui'
+import { PromptRenderer } from 'src/features/adv/components/PromptRenderer'
 import { AppContentLayout } from './components/Layout'
 import { lazyImport } from './utils/lazyImport'
 const { OnboardingModal } = lazyImport(() => import('src/features/onboarding'), 'OnboardingModal')
@@ -70,6 +71,7 @@ export const App = () => {
         {isDNDModeActive() && <DNDLayout />}
         <AppContentLayout />
       </div>
+      <PromptRenderer />
     </>
   )
 }

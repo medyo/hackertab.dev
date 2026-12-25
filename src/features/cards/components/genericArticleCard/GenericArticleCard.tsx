@@ -1,10 +1,10 @@
 import { useCallback } from 'react'
 import { Card } from 'src/components/Elements'
 import { ListPostComponent } from 'src/components/List/ListPostComponent'
+import { useUserPreferences } from 'src/stores/preferences'
 import { Article, CardPropsType } from 'src/types'
 import { useGetSourceArticles } from '../../api/getSourceArticles'
 import { useLazyListLoad } from '../../hooks/useLazyListLoad'
-import { useSelectedTags } from '../../hooks/useSelectedTags'
 import { MemoizedCardSettings } from '../CardSettings'
 import ArticleItem from './ArticleItem'
 
@@ -13,18 +13,10 @@ const GLOBAL_TAG = { label: 'Global', value: '' }
 export function GenericArticleCard(props: CardPropsType) {
   const { meta } = props
   const { ref, isVisible } = useLazyListLoad()
-  const {
-    queryTags,
-    selectedTag,
-    cardSettings: { sortBy } = {},
-  } = useSelectedTags({
-    source: meta.value,
-    fallbackTag: GLOBAL_TAG,
-  })
+  const sortBy = useUserPreferences((state) => state.cardsSettings?.[meta.value]?.sortBy)
 
   const { data, error, isLoading } = useGetSourceArticles({
     source: meta.value,
-    tags: queryTags,
     config: {
       enabled: isVisible,
     },
@@ -36,10 +28,10 @@ export function GenericArticleCard(props: CardPropsType) {
         item={item}
         key={item.id}
         analyticsTag={meta.analyticsTag}
-        selectedTag={selectedTag}
+        selectedTag={GLOBAL_TAG}
       />
     ),
-    [meta.analyticsTag, selectedTag]
+    [meta.analyticsTag]
   )
 
   return (
