@@ -40,6 +40,7 @@ export const PromptContent = ({ prompt, onClose, onCtaClick }: PromptContentProp
       FORBID_TAGS: ['style'],
       RETURN_DOM_FRAGMENT: true,
     })
+    if (!fragment) return ''
     fragment.querySelectorAll('a').forEach((link) => {
       const safe = getSafeHttpUrl(link.getAttribute('href'))
       if (safe) link.setAttribute('href', safe)
